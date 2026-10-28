@@ -333,7 +333,7 @@ function insertDispatch(b) {
 
 /**
  * A Private minivan booking (up to 4 or up to 6) also goes on the shared Minivan calendar, which Visit Cozumel's availability
- * engine counts for all three sites. The larger vans are Uniper's and stay off it.
+ * engine counts for all three sites. The larger vans come from the transport provider and stay off it.
  * 🚨 The engine reads the TITLE: "Minivan" is the word that makes it count one minivan. Keep the
  * guest's name and the ref out of the title (a name with "XL" or "cancel" in it would be misread).
  * Same rules as insertDispatch: no invitation, never throws; true / false (already there) / a string.

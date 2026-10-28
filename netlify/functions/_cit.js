@@ -78,7 +78,7 @@ const vehicleFor = (pax) => VEHICLES.find(v => pax <= v.maxPax) || null;
 
 // ---------- The shared minivans ----------
 // Both Private minivans (up to 4, up to 6) run on the two minivans Visit Cozumel and Tierra Maya
-// also sell (Mike, 2026-10-17: "Our minivans: count them"). The larger vans are Uniper's and are not in it.
+// also sell (Mike, 2026-10-17: "Our minivans: count them"). The larger vans come from the transport provider and are not in it.
 // Visit Cozumel's availability engine is the referee: it counts every site's bookings plus the
 // Jeep and Minivan calendars, and answers only sold out or not — never how many (Mike, 2026-09-29).
 // true = a minivan is free that day · false = booked · null = no clear answer (fail closed).
