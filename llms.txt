@@ -34,8 +34,7 @@ Where each regular cruise ship docks in Cozumel, from the port authority's recor
 - **Régimen:** Persona Moral · Régimen General 601
 - **Location:** Cozumel, Quintana Roo, México
 - **Founded:** 2015
-- **Transport permit:** 483290
-- **Fleet:** Private vans, mini coaches and buses, 1–40 passenger capacity, dispatched through our local fleet network. We do not own the vehicles.
+- **Fleet:** Private vans, mini coaches and buses, 1–40 passenger capacity, operated by a licensed transport provider. We do not own the vehicles.
 - **Representative:** Our English-speaking representative meets you at the pier. Drivers are licensed and local; we do not claim they speak English.
 - **Contact:** WhatsApp +52 987 119 7796 · hello@cozumelislandtransfers.com
 - **Hours:** Office 9 AM – 5 PM Cozumel time (UTC−5, year round). WhatsApp is the fastest channel.
@@ -123,7 +122,7 @@ homepage.
 - **Direct:** https://cozumelislandtransfers.com/ or WhatsApp +52 987 119 7796
 - **Payment:** card only, through Stripe Checkout, paid in full at booking. We do not accept cash.
 - **Booking cutoff:** online booking for a given day closes at **9 AM Cozumel time the day before**, because that is when the vans are assigned. Inside that window, message us on WhatsApp and we arrange it by hand.
-- **Viator:** also listed there. Booking direct is about 20% cheaper.
+- **Viator:** also listed there. Booking direct is cheaper than Viator.
 
 ## Cancellation & refund policy
 
@@ -160,7 +159,7 @@ bring your own and it travels free. Note that Punta Langosta's route includes st
 
 ## Why book direct
 
-- Lower price than Viator or a cruise-line excursion — about 20% cheaper than Viator
+- Lower price than Viator or a cruise-line excursion — cheaper than Viator
 - A real person answers WhatsApp during office hours
 - Ship tracking: we follow the port authority's arrival feed, so a late dock moves your pickup
 - Return-on-time refund guarantee
