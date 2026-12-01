@@ -82,14 +82,12 @@
     {
      "date": "2026-09-28",
      "inWindow": true,
-     "terminal": "Puerta Maya",
-     "percent": 40
+     "terminal": "Puerta Maya"
     },
     {
      "date": "2026-10-03",
      "inWindow": true,
-     "terminal": "Puerta Maya",
-     "percent": 40
+     "terminal": "Puerta Maya"
     }
    ]
   },
@@ -116,14 +114,12 @@
     {
      "date": "2026-09-26",
      "inWindow": true,
-     "terminal": "Puerta Maya",
-     "percent": 40
+     "terminal": "Puerta Maya"
     },
     {
      "date": "2026-09-30",
      "inWindow": true,
-     "terminal": "Puerta Maya",
-     "percent": 40
+     "terminal": "Puerta Maya"
     }
    ]
   },
@@ -154,14 +150,12 @@
     {
      "date": "2026-09-26",
      "inWindow": true,
-     "terminal": "Punta Langosta",
-     "percent": 40
+     "terminal": "Punta Langosta"
     },
     {
      "date": "2026-10-01",
      "inWindow": true,
-     "terminal": "Punta Langosta",
-     "percent": 40
+     "terminal": "Punta Langosta"
     }
    ]
   },
@@ -190,8 +184,7 @@
     {
      "date": "2026-09-26",
      "inWindow": true,
-     "terminal": "Puerta Maya",
-     "percent": 40
+     "terminal": "Puerta Maya"
     }
    ]
   },
@@ -222,8 +215,7 @@
     {
      "date": "2026-10-01",
      "inWindow": true,
-     "terminal": "International Pier",
-     "percent": 40
+     "terminal": "International Pier"
     }
    ]
   },
@@ -250,8 +242,7 @@
     {
      "date": "2026-09-29",
      "inWindow": true,
-     "terminal": "Puerta Maya",
-     "percent": 40
+     "terminal": "Puerta Maya"
     }
    ]
   },
@@ -282,8 +273,7 @@
     {
      "date": "2026-10-01",
      "inWindow": true,
-     "terminal": "International Pier",
-     "percent": 40
+     "terminal": "International Pier"
     }
    ]
   },
@@ -312,14 +302,12 @@
     {
      "date": "2026-09-25",
      "inWindow": true,
-     "terminal": "Punta Langosta",
-     "percent": 40
+     "terminal": "Punta Langosta"
     },
     {
      "date": "2026-10-02",
      "inWindow": true,
-     "terminal": "Punta Langosta",
-     "percent": 40
+     "terminal": "Punta Langosta"
     }
    ]
   },
@@ -375,8 +363,7 @@
     {
      "date": "2026-10-02",
      "inWindow": true,
-     "terminal": "Punta Langosta",
-     "percent": 40
+     "terminal": "Punta Langosta"
     }
    ]
   }

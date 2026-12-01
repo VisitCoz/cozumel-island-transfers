@@ -12,8 +12,6 @@ Sources, all read fresh on every run:
     port's forward list for the coming weeks.
   • /.netlify/functions/ships-today on the live site — the day-by-day window the booking
     bar uses, and the terminal the port lists for each ship in it.
-  • /.netlify/functions/port-rate on the live site — the discount for each date in that
-    window. Dates beyond it are shown WITHOUT a percent.
   • index.html — the vehicle price ladder (VEH) and drive times (DEST). Nothing is typed twice.
 
 The rules (Mike, 2026-09-24):
@@ -149,7 +147,7 @@ def summarize(name, rs, since):
                            for t, c in t12.items() if c == 1})
 
 
-def next_dates(name, live, rates, rows, today_iso):
+def next_dates(name, live, rows, today_iso):
     pub = live["published"]
     out = []
     for d in sorted(pub["byDay"]):
@@ -158,12 +156,8 @@ def next_dates(name, live, rates, rows, today_iso):
         hit = [s for s in pub["byDay"][d] if bsl.normalize(s["ship"]) == name]
         if not hit:
             continue
-        rate = rates(d)
         o = dict(date=d, inWindow=True, ships=len(pub["byDay"][d]),
                  terminal=bsl.normalize_terminal("TERMINAL " + hit[0]["port"]))
-        if rate.get("basis") == "published":
-            pcts = sorted(set(rate["vehicles"].values()))
-            o.update(ships=rate["ships"], percent=pcts[0], percentMax=pcts[-1])
         out.append(o)
     for r in sorted(rows, key=lambda r: r["date"]):
         if r["name"] == name and r["date"] > pub["to"] and r["status"] != "red":
@@ -429,30 +423,21 @@ def ship_page(x, ctx):
     # next dates
     items = []
     for o in x["next"]:
-        if o["inWindow"] and o.get("percent") is not None:
-            pct = f"{o['percent']}%" if o["percent"] == o["percentMax"] else f"{o['percent']}–{o['percentMax']}%"
-            ships = f"{o['ships']} ship{'s' if o['ships'] != 1 else ''} in port"
-            kind = "Quiet-day discount" if o["ships"] <= 4 else "Discount"
-            h = f"Next in Cozumel: {o['label']} · {ships} · {pct} off"
-            items.append(f'<li data-d="{o["date"]}" data-h="{E(h)}"><div class="d">{o["label"]}</div><div class="m"><span class="num">{ships}</span> · '
-                         f'<span class="pill go">{pct} off</span></div>'
-                         f'<div class="t">The port lists her {E(at(o["terminal"]))}. {kind} on every vehicle, applied at checkout.</div></li>')
-        elif o["inWindow"]:
+        if o["inWindow"]:
             ships = f"{o['ships']} ship{'s' if o['ships'] != 1 else ''} in port"
             h = f"Next in Cozumel: {o['label']} · {ships}"
             items.append(f'<li data-d="{o["date"]}" data-h="{E(h)}"><div class="d">{o["label"]}</div><div class="m"><span class="num">{ships}</span></div>'
-                         f'<div class="t">The port lists her {E(at(o["terminal"]))}. The booking bar shows your discount when you pick the date.</div></li>')
+                         f'<div class="t">The port lists her {E(at(o["terminal"]))}.</div></li>')
         else:
             h = f"Next in Cozumel: {o['label']} · {at(o['terminal'])} · day not published yet"
             items.append(f'<li data-d="{o["date"]}" data-h="{E(h)}"><div class="d">{o["label"]}</div><div class="m"><span class="pill no">Day not published yet</span></div>'
-                         f'<div class="t">On the port\'s forward list {E(at(o["terminal"]))}. No discount shown here yet.</div></li>')
+                         f'<div class="t">On the port\'s forward list {E(at(o["terminal"]))}.</div></li>')
     none = "Next in Cozumel: not on the port's schedule yet"
     first = re.search(r'data-h="([^"]*)"', items[0]).group(1) if items else E(none)
     nextsec = (f'<p class="headline num" id="nextH" data-none="{E(none)}">{first}</p>'
                + (f'<ul class="next">{"".join(items)}</ul>' if items else "")
                + f'<p class="muted" style="margin-top:14px">The port has published its day-by-day schedule to {ctx["pubTo"]}. '
-               f'“Ships in port” is the number of ships it lists for that day. Dates after {ctx["pubTo"]} come from its forward list, so no discount is shown '
-               f'for them here: the booking bar shows yours when you pick the date.</p>')
+               f'“Ships in port” is the number of ships it lists for that day. Dates after {ctx["pubTo"]} come from its forward list.</p>')
 
     walks = []
     for t in walk_terms:
@@ -499,7 +484,7 @@ def ship_page(x, ctx):
 <main>
 <section><div class="col"><h2>When is {E(name)} in Cozumel next?</h2>{nextsec}</div></section>
 <section><div class="col"><div class="price"><p class="pl">{E(f"Private round trip from ${v0['price']} for up to {v0['max']}, whole vehicle")}</p>
-  <p>Same price to anywhere on the island. Your discount is applied at checkout — there is no code to type.</p>
+  <p>Same price to anywhere on the island.</p>
   <a class="btn" href="{E(book_url(x))}">See your price</a></div></div></section>
 <section><div class="col"><h2>The walk to your van</h2><p>{E(walk_intro)}</p><div class="walks">{"".join(walks)}</div></div></section>
 <section><div class="col"><h2>Drive times</h2><p>From the cruise piers, as on our home page. One flat price per vehicle, whichever you choose.</p>
@@ -617,13 +602,6 @@ def main():
     live = get_json(f"{ORG}/.netlify/functions/ships-today")
     if "published" not in live:
         sys.exit(f"ships-today gave no schedule: {live}")
-    rate_cache = {}
-
-    def rates(d):
-        if d not in rate_cache:
-            rate_cache[d] = get_json(f"{ORG}/.netlify/functions/port-rate?date={d}&vehicle=van_1_4")
-        return rate_cache[d]
-
     VEH, DEST = site_tables()
     counted = max(r["date"] for r in happened)
     ctx = dict(VEH=VEH, DEST=DEST, pubTo=dt.date.fromisoformat(live["published"]["to"]).strftime("%a %-d %b"),
@@ -632,7 +610,7 @@ def main():
                todayL=today.strftime("%-d %B %Y"))
     pubs = [by_slug[s] for s in published]
     for x in pubs:
-        x["next"] = next_dates(x["name"], live, rates, rows, today_iso)
+        x["next"] = next_dates(x["name"], live, rows, today_iso)
 
     pages = {ROOT / "ships" / "index.html": index_page(index, set(published), ctx)}
     for x in pubs:
@@ -646,8 +624,7 @@ def main():
                    usualIf=f"one terminal has at least {int(MIN_SHARE * 100)}% of at least {MIN_CALLS} berthed calls in the last 12 months"),
         published=published,
         candidates=[x["slug"] for x in index if x["slug"] not in published],
-        ships=[{k: x[k] for k in keep} | dict(next=[{k: o[k] for k in ("date", "inWindow", "terminal")} | (
-            {"percent": o["percent"]} if o.get("percent") is not None else {}) for o in x["next"]]) for x in pubs],
+        ships=[{k: x[k] for k in keep} | dict(next=[{k: o[k] for k in ("date", "inWindow", "terminal")} for o in x["next"]]) for x in pubs],
         listed=[dict(slug=x["slug"], name=x["name"], calls12=x["calls12"], usualPier=x["usualPier"]) for x in index],
     )
 
@@ -658,7 +635,7 @@ def main():
         pier = f"usually {x['usualPier']} {x['usualHits']}/{x['berthed12']}" if x["usualPier"] else f"varies {x['byTerminal12']}"
         rank = index.index(x) + 1
         print(f"  #{rank:<3} {x['name']:<34} {x['calls12']:>3} calls/12m · {pier} · since Jan 2024 {x['byTerminal']}"
-              f" · next {[(o['date'], o.get('percent')) for o in x['next']]}")
+              f" · next {[o['date'] for o in x['next']]}")
 
     if args.dry_run:
         print("\n--dry-run: nothing written")
