@@ -8,13 +8,16 @@ const crypto = require('crypto');
 // One list, one truth. The site shows these prices; this file charges them.
 // Amounts are USD. We charge in USD so the card statement matches the page —
 // never a hard-coded peso rate, which drifts and turns into a surprise charge.
+// Mike, 1 Dec 2026: these six flat prices, no discount of any kind. From that day the 1–4 tier is a
+// Jeep Renegade; a booking paid before keeps the name it stored ("Private minivan"), and every reader
+// uses that stored name, never the slug.
 const VEHICLES = [
-  { slug: 'van_1_4',   name: 'Private minivan',   maxPax: 4,  usd: 150 },
-  { slug: 'van_1_6',   name: 'Private minivan',   maxPax: 6,  usd: 250 },
-  { slug: 'van_7_14',  name: 'Large private van', maxPax: 14, usd: 425 },
-  { slug: 'van_15_18', name: 'Extra-large van',   maxPax: 18, usd: 549 },
-  { slug: 'coach_20',  name: 'Mini coach',        maxPax: 20, usd: 609 },
-  { slug: 'bus_40',    name: 'Private bus',       maxPax: 40, usd: 899 },
+  { slug: 'van_1_4',   name: 'Jeep Renegade',     maxPax: 4,  usd: 119 },
+  { slug: 'van_1_6',   name: 'Private minivan',   maxPax: 6,  usd: 199 },
+  { slug: 'van_7_14',  name: 'Large private van', maxPax: 14, usd: 349 },
+  { slug: 'van_15_18', name: 'Extra-large van',   maxPax: 18, usd: 479 },
+  { slug: 'coach_20',  name: 'Mini coach',        maxPax: 20, usd: 549 },
+  { slug: 'bus_40',    name: 'Private bus',       maxPax: 40, usd: 729 },
 ];
 
 const DESTINATIONS = {
@@ -76,26 +79,31 @@ const COZUMEL_UTC_OFFSET = '-05:00';   // no daylight saving, year round
 
 const vehicleFor = (pax) => VEHICLES.find(v => pax <= v.maxPax) || null;
 
-// ---------- The shared minivans ----------
-// Both Private minivans (up to 4, up to 6) run on the two minivans Visit Cozumel and Tierra Maya
-// also sell (Mike, 2026-10-17: "Our minivans: count them"). The larger vans come from the transport provider and are not in it.
+// ---------- The shared minivans and Jeeps ----------
+// The Private minivan (up to 6) runs on the minivans Visit Cozumel and Tierra Maya also sell (Mike,
+// 2026-10-17: "Our minivans: count them"), and since 1 Dec 2026 the Jeep Renegade (up to 4) on the Jeeps
+// they share. The larger vans come from the transport provider and are not in it.
 // Visit Cozumel's availability engine is the referee: it counts every site's bookings plus the
 // Jeep and Minivan calendars, and answers only sold out or not — never how many (Mike, 2026-09-29).
-// true = a minivan is free that day · false = booked · null = no clear answer (fail closed).
-const SHARED_MINIVANS = ['van_1_4', 'van_1_6'];
+// true = one is free that day · false = booked · null = no clear answer (fail closed).
+const SHARED_MINIVANS = ['van_1_6'];
+const SHARED_JEEPS = ['van_1_4'];
 const SHARED_FLEET_URL = 'https://www.visitcozumel.com.mx/.netlify/functions/availability?date=';
 // Past 400 days the engine answers nothing (its own cut-off), so the checkout sends those to WhatsApp.
 const pastFleetHorizon = (dateIso) => dateIso > new Date(Date.now() + 400 * 864e5).toISOString().slice(0, 10);
-async function minivanFree(dateIso) {
+// One engine call. `product` is the engine's own code for the vehicle: 'vc_minivan' or 'vc_jeep'.
+async function fleetFree(dateIso, product) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 6000);
   try {
     const res = await fetch(SHARED_FLEET_URL + encodeURIComponent(dateIso), { signal: ctl.signal, headers: { Accept: 'application/json' } });
     if (!res.ok) return null;
-    const m = (((await res.json()) || {}).products || {}).vc_minivan;
+    const m = (((await res.json()) || {}).products || {})[product];
     return m && typeof m.sold_out === 'boolean' ? !m.sold_out : null;
   } catch { return null; } finally { clearTimeout(timer); }
 }
+const minivanFree = (dateIso) => fleetFree(dateIso, 'vc_minivan');
+const jeepFree = (dateIso) => fleetFree(dateIso, 'vc_jeep');
 
 const json = (statusCode, body) => ({
   statusCode,
@@ -354,6 +362,12 @@ async function bookingsOn(dateIso) {
     note: String(pi.metadata.guest_note || '').trim(),
     amount: (pi.amount || 0) / 100,
     currency: (pi.currency || '').toUpperCase(),
+    // Appended 1 Dec 2026, after every key above, so nothing before them moves. Where she is
+    // collected, where she goes, and 'pier' or 'address' ('' on a booking made before that day).
+    // manifestEmail prints the first two for an address pickup only.
+    pickupAddr: pi.metadata.pickup_addr || '',
+    dropoff: pi.metadata.dropoff || '',
+    pickupKind: pi.metadata.pickup_kind || '',
   }));
 
   // A booking whose name, phone or email was asked on Stripe's pay page has none of them in
@@ -425,7 +439,7 @@ const minutesOf = (t) => {
 
 module.exports = {
   VEHICLES, DESTINATIONS, ADMISSION, CURRENCY, BOOKING_CUTOFF_HOUR, FLEET_RUNS_PER_DAY,
-  COZUMEL_UTC_OFFSET, vehicleFor, SHARED_MINIVANS, minivanFree, pastFleetHorizon, json, stripe, verifyStripeSignature, bookings,
+  COZUMEL_UTC_OFFSET, vehicleFor, SHARED_MINIVANS, minivanFree, SHARED_JEEPS, jeepFree, pastFleetHorizon, json, stripe, verifyStripeSignature, bookings,
   calendar, calendarConfigured,
   sendEmail, teamEmails, bookingsOn, tomorrowInCozumel, minutesOf,
   contactFrom, SHIP_NOT_GIVEN, STRICT_PHONE,

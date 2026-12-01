@@ -1,4 +1,6 @@
 // The ship discount — how quiet is the port on her day, and what does that earn her.
+// 🚨 Retired 1 Dec 2026 (flat prices, Mike's word): the GET below answers zero and nothing charges this
+// rule any more. What follows describes it as it ran from 2026-09-23 to that day.
 //
 // One rule, used twice: index.html shows it in step 2 the moment she types her ship, and
 // create-checkout.js works it out AGAIN from her date before it touches Stripe. The browser
@@ -121,36 +123,34 @@ exports.handler = async (event) => {
 
   const cruise = !['0', 'false', 'no'].includes(String(q.cruise ?? '1').toLowerCase());
 
-  let cal = null, error = null;
-  try { cal = await publishedCalendar(); } catch (e) { error = e.message; }
-  const ships = shipsOn(dateISO, cal);
-
+  // 🚨 Since 1 Dec 2026 the prices are flat (Mike: no discount of any kind) and create-checkout.js
+  // charges the list price. This answer says so: zero for every vehicle, every day, every guest, and
+  // no schedule fetch. A tab opened before that day that asks here again gets zero, so its page shows
+  // its old list price with no discount card, which is more than Stripe now asks for every vehicle.
+  // (An answer such a tab already fetched before the deploy stays in that tab; that residue is accepted.)
+  // Same keys, same headers. rateFor, publishedCalendar and shipsOn stay as they were.
   const vehicles = {};
-  for (const slug of SLUGS) {
-    vehicles[slug] = rateFor({ dateISO, vehicleSlug: slug, cruise, ships }).percent;
-  }
-  const any = rateFor({ dateISO, vehicleSlug, cruise, ships });
+  for (const slug of SLUGS) vehicles[slug] = 0;
 
   return {
     statusCode: 200,
     headers: {
       'Content-Type': 'application/json',
-      'Cache-Control': error ? 'public, max-age=300' : 'public, max-age=600, s-maxage=600',
+      'Cache-Control': 'public, max-age=600, s-maxage=600',
       'Access-Control-Allow-Origin': '*'
     },
     body: JSON.stringify({
       date: dateISO,
       vehicle: vehicleSlug,
       cruise,
-      percent: any.percent,        // the answer for the vehicle asked for
-      basis: any.basis,            // 'published' | 'average' | 'floor'
-      ships: any.ships,            // ships in port that day, or null when not published
-      shipsPerDay: any.shipsPerDay,
-      window: cal ? cal.window : null,
-      vehicles,                    // percent per vehicle slug
-      notCruise: FLOOR,
+      percent: 0,                  // the answer for the vehicle asked for: always 0
+      basis: 'flat',
+      ships: null,
+      shipsPerDay: (AVERAGES.byMonth[dateISO.slice(5, 7)] || {}).shipsPerDay,
+      window: null,
+      vehicles,                    // 0 for every vehicle slug
+      notCruise: 0,
       source: 'apiqroo.com.mx',
-      ...(error ? { error } : {})
     })
   };
 };

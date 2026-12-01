@@ -32,7 +32,7 @@ const REFUSALS_TOKEN = () => process.env.REFUSALS_TOKEN;
 
 // Best-effort value of what walked away, using our own list price. For a group too big for
 // any single vehicle, assume the buses it would have taken — a 60-person group is two runs.
-const BUS_MAX = 40, BUS_USD = 899;
+const BUS_MAX = 40, BUS_USD = 729;
 function estimateUsd(pax, vehicleUsd) {
   if (vehicleUsd) return vehicleUsd;
   if (!pax || pax < 1) return null;
@@ -83,7 +83,10 @@ async function logRefusal(r) {
     wouldHavePaidUsd: estimateUsd(r.pax, r.vehicleUsd),
   };
   try {
-    const out = await call('record', { refusal });
+    // At most 3 seconds (1 Dec 2026): the checkout can already have waited 6 for the shared-fleet answer, and
+    // Netlify stops the function at 10. A write not done by then is given up and dropped (one console.error
+    // below); the guest's answer does not change.
+    const out = await call('record', { refusal }, 3000);
     if (!out || out.ok !== true) throw new Error(out && out.error ? out.error : 'unknown');
     return true;
   } catch (err) {

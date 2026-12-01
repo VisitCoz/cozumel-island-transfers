@@ -198,13 +198,18 @@ function manifestEmail(date, runs) {
   // its reference, so dispatch looks the booking up rather than making a sign with nothing on
   // it. Only this list says it: her own day-before email never does. A run with a name prints
   // exactly as it always has.
+  //
+  // A booking from the page of 1 Dec 2026 (it has pickupKind: 'pier' or 'address') adds one line under
+  // its run, "From <pickup> → <drop-off>", because that page files most trips as "Somewhere else on the
+  // island" and dispatch must see the place she typed. A run without pickupKind prints exactly as before.
   const rows = runs.map(r => `
     <tr style="border-top:1px solid #E5E5E7">
       <td style="padding:10px 8px 10px 0;font-weight:800;color:#0F2C44;white-space:nowrap">${esc(r.pickup)}</td>
       <td style="padding:10px 8px">
         <div style="font-weight:700;color:#0F2C44">${esc(r.destination)}</div>
         <div style="font-size:12.5px;color:#6E6E73">${String(r.guest || '').trim() ? esc(r.guest) : 'Name not read: see the booking email'} · ${r.pax} pax · ${esc(r.vehicle)}</div>
-        <div style="font-size:12.5px;color:#6E6E73">${esc(r.ship)}</div>${r.note ? `
+        <div style="font-size:12.5px;color:#6E6E73">${esc(r.ship)}</div>${r.pickupKind ? `
+        <div style="font-size:12.5px">From ${esc(r.pickupAddr)} → ${esc(r.dropoff)}</div>` : ''}${r.note ? `
         <div style="font-size:12.5px;color:#0F2C44">Guest note: ${esc(r.note)}</div>` : ''}
       </td>
       <td style="padding:10px 0;text-align:right;white-space:nowrap">
@@ -239,8 +244,13 @@ const manifestSubject = (date, runs) =>
 // Meeting point and times only. No driver name, no vehicle, no plate — so
 // nothing has to be assigned a day ahead just to send this.
 function guestEmail(r) {
+  // A pickup she typed (pickupKind 'address', from 1 Dec 2026) is not sent to a terminal: the preview line
+  // and the "Where" paragraph with the three terminals become the booking email's own sentence. Every
+  // other run gets this email exactly as before.
+  const address = r.pickupKind === 'address';
+  const meets = `Your driver meets you at ${r.pickupAddr} at ${r.pickup}, Cozumel local time. The day before, we confirm on WhatsApp.`;
   return `
-  ${preheader(`Look for our representative just outside the terminal at ${r.pickup}, holding a sign with your name.`)}
+  ${preheader(address ? meets : `Look for our representative just outside the terminal at ${r.pickup}, holding a sign with your name.`)}
   <div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:520px;
               margin:0 auto;color:#0E0E10;line-height:1.55">
     <div style="background:#0F2C44;color:#fff;padding:20px;border-radius:12px 12px 0 0">
@@ -253,7 +263,8 @@ function guestEmail(r) {
         everything you need.</p>
 
       <div style="background:#F4F8FA;border:1px solid #E5E5E7;border-radius:10px;padding:14px 16px">
-        <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8C9AAB">Where</div>
+        <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8C9AAB">Where</div>${address ? `
+        <p style="margin:5px 0 0">${esc(meets)}</p>` : `
         <p style="margin:5px 0 10px">Cozumel has three cruise terminals. Open the one your ship
           docks at — each has photos and a landmark you can find without a phone signal.</p>
         ${MEETING_POINTS.map(t => `
@@ -261,7 +272,7 @@ function guestEmail(r) {
           <a href="${SITE}/meet/${t.slug}.html"
              style="color:#0F62D6;font-weight:700;text-decoration:none;font-size:16px">${t.name} &rarr;</a>
           <div style="font-size:13.5px;color:#6E6E73;margin-top:1px">${t.hint}</div>
-        </div>`).join('')}
+        </div>`).join('')}`}
       </div>
 
       <table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:16px">
@@ -309,6 +320,10 @@ function confirmationEmail(m, amount, currency, email) {
     ? `\n      <p style="margin:14px 0 0">Your day was a quiet one at the port, so your` +
       ` vehicle was ${d.percent}% off${d.prices ? `: ${d.prices}` : ''}.</p>`
     : '';
+  // A pickup she typed (a hotel, a home: pickup_kind 'address', from 1 Dec 2026) is not sent to a pier:
+  // the meeting-point paragraph and the three terminals become one sentence. A booking without
+  // pickup_kind, or a pier one, gets this email exactly as before.
+  const address = m.pickup_kind === 'address';
   return `
   ${preheader(`You're booked for ${prettyDateFull(m.date)}. Your reference is ${m.booking_ref}.`)}
   <div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:520px;
@@ -349,7 +364,8 @@ function confirmationEmail(m, amount, currency, email) {
         Many ships run an hour ahead.</p>${discountNote}
 
       <div style="background:#F4F8FA;border:1px solid #E5E5E7;border-radius:10px;padding:14px 16px;margin-top:18px">
-        <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8C9AAB">What happens next</div>
+        <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8C9AAB">What happens next</div>${address ? `
+        <p style="margin:7px 0 0">Your driver meets you at ${esc(m.pickup_addr)} at ${esc(m.pickup)}, Cozumel local time. The day before, we confirm on WhatsApp.</p>` : `
         <p style="margin:7px 0 0">The day before you travel we'll email you your meeting point with
           photographs, so you can find us without a phone signal. Cozumel has three cruise
           terminals — you can look at all three now:</p>
@@ -358,7 +374,7 @@ function confirmationEmail(m, amount, currency, email) {
           <a href="${SITE}/meet/${t.slug}.html"
              style="color:#0F62D6;font-weight:700;text-decoration:none;font-size:15px">${t.name} &rarr;</a>
           <div style="font-size:13px;color:#6E6E73;margin-top:1px">${t.hint}</div>
-        </div>`).join('')}
+        </div>`).join('')}`}
       </div>
 
       <div style="margin-top:18px">

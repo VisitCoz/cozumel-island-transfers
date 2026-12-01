@@ -43,6 +43,7 @@
  * 4. Project Settings → Script Properties:
  *      CIT_CALENDAR_ID    primary
  *      CIT_SHARED_TOKEN   a long random string — run makeToken() once and copy the log
+ *      JEEP_CALENDAR_ID   the shared Jeep calendar's id (its Settings → Integrate calendar → Calendar ID)
  * 5. Services (+) → Google Calendar API → v3, identifier "Calendar".
  *    (If this repo's appsscript.json was pushed, it is already declared.)
  * 6. Deploy → New deployment → Web app.
@@ -72,6 +73,10 @@ var DISPATCH_MINUTES = 30;
 // The shared Minivan calendar (Jeep + Minivan pool with Visit Cozumel and Tierra Maya, Mike 2026-10-17).
 // Shared with hello@ ("Make changes to events") from the account that owns it.
 var MINIVAN_CALENDAR_ID = '0042044e539ce3b7177411b6dd0a48eddf1e4f178d853065a167327ff74ce292@group.calendar.google.com';
+// The shared Jeep calendar, held by the Jeep Renegade (up to 4) from 1 Dec 2026. Its id is the Script
+// Property JEEP_CALENDAR_ID, not a literal here: this file is in a public repo. Shared with hello@
+// ("Make changes to events") from the account that owns it; fleetAccess() says whether it is.
+function jeepCalendarId() { return prop('JEEP_CALENDAR_ID'); }
 
 /** Run this once from the editor, then paste the result into Script Properties. */
 function makeToken() {
@@ -337,16 +342,27 @@ function insertDispatch(b) {
  * 🚨 The engine reads the TITLE: "Minivan" is the word that makes it count one minivan. Keep the
  * guest's name and the ref out of the title (a name with "XL" or "cancel" in it would be misread).
  * Same rules as insertDispatch: no invitation, never throws; true / false (already there) / a string.
+ * From 1 Dec 2026 a Jeep Renegade booking (up to 4) goes on the shared Jeep calendar the same way, titled
+ * "CIT · Jeep · N pax · <destination>": "Jeep" is the word that makes the engine count one Jeep. The choice
+ * follows the vehicle NAME the booking stored, so a 1–4 booking paid before that day ("Private minivan")
+ * still holds a minivan.
  */
 function insertFleet(b) {
+  if (/jeep/i.test(String(b.vehicle || ''))) {
+    var jeepId = jeepCalendarId();
+    if (!jeepId) return 'error: JEEP_CALENDAR_ID is not set in Script Properties';
+    var j = insertFleetOnce(b, jeepId, 'Jeep');
+    if (typeof j === 'string') { Utilities.sleep(2000); j = insertFleetOnce(b, jeepId, 'Jeep'); }   // one second try for a passing hiccup
+    return j;
+  }
   if (!/minivan/i.test(String(b.vehicle || ''))) return 'not a minivan';
   if (!MINIVAN_CALENDAR_ID) return 'error: MINIVAN_CALENDAR_ID is not set';
-  var r = insertFleetOnce(b);
-  if (typeof r === 'string') { Utilities.sleep(2000); r = insertFleetOnce(b); }   // one second try for a passing hiccup
+  var r = insertFleetOnce(b, MINIVAN_CALENDAR_ID, 'Minivan');
+  if (typeof r === 'string') { Utilities.sleep(2000); r = insertFleetOnce(b, MINIVAN_CALENDAR_ID, 'Minivan'); }   // one second try for a passing hiccup
   return r;
 }
 
-function insertFleetOnce(b) {
+function insertFleetOnce(b, calendar, word) {
   try {
     var start = new Date(b.date + 'T' + timeOf(b.pickup) + '-05:00');
     var end = new Date(b.date + 'T' + timeOf(b.ret) + '-05:00');
@@ -354,13 +370,13 @@ function insertFleetOnce(b) {
     if (end <= start) end = new Date(start.getTime() + EVENT_MINUTES * 60 * 1000);   // never an empty range
     Calendar.Events.insert({
       id: eventIdFor(b.ref, 'fleet'),
-      summary: 'CIT · Minivan · ' + b.pax + ' pax · ' + b.destination,
+      summary: 'CIT · ' + word + ' · ' + b.pax + ' pax · ' + b.destination,
       description: [b.ref, 'Guest: ' + (b.guest || ''), 'Pick-up: ' + b.pickup, 'Return: ' + b.ret,
         'Cancelled or refunded? Delete this event (or add "cancel" to its title): the websites count it until then.'].join('\n'),
       start: { dateTime: b.date + 'T' + timeOf(b.pickup), timeZone: TIMEZONE },
       end: { dateTime: Utilities.formatDate(end, TIMEZONE, "yyyy-MM-dd'T'HH:mm:ss"), timeZone: TIMEZONE },
       extendedProperties: { private: opsProperties(b, 'fleet') }
-    }, MINIVAN_CALENDAR_ID, { sendUpdates: 'none' });
+    }, calendar, { sendUpdates: 'none' });
     return true;
   } catch (err) {
     if (isDuplicate(err)) return false;
@@ -369,16 +385,29 @@ function insertFleetOnce(b) {
 }
 
 /**
- * Read-only: can this account reach the shared Minivan calendar? Reads one event, writes nothing.
+ * Read-only: can this account reach the shared Minivan and Jeep calendars? Reads one event from each,
+ * writes nothing. `minivan` is 'ok' or the error, exactly as it always was. `jeep` is 'ok: <the calendar's
+ * own name>' or the error: JEEP_CALENDAR_ID is typed in by hand, any calendar hello@ can write to would
+ * pass, and only its name shows a wrong one.
  */
 function fleetAccess() {
-  if (!MINIVAN_CALENDAR_ID) return out({ minivan: 'error: MINIVAN_CALENDAR_ID is not set' });
+  return out({
+    minivan: fleetAccessTo(MINIVAN_CALENDAR_ID, 'MINIVAN_CALENDAR_ID is not set', false),
+    jeep: fleetAccessTo(jeepCalendarId(), 'JEEP_CALENDAR_ID is not set in Script Properties', true)
+  });
+}
+
+function fleetAccessTo(id, unset, named) {
+  if (!id) return 'error: ' + unset;
   try {
-    // The list answer carries this account's role on the calendar; only writer/owner can add bookings.
-    var role = Calendar.Events.list(MINIVAN_CALENDAR_ID, { maxResults: 1, timeMin: new Date().toISOString() }).accessRole;
-    return out({ minivan: role === 'writer' || role === 'owner' ? 'ok' : 'error: can only ' + (role || 'see') + ' — needs "Make changes to events"' });
+    // The list answer carries this account's role on the calendar, and the calendar's own name (`summary`);
+    // only writer/owner can add bookings.
+    var list = Calendar.Events.list(id, { maxResults: 1, timeMin: new Date().toISOString() });
+    var role = list.accessRole;
+    if (role !== 'writer' && role !== 'owner') return 'error: can only ' + (role || 'see') + ' — needs "Make changes to events"';
+    return named ? 'ok: ' + (list.summary || '') : 'ok';
   } catch (err) {
-    return out({ minivan: 'error: ' + String((err && err.message) || err) });
+    return 'error: ' + String((err && err.message) || err);
   }
 }
 
@@ -400,7 +429,9 @@ function cancelBooking(b) {
       if (!/404|410|[Nn]ot ?[Ff]ound|deleted/.test(String((err && err.message) || err))) throw err;
     }
   });
-  [[DISPATCH_CALENDAR_ID, 'dispatch'], [MINIVAN_CALENDAR_ID, 'fleet']].forEach(function (c) {
+  // The Jeep calendar last: a booking holds a minivan or a Jeep, never both, so one of the two removes
+  // answers 404 (ignored below), and a Jeep calendar that cannot be reached never stops the others.
+  [[DISPATCH_CALENDAR_ID, 'dispatch'], [MINIVAN_CALENDAR_ID, 'fleet'], [jeepCalendarId(), 'fleet']].forEach(function (c) {
     if (!c[0]) return;
     try {
       Calendar.Events.remove(c[0], eventIdFor(b.ref, c[1]), { sendUpdates: 'none' });

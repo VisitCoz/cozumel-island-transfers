@@ -101,6 +101,10 @@ exports.handler = async (event) => {
   // nobody gets the file. When it did not, the file is the fallback for both.
   let calendarOk = false;
   let fleetProblem = '';
+  // Which shared calendar this booking holds is read from the vehicle NAME it stored, never the slug.
+  // A 1–4 booking paid before 1 Dec 2026 is "Private minivan" and keeps holding a minivan (on a Stripe
+  // retry too); one paid since is "Jeep Renegade" and holds a Jeep. The calendar script decides the same way.
+  const jeep = /jeep/i.test(m.vehicle_name || '');
 
   // Put it on the shared calendar FIRST, before anything is mailed.
   //
@@ -136,6 +140,9 @@ exports.handler = async (event) => {
       // booking with no `fleet` answer means the script deployment is older than this code.
       const minivan = /minivan/i.test(m.vehicle_name || m.vehicle || '');
       if (minivan && r.fleet !== true && r.fleet !== false) fleetProblem = String(r.fleet || 'the calendar script did not answer for the Minivan calendar');
+      // The same for the shared Jeep calendar. A script deployment older than this code answers a Jeep
+      // with 'not a minivan': that is an alert here, never silence.
+      if (jeep && r.fleet !== true && r.fleet !== false) fleetProblem = String(r.fleet || 'the calendar script did not answer for the Jeep calendar');
     } catch (err) {
       console.error('calendar write failed', m.booking_ref, err);
       failures.push('calendar');
@@ -143,11 +150,18 @@ exports.handler = async (event) => {
   }
 
   if (fleetProblem) {
-    console.error('minivan calendar write failed', m.booking_ref, fleetProblem);
+    console.error(jeep ? 'jeep calendar write failed' : 'minivan calendar write failed', m.booking_ref, fleetProblem);
     const to = teamEmails();
     if (to.length) {
       try {
-        await sendEmail({
+        await sendEmail(jeep ? {
+          to,
+          subject: `JEEP NOT HELD · ${m.date || ''} · ${m.booking_ref || ''}`,
+          html: `<p>A paid ${m.vehicle_name || 'Jeep'} booking on <b>${m.date || ''}</b> (${m.booking_ref || ''}, ${Number(m.pax) || 0} pax, pickup ${m.pickup || ''}, back ${m.ret || ''}) could not be put on the <b>Jeep Tourrr</b> calendar: ${String(fleetProblem).replace(/[<>&]/g, '')}.</p>`
+            + '<p>Until someone adds it there, Visit Cozumel and Tierra Maya can sell that Jeep again. Add an event to Jeep Tourrr by hand, titled '
+            + `<b>CIT · Jeep · ${Number(m.pax) || 0} pax · ${m.destination_name || m.destination || ''}</b>, then check the calendar is still shared with hello@cozumelislandtransfers.com ("Make changes to events").</p>`,
+          idempotencyKey: `fleet-${s.id}`,
+        } : {
           to,
           subject: `MINIVAN NOT HELD · ${m.date || ''} · ${m.booking_ref || ''}`,
           html: `<p>A paid ${m.vehicle_name || 'minivan'} booking on <b>${m.date || ''}</b> (${m.booking_ref || ''}, ${Number(m.pax) || 0} pax, pickup ${m.pickup || ''}, back ${m.ret || ''}) could not be put on the <b>Minivan 240/AV</b> calendar: ${String(fleetProblem).replace(/[<>&]/g, '')}.</p>`
