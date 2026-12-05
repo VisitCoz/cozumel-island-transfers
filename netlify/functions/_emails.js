@@ -82,24 +82,29 @@ const isTestBooking = (m) => {
 // peso payment reads "MX$3,510.00 MXN (≈ US$180 at 19.5 MXN/USD)" instead.
 //
 // The dollars are WHOLE dollars at that booking's own rate (Mike, 5 Dec 2026): a guest never sees
-// cents the page never showed. MX$6,806 divided by 19.5 is 349.03, but she was quoted US$349. A peso
-// booking that stored no rate reads at 18, the rate every peso booking before 5 Dec was charged at.
+// cents the page never showed. MX$6,806 divided by 19.5 is 349.03, but she was quoted US$349.
 //
 // Returns '' for any other currency, and the callers then build exactly the string they
 // always have — every USD booking is unchanged down to the byte. Never throws: anything
 // odd falls back to ''. Nothing raw from the metadata reaches the HTML — the rate is parsed
 // and re-rendered.
-function pesoPaid(m, amount, currency) {
+function pesoPaid(m, amount, currency, created) {
   try {
     if (String(currency ?? '').trim().toUpperCase() !== 'MXN') return '';
     const n = Number(amount);
     if (!Number.isFinite(n)) return '';
     const money = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const stored = Number(String((m || {}).fx_rate ?? '').trim());
-    const rate = (Number.isFinite(stored) && stored > 0) ? stored : 18;
+    const rate = (Number.isFinite(stored) && stored > 0) ? stored : rateWhenOpened(created);
     return `MX$${money(n)} MXN (≈ US$${dollarsPaid(m, n, rate).toLocaleString('en-US')} at ${rate} MXN/USD)`;
   } catch { return ''; }
 }
+
+// A peso booking that stored no fx_rate (a hand-made pay link, say) is read at the rate in force when its
+// Stripe session was created (`created`, Unix seconds): 18 before 5 Dec 2026 12:00 UTC, 19.5 from then or
+// when the time is unknown. 19.5 is FX_MXN_PER_USD in create-checkout.js: a new rate there adds a step here.
+const RATE_19_5_FROM = Date.UTC(2026, 11, 5, 12) / 1000;
+const rateWhenOpened = (created) => (Number(created) > 0 && Number(created) < RATE_19_5_FROM) ? 18 : 19.5;
 
 // Whole dollars from the pesos paid. create-checkout charges each line round(usd × rate) whole
 // pesos, so each line turned back on its own is its dollar price exactly; the total turned back at
@@ -131,7 +136,7 @@ const preheader = (text) => `
   </div>`;
 
 // ---------- 1. A booking just came in → the team ----------
-function bookingEmail(m, amount, currency, email) {
+function bookingEmail(m, amount, currency, email, created) {
   // The button is built from the stored number's digits, as it always has been. The one
   // exception is a phone the webhook marked (`noWhatsAppLink`): taken from Stripe's pay page
   // and not a clean "+<digits>" (Apple Pay and Google Pay pass a number on as she saved it).
@@ -187,7 +192,7 @@ function bookingEmail(m, amount, currency, email) {
               like every other optional row it is simply absent when she left it empty —
               or typed only spaces, hence the trim. */''}
         ${row('Guest note', String(m.guest_note || '').trim())}
-        ${row('Paid', pesoPaid(m, amount, currency) || `$${amount.toFixed(2)} ${currency}`)}${discountRow}
+        ${row('Paid', pesoPaid(m, amount, currency, created) || `$${amount.toFixed(2)} ${currency}`)}${discountRow}
         ${row('Admission prepaid', m.admission_prepaid === 'true' ? 'Yes' : 'No')}
         ${row('Reference', m.booking_ref)}
         ${/* Which site sold it. cozumeltransfers.org stamps `site` on every session;
@@ -327,9 +332,9 @@ const guestSubject = (r) => `Tomorrow: Cozumel transfer to ${r.destination}`;
 // we will message her once the port publishes, and no code sends that. Repeating the
 // promise here would amplify it. What this says instead is true: all three meeting points
 // now, and the day-before email that daily-manifest.js really does send.
-function confirmationEmail(m, amount, currency, email) {
+function confirmationEmail(m, amount, currency, email, created) {
   const first = m.guest ? esc(String(m.guest).split(' ')[0]) : '';
-  const paid = pesoPaid(m, amount, currency) || `$${Number(amount).toFixed(2)} ${esc(currency || 'USD')}`;
+  const paid = pesoPaid(m, amount, currency, created) || `$${Number(amount).toFixed(2)} ${esc(currency || 'USD')}`;
   const adm = m.admission_prepaid === 'true';
   // Empty for every .com booking — see quietDayDiscount. It carries its own newline and
   // indent so that, when there is no discount, this email is unchanged down to the byte.

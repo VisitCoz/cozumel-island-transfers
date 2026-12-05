@@ -207,7 +207,7 @@ exports.handler = async (event) => {
         bcc: onBrand.length ? offBrand : undefined,
         replyTo: email || undefined,
         subject: bookingSubject(mc),
-        html: bookingEmail(mc, amount, currency, email),
+        html: bookingEmail(mc, amount, currency, email, s.created),
         // Same rule as the guest's copy: only when the calendar did not take it.
         // Once the shared calendar has the booking the team is already covered, and the
         // attachment actively hurts — Gmail turns it into an "Add to calendar" card, checks
@@ -240,7 +240,7 @@ exports.handler = async (event) => {
       await sendEmail({
         to: email,
         subject: confirmationSubject(mc),
-        html: confirmationEmail(mc, amount, currency, email),
+        html: confirmationEmail(mc, amount, currency, email, s.created),
         attachments: fallbackIcs,
         idempotencyKey: `guest-${s.id}`,
       });

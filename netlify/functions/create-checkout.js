@@ -15,6 +15,14 @@ const { validDate } = require('./port-rate');
 const pad = (n) => String(n).padStart(2, '0');
 const hour12 = (h) => `${h % 12 === 0 ? 12 : h % 12}:00 ${h >= 12 ? 'PM' : 'AM'}`;
 
+// A cruise pier TYPED into the page's From box (see pickupKind below), case-insensitive: the three terminals
+// as the site names them, and the words a cruise guest uses for them in English and Spanish. A place that only
+// has a pier or a terminal is not one: the ferry and its operators (Muelle Fiscal, the Playa del Carmen ferry
+// terminal), the bus, the marina, a hotel's dock, a home. Those stay addresses.
+const CRUISE_PIER = /\b(puerta\s+maya|punta\s+langosta|ssa|international\s+(cruise\s+)?(pier|terminal)|cruise\s+(pier|port|terminal|ship|dock)s?|cruceros?|muelles?|piers?|terminal(es)?)\b/i;
+const NOT_CRUISE_PIER = /\b(ferr(y|i|ies)|fiscal|ultramar|winjet|waterjets?|transcaribe|playa\s+del\s+carmen|bus(es)?|autob[uú]s(es)?|ado|marina|caleta|abrigo|hotel|resort|inn|suites?|villas?|casas?|condos?|condominios?|apartments?|departamentos?|airbnb|hostal|hostel|posada|beach|club)\b/i;
+const typedCruisePier = (text) => CRUISE_PIER.test(String(text || '')) && !NOT_CRUISE_PIER.test(String(text || ''));
+
 // ---- the price: flat, per vehicle ----
 //
 // Mike, 1 Dec 2026: the six prices in VEHICLES (_cit.js) are the only prices. No discount of any
@@ -243,7 +251,11 @@ exports.handler = async (event) => {
   // Where the trip starts, as the page of 1 Dec 2026 says it: 'pier' (a pier chip, or "pier not known
   // yet") or 'address' (anything she typed). Filed only when it is one of the two; an older tab sends
   // nothing and its booking is filed exactly as before, with no such key.
-  const pickupKind = ['pier', 'address'].includes(b.pickupKind) ? b.pickupKind : '';
+  // A cruise guest who TYPES her pier ("Puerta Maya", "SSA terminal") instead of tapping its chip is filed
+  // as 'pier', so her emails, invitation and calendar file send her to the representative with the sign.
+  // What she typed stays her pickup (pickup_addr below). See CRUISE_PIER at the top.
+  const typedPier = b.pickupKind === 'address' && typedCruisePier(b.pickup);
+  const pickupKind = typedPier ? 'pier' : ['pier', 'address'].includes(b.pickupKind) ? b.pickupKind : '';
 
   const meta = {
     booking_ref: ref,
