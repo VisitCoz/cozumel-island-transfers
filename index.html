@@ -2040,7 +2040,9 @@ function downloadICS(){
   const day = $('barDate').value, start = +S.pick, end = start + S.dur;
   const esc = s => String(s).replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');
   const loc = S.kind === 'address' ? S.from : 'Cozumel cruise terminal — our meeting point, just outside';
-  const notes = `Booking ${ref}. Look for a sign reading ${(S.name||'YOUR NAME').toUpperCase()}. `
+  /* An address pickup: her driver comes to that address, no sign to look for (Mike, 5 Dec 2026). Twin: _ics.js. */
+  const notes = `Booking ${ref}. ${S.kind === 'address' ? 'Your driver will be waiting at your pickup address at your pickup time.'
+    : `Look for a sign reading ${(S.name||'YOUR NAME').toUpperCase()}.`} `
     + `${placeName() ? v.name + ' to ' + placeName() : v.name + ', round trip'}. Paid in full — nothing to pay the driver. `
     + `Message us on WhatsApp: wa.me/${WA_NUMBER} (+52 987 119 7796). We answer in English.`;
   const ev = (uid, summary, h, place, alarmMins) => [
@@ -2054,7 +2056,7 @@ function downloadICS(){
 
   const ics = ['BEGIN:VCALENDAR','VERSION:2.0',
     'PRODID:-//Cozumel Transfers//Transfer//EN','CALSCALE:GREGORIAN',
-    ev('pickup', `${placeName() ? 'Transfer to ' + placeName() : v.name + ', round trip'} — look for your name on a sign`, start, loc, 30),
+    ev('pickup', `${placeName() ? 'Transfer to ' + placeName() : v.name + ', round trip'} — ${S.kind === 'address' ? 'your driver will be waiting at your pickup address' : 'look for your name on a sign'}`, start, loc, 30),
     ev('return', `Your driver comes back for you${placeName() ? ' at ' + placeName() : ''}`, end,
        `${placeName(1) ? placeName(1) + ', ' : ''}Cozumel — same spot you were dropped off`, 30),
     'END:VCALENDAR'].join('\r\n');

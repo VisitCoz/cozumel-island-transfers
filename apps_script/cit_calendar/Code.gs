@@ -176,6 +176,11 @@ function describe(b, leg) {
     isReturn
       ? 'Your driver comes back for you at ' + b.destination + ', the same spot you were ' +
         'dropped off. The whole group travels back together on one run.'
+      // A pickup she typed (the webhook sends pickupKind 'address'): her driver comes to that address,
+      // so no representative or sign is promised (Mike, 5 Dec 2026). The time is the first line above.
+      : b.pickupKind === 'address'
+      ? 'Your driver will be waiting at your pickup address at the time above. Please be ready ' +
+        '15 minutes before your pickup time.'
       : 'Our English-speaking representative will be waiting with a sign reading ' +
         (b.guest || 'your name').toUpperCase() + '. Please be there 15 minutes early.',
     '',

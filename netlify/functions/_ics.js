@@ -61,7 +61,11 @@ function bookingIcs(m) {
     ? String(m.dropoff)
     : `${dest}, Cozumel — same spot you were dropped off`;
 
-  const notes = `Booking ${ref}. Look for a sign reading ${String(m.guest || 'YOUR NAME').toUpperCase()}. `
+  // A pickup she typed (pickup_kind 'address'): her driver comes to that address, so there is no sign to
+  // look for (Mike, 5 Dec 2026). Every other booking reads exactly as before. Twin: downloadICS() in index.html.
+  const address = m.pickup_kind === 'address';
+  const notes = `Booking ${ref}. ${address ? 'Your driver will be waiting at your pickup address at your pickup time.'
+    : `Look for a sign reading ${String(m.guest || 'YOUR NAME').toUpperCase()}.`} `
     + `${vehicle} to ${dest}. Paid in full — nothing to pay the driver. `
     + `Message us on WhatsApp: wa.me/${WA_NUMBER} (+52 987 119 7796). We answer in English.`;
 
@@ -99,7 +103,7 @@ function bookingIcs(m) {
     // PUBLISH, not REQUEST. This is a file she saves, not an invitation she answers —
     // the RSVP version is the Google Calendar invite, which carries the same UID.
     'METHOD:PUBLISH',
-    vevent('pickup', `Transfer to ${dest} — look for your name on a sign`, start, pickPlace, 30),
+    vevent('pickup', `Transfer to ${dest} — ${address ? 'your driver will be waiting at your pickup address' : 'look for your name on a sign'}`, start, pickPlace, 30),
     vevent('return', `Your driver comes back for you at ${dest}`, end, dropPlace, 30),
     'END:VCALENDAR',
   ].join('\r\n');

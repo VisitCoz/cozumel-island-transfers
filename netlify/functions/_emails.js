@@ -79,23 +79,41 @@ const isTestBooking = (m) => {
 
 // cozumeltransfers.org charges in pesos (session currency "mxn") and stamps the rate it
 // used as metadata.fx_rate. "$3510.00 MXN" would put a dollar sign on a peso amount, so a
-// peso payment reads "MX$3,510.00 MXN (≈ US$180.00 at 19.5 MXN/USD)" instead.
+// peso payment reads "MX$3,510.00 MXN (≈ US$180 at 19.5 MXN/USD)" instead.
+//
+// The dollars are WHOLE dollars at that booking's own rate (Mike, 5 Dec 2026): a guest never sees
+// cents the page never showed. MX$6,806 divided by 19.5 is 349.03, but she was quoted US$349. A peso
+// booking that stored no rate reads at 18, the rate every peso booking before 5 Dec was charged at.
 //
 // Returns '' for any other currency, and the callers then build exactly the string they
-// always have — every USD booking is unchanged down to the byte. Never throws: a missing
-// or junk rate just drops the dollar equivalent, and anything odd falls back to ''.
-// Nothing raw from the metadata reaches the HTML — the rate is parsed and re-rendered.
+// always have — every USD booking is unchanged down to the byte. Never throws: anything
+// odd falls back to ''. Nothing raw from the metadata reaches the HTML — the rate is parsed
+// and re-rendered.
 function pesoPaid(m, amount, currency) {
   try {
     if (String(currency ?? '').trim().toUpperCase() !== 'MXN') return '';
     const n = Number(amount);
     if (!Number.isFinite(n)) return '';
     const money = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const rate = Number(String((m || {}).fx_rate ?? '').trim());
-    const approx = (Number.isFinite(rate) && rate > 0)
-      ? ` (≈ US$${money(n / rate)} at ${rate} MXN/USD)` : '';
-    return `MX$${money(n)} MXN${approx}`;
+    const stored = Number(String((m || {}).fx_rate ?? '').trim());
+    const rate = (Number.isFinite(stored) && stored > 0) ? stored : 18;
+    return `MX$${money(n)} MXN (≈ US$${dollarsPaid(m, n, rate).toLocaleString('en-US')} at ${rate} MXN/USD)`;
   } catch { return ''; }
+}
+
+// Whole dollars from the pesos paid. create-checkout charges each line round(usd × rate) whole
+// pesos, so each line turned back on its own is its dollar price exactly; the total turned back at
+// once drifts a dollar once enough half pesos add up (prepaid admission for a big group at 19.5).
+// The vehicle line and the head count are in the metadata; anything that does not fit that shape
+// is read as one total.
+function dollarsPaid(m, n, rate) {
+  const vehicle = Number(String((m || {}).charged_vehicle_mxn ?? '').trim());
+  const pax = Number(String((m || {}).pax ?? '').trim());
+  const each = (n - vehicle) / pax;   // admission per person; 0 when none was prepaid
+  if (vehicle > 0 && Number.isInteger(pax) && pax > 0 && Number.isInteger(each) && each >= 0) {
+    return Math.round(vehicle / rate) + pax * Math.round(each / rate);
+  }
+  return Math.round(n / rate);
 }
 
 // A preheader is the grey line a mail client shows after the subject. Without one

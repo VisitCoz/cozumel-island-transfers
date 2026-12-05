@@ -131,6 +131,9 @@ exports.handler = async (event) => {
         pickupAddr: m.pickup_addr || '', dropoff: m.dropoff || '',
         amountUsd: amount, currency,
         admissionPrepaid: m.admission_prepaid === 'true',
+        // A pickup she typed: the invitation then promises her driver at that address, not a sign at the
+        // pier (Mike, 5 Dec 2026). Sent for 'address' only, so every other booking's payload is unchanged.
+        ...(m.pickup_kind === 'address' ? { pickupKind: 'address' } : {}),
       }});
       done.calendared = r.duplicate ? 'already there' : true;
       calendarOk = true;
