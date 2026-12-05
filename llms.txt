@@ -54,12 +54,12 @@ Cruise port only. Airport transfers were discontinued on 2026-07-29.
 
 Prices are **per vehicle, not per person**, round trip, in USD, and the same flat rate to anywhere on the island.
 
-Prices are quoted in US dollars and charged in Mexican pesos at a fixed 18 MXN per USD (e.g. $119 is charged as MX$2,142); your card's bank does the conversion.
+Prices are quoted in US dollars and charged in Mexican pesos at a fixed 19.5 MXN per USD (e.g. $180 is charged as MX$3,510); your card's bank does the conversion.
 
 | Tier | Capacity | Round-trip USD |
 |------|----------|----------------|
-| Jeep Renegade | 1–4 passengers | $119 |
-| Private minivan | 5–6 passengers | $199 |
+| Jeep Renegade | 1–4 passengers | $180 |
+| Private minivan | 5–6 passengers | $250 |
 | Large private van | 7–14 passengers | $349 |
 | Extra-large van | 15–18 passengers | $479 |
 | Mini coach | 19–20 passengers | $549 |

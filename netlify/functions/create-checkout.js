@@ -32,7 +32,10 @@ const hour12 = (h) => `${h % 12 === 0 ? 12 : h % 12}:00 ${h >= 12 ? 'PM' : 'AM'}
 // Every USD figure below — the ladder, the cut, the metadata — stays in dollars. Only the
 // Stripe line amounts are multiplied, here and nowhere else. The page shows the same peso
 // figure from its own FX_MXN_PER_USD in index.html: change one, change both.
-const FX_MXN_PER_USD = 18;
+// Mike, 5 Dec 2026: the rate is 19.5. That makes half pesos ($349 → 6,805.50), so every amount
+// is rounded to the whole peso by toMxn (halves up) and Stripe is sent that figure × 100, never
+// usd × rate × 100: the card is charged exactly the MX$ figure the page showed.
+const FX_MXN_PER_USD = 19.5;
 const toMxn = (usd) => Math.round(usd * FX_MXN_PER_USD);           // whole pesos
 const fmtMxn = (mxn) => `MX$${mxn.toLocaleString('en-US')}`;
 
@@ -44,7 +47,7 @@ const cutPrice = (listUsd, percent) => Math.round(listUsd * (100 - percent) / 10
 // The half-sentence appended to the Stripe line. Since the flat price (1 Dec 2026) only the test
 // switch adds one; a real booking's line has none.
 function discountLine(basis, percent, listUsd) {
-  if (basis === 'test') return ` · LIVE TEST — $1 (MX$${FX_MXN_PER_USD}) instead of $${cutPrice(listUsd, percent)}`;
+  if (basis === 'test') return ` · LIVE TEST — $1 (MX$${toMxn(1)}) instead of $${cutPrice(listUsd, percent)}`;
   return '';
 }
 
@@ -325,9 +328,9 @@ exports.handler = async (event) => {
   const switchSecret = String(process.env.CT_TEST_SWITCH || '');
   const isTest = switchSecret !== '' && String(b.test_switch || '') === switchSecret;
   if (isTest) {
-    chargeUsd = 1;                 // → MX$18.00 on Stripe (1 USD × 18)
+    chargeUsd = 1;                 // → MX$20 on Stripe (1 USD × 19.5, to the whole peso)
     rateBasis = 'test';
-    console.warn(`CT_TEST_SWITCH matched — charging $1 (MX$${FX_MXN_PER_USD}) instead of ${cutPrice(listUsd, rate.percent)}`);
+    console.warn(`CT_TEST_SWITCH matched — charging $1 (MX$${toMxn(1)}) instead of ${cutPrice(listUsd, rate.percent)}`);
   }
 
   // The rate facts, on the reservation record. Every existing key
@@ -348,7 +351,7 @@ exports.handler = async (event) => {
 
   // Always pesos — see FX_MXN_PER_USD at the top. The old TEST_CURRENCY override is gone:
   // with every charge already in MXN it had nothing left to switch, and a leftover
-  // TEST_CURRENCY=usd would have charged dollar amounts multiplied by 18.
+  // TEST_CURRENCY=usd would have charged dollar amounts multiplied by the peso rate.
   // (`CURRENCY` in _cit.js stays 'usd' — it is the currency the PRICES are in, and the
   // other site on main still charges in it.)
   const currency = 'mxn';
@@ -389,7 +392,8 @@ exports.handler = async (event) => {
     'adaptive_pricing[enabled]': 'false',
     'line_items[0][quantity]': '1',
     'line_items[0][price_data][currency]': currency,
-    'line_items[0][price_data][unit_amount]': String(Math.round(chargeUsd * FX_MXN_PER_USD * 100)),
+    // Whole pesos × 100: the MX$ figure the page and the line below state, never usd × rate × 100.
+    'line_items[0][price_data][unit_amount]': String(vehicleMxn * 100),
     'line_items[0][price_data][product_data][name]': lineName,
     // `dateLabel` is the one piece of this line the browser writes, so it is cut to the
     // length of a date. Uncut, a POST could put two thousand characters of its own wording
@@ -409,7 +413,7 @@ exports.handler = async (event) => {
   if (admPrepaid) {
     params['line_items[1][quantity]'] = String(pax);
     params['line_items[1][price_data][currency]'] = currency;
-    params['line_items[1][price_data][unit_amount]'] = String(Math.round(adm.usd * FX_MXN_PER_USD * 100));
+    params['line_items[1][price_data][unit_amount]'] = String(admMxnEach * 100);   // whole pesos, as above
     params['line_items[1][price_data][product_data][name]'] = `${destName} admission`;
     params['line_items[1][price_data][product_data][description]'] =
       `Paid now — nothing at the gate · US$${adm.usd} per person, charged ${fmtMxn(admMxnEach)} at ${FX_MXN_PER_USD} MXN/USD`;

@@ -8,7 +8,7 @@
      answer Viator's "from $30", were written and never displayed. Keep this under 155.
      "— not per person" is the load-bearing phrase; it is the entire answer to the price
      objection. Mike's call 2026-08-10: lead with value, knowing it costs some couples. -->
-<meta name="description" content="Round-trip from the cruise port to any beach club or ruin. One price for the entire vehicle, 1–40 passengers — not per person. From $119, booked online.">
+<meta name="description" content="Round-trip from the cruise port to any beach club or ruin. One price for the entire vehicle, 1–40 passengers — not per person. From $180, booked online.">
 <link rel="canonical" href="https://cozumelislandtransfers.com/">
 <!-- og: and twitter: below must match <title> and the description above. Until 2026-08-10
      there were FOUR different pitches on this page — the title, og, twitter and the JSON-LD
@@ -16,13 +16,13 @@
      the business is. Share cards allow more room, which is why the rep-with-a-sign line
      survives here: it sits BEHIND the value frame, not instead of it. -->
 <meta property="og:title" content="Cozumel Cruise Port Transfers — One Flat Price, Whole Van">
-<meta property="og:description" content="One price for the whole vehicle, not per person — 1–40 passengers, round trip, from $119. Our English-speaking rep meets you at the pier with a sign.">
+<meta property="og:description" content="One price for the whole vehicle, not per person — 1–40 passengers, round trip, from $180. Our English-speaking rep meets you at the pier with a sign.">
 <meta property="og:image" content="https://cozumelislandtransfers.com/assets/og-card.jpg">
 <meta property="og:url" content="https://cozumelislandtransfers.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cozumel Cruise Port Transfers — One Flat Price, Whole Van">
-<meta name="twitter:description" content="One price for the whole vehicle, not per person — 1–40 passengers, round trip, from $119. Our English-speaking rep meets you at the pier with a sign.">
+<meta name="twitter:description" content="One price for the whole vehicle, not per person — 1–40 passengers, round trip, from $180. Our English-speaking rep meets you at the pier with a sign.">
 <meta name="twitter:image" content="https://cozumelislandtransfers.com/assets/og-card.jpg">
 <!-- "Booked Online" was the old differentiator and it is not one — every competitor books
      online. The whole-van price is the thing nobody else leads with. Keep the keyword phrase
@@ -43,7 +43,7 @@
   "url": "https://cozumelislandtransfers.com/",
   "telephone": "+529871197796",
   "email": "hello@cozumelislandtransfers.com",
-  "priceRange": "$119 - $729 USD",
+  "priceRange": "$180 - $729 USD",
   "image": "https://cozumelislandtransfers.com/assets/hero-vans.png",
   "address": {
     "@type": "PostalAddress",
@@ -99,8 +99,8 @@
   "areaServed": "Cozumel Island, Quintana Roo, Mexico",
   "audience": { "@type": "Audience", "audienceType": "Cruise passengers" },
   "offers": [
-    { "@type": "Offer", "name": "Jeep Renegade — round-trip transfer", "price": "119", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "1–4 passengers" } },
-    { "@type": "Offer", "name": "Private minivan — round-trip transfer", "price": "199", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "5–6 passengers" } },
+    { "@type": "Offer", "name": "Jeep Renegade — round-trip transfer", "price": "180", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "1–4 passengers" } },
+    { "@type": "Offer", "name": "Private minivan — round-trip transfer", "price": "250", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "5–6 passengers" } },
     { "@type": "Offer", "name": "Large private van — round-trip transfer", "price": "349", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "7–14 passengers" } },
     { "@type": "Offer", "name": "Extra-large van — round-trip transfer", "price": "479", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "15–18 passengers" } },
     { "@type": "Offer", "name": "Mini coach — round-trip transfer", "price": "549", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "19–20 passengers" } },
@@ -502,8 +502,8 @@ body{padding-top:64px}                       /* clearance for the fixed nav */
 /* ══ THE RIDE APP (mockup A2, Mike 1 Dec 2026) and what it needs, in the first 60 KB. ══ */
 /* Guest-facing vehicle names — nobody has to learn the words "XL Van" or "Coach". */
 const VEH = [
-  {max:4, name:'Jeep Renegade',      sub:'up to 4 people',  price:119},
-  {max:6, name:'Private minivan',    sub:'up to 6 people',  price:199},
+  {max:4, name:'Jeep Renegade',      sub:'up to 4 people',  price:180},
+  {max:6, name:'Private minivan',    sub:'up to 6 people',  price:250},
   {max:14,name:'Large private van',  sub:'up to 14 people', price:349},
   {max:18,name:'Extra-large van',    sub:'up to 18 people', price:479},
   {max:20,name:'Mini coach',         sub:'up to 20 people', price:549},
@@ -524,8 +524,8 @@ let S = {dest:null, pax:null, adm:false, ship:null, notCruise:true, date:'',
          pick:'', dur:null, name:'', ref:null, pier:null, kind:null, from:'', veh:null};
 /* ── helpers ── */
 const $ = id => document.getElementById(id);
-/* Priced in USD, CHARGED in MXN at 18 (Mike 2026-09-23): twin of create-checkout.js. Change both. */
-const FX_MXN_PER_USD = 18;
+/* Priced in USD, CHARGED in MXN at 19.5 (Mike, 5 Dec 2026), rounded to the whole peso: twin of create-checkout.js. Change both. */
+const FX_MXN_PER_USD = 19.5;
 const mxnOf = usd => 'MX$' + Math.round(usd * FX_MXN_PER_USD).toLocaleString('en-US');
 /* Booking for a day closes at 9 AM Cozumel the day before, in COZUMEL time, not hers (7 AM in
    California is already 9 AM here). The server enforces the same rule. */
@@ -935,7 +935,7 @@ async function payNow(){
     });
     const out = await res.json();
     if (out.url) {
-      // 🚨 Stripe only if the server priced the row she chose: its dollars, and its pesos at 18.
+      // 🚨 Stripe only if the server priced the row she chose: its dollars, and its pesos at FX_MXN_PER_USD.
       const c = out.charged || {};
       if (c.basis === 'test' || (c.vehicle_usd === v.price && c.total_mxn === Math.round(v.price * FX_MXN_PER_USD))) {
         stash({...pending, payUsd: c.vehicle_usd});

@@ -11,9 +11,10 @@ const crypto = require('crypto');
 // Mike, 1 Dec 2026: these six flat prices, no discount of any kind. From that day the 1–4 tier is a
 // Jeep Renegade; a booking paid before keeps the name it stored ("Private minivan"), and every reader
 // uses that stored name, never the slug.
+// Mike, 5 Dec 2026: the Jeep Renegade is US$180 and the Private minivan US$250; the other four stay.
 const VEHICLES = [
-  { slug: 'van_1_4',   name: 'Jeep Renegade',     maxPax: 4,  usd: 119 },
-  { slug: 'van_1_6',   name: 'Private minivan',   maxPax: 6,  usd: 199 },
+  { slug: 'van_1_4',   name: 'Jeep Renegade',     maxPax: 4,  usd: 180 },
+  { slug: 'van_1_6',   name: 'Private minivan',   maxPax: 6,  usd: 250 },
   { slug: 'van_7_14',  name: 'Large private van', maxPax: 14, usd: 349 },
   { slug: 'van_15_18', name: 'Extra-large van',   maxPax: 18, usd: 479 },
   { slug: 'coach_20',  name: 'Mini coach',        maxPax: 20, usd: 549 },

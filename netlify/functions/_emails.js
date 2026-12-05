@@ -78,8 +78,8 @@ const isTestBooking = (m) => {
 };
 
 // cozumeltransfers.org charges in pesos (session currency "mxn") and stamps the rate it
-// used as metadata.fx_rate. "$1620.00 MXN" would put a dollar sign on a peso amount, so a
-// peso payment reads "MX$1,620.00 MXN (≈ US$90.00 at 18 MXN/USD)" instead.
+// used as metadata.fx_rate. "$3510.00 MXN" would put a dollar sign on a peso amount, so a
+// peso payment reads "MX$3,510.00 MXN (≈ US$180.00 at 19.5 MXN/USD)" instead.
 //
 // Returns '' for any other currency, and the callers then build exactly the string they
 // always have — every USD booking is unchanged down to the byte. Never throws: a missing
@@ -379,9 +379,14 @@ function confirmationEmail(m, amount, currency, email) {
 
       <div style="margin-top:18px">
         <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8C9AAB">On the day</div>
-        <p style="margin:7px 0 0">Our English-speaking representative will be waiting for you at the
+        <p style="margin:7px 0 0">${address
+          // A pickup she typed (pickup_kind 'address'): her driver comes to that address, so there is no
+          // representative, sign or meeting point to promise (Mike, 5 Dec 2026). A pier booking, or one
+          // without pickup_kind, gets this paragraph exactly as before.
+          ? `Your driver will be waiting at your pickup address at the time above. Please be ready 15 minutes before your pickup time.`
+          : `Our English-speaking representative will be waiting for you at the
           meeting point holding a sign with your name. Please be there 15 minutes before your
-          pickup time. <b>Nothing is owed to the driver</b> — your transfer is paid in full.${
+          pickup time.`} <b>Nothing is owed to the driver</b> — your transfer is paid in full.${
           adm ? ' Your admission is prepaid too.' : ''}</p>
         <p style="margin:10px 0 0">Your vehicle is private to your group, and it comes back for you
           at the time above. Heading back early? Message us on WhatsApp 30–60 minutes ahead and

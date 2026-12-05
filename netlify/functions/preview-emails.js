@@ -37,13 +37,13 @@ const META = {
   admission_prepaid: 'false',
 };
 
-// The same booking as cozumeltransfers.org files it: the site stamp, pesos at 18, and a
+// The same booking as cozumeltransfers.org files it: the site stamp, pesos at 19.5, and a
 // note in the optional box. META above stays the .com shape, so the page shows the team
 // email both ways — with the Website and Guest note rows, and without either.
 const META_ORG = {
   ...META,
   site: 'cozumeltransfers.org',
-  fx_rate: '18',
+  fx_rate: '19.5',
   guest_note: 'My mother walks slowly & uses a cane — could the driver meet us close to the terminal exit?',
 };
 
@@ -80,7 +80,7 @@ const EMAILS = [
     goesTo: 'The team, for a cozumeltransfers.org booking with a guest note',
     when: 'Same email, same webhook. The .org site stamps which site sold it, and the guest\'s note shows only when she wrote one.',
     subject: bookingSubject(META_ORG),
-    html: bookingEmail(META_ORG, 6642, 'MXN', META.email),
+    html: bookingEmail(META_ORG, 7196, 'MXN', META.email),   // 369 × 19.5, to the whole peso
     attachments: [icsAttachment(META_ORG)] },
   { key: 'manifest',
     goesTo: 'The team, 9 AM Cozumel time, the day before',
