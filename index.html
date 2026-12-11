@@ -394,6 +394,8 @@ body{padding-top:64px}                       /* clearance for the fixed nav */
   .app .days{margin:0 -22px;padding:2px 22px 6px}
   .app .sheet{position:absolute;max-width:none;padding:10px 22px 20px}
 }
+.hh-text.hh-top{padding:18px 22px 12px}
+.hh-text.hh-top h1{margin-bottom:0;font-size:26px}
 </style>
 </head>
 <body>
@@ -429,6 +431,8 @@ body{padding-top:64px}                       /* clearance for the fixed nav */
 <section class="screen on" id="s-hub">
   <!-- ══ THE RIDE APP (mockup A2); old #sec-destinations links land here. ══ -->
   <div class="hero2"><div class="h2in">
+    <div class="hh-text hh-top"><div class="kick">Cozumel cruise port transportation</div>
+      <h1>Two points. One price.<br> Your times.</h1></div>
     <div class="app" id="sec-destinations">
       <div class="ascr on" id="a-pick">
         <div class="brand"><b>Cozumel Transfers</b><span>Whole vehicle · any address</span></div>
@@ -813,7 +817,7 @@ if ('IntersectionObserver' in window) new IntersectionObserver(es => { appInView
 function daysInView(){
   const over = $('days').getBoundingClientRect().bottom + 12 - $('sheet').getBoundingClientRect().top;
   if (over > 0 && $('sheet').classList.contains('up'))
-    (matchMedia('(min-width:941px)').matches ? $('a-pick') : window).scrollBy({top: over, behavior: 'smooth'});
+    window.scrollBy({top: over, behavior: 'smooth'});
 }
 function appShow(w){
   $('a-pick').classList.toggle('on', w === 'pick');
@@ -1184,20 +1188,6 @@ figure.proof figcaption,figure.overview figcaption{font-size:13px;color:var(--mu
 .below{display:flex;flex-direction:column}
 .below .sechead{order:2}
 .below #ladder{order:3}
-.below .v2-jump{order:4;margin-top:26px}
-.v2-jump{display:flex;flex-wrap:wrap;gap:12px}
-.v2-jump a{flex:1 1 220px;display:flex;align-items:center;justify-content:center;gap:10px;
-  min-height:60px;padding:16px 18px;border-radius:14px;
-  background:#173D5C;border:1px solid rgba(255,255,255,.22);
-  color:#fff;text-decoration:none;font-size:18px;font-weight:700;letter-spacing:-.01em;
-  text-align:center}
-.v2-jump a:hover{background:#1E4E75}
-.v2-jump a .ic{font-size:20px;line-height:1}
-@media(max-width:940px){
-  /* On the phone they belong directly under the price card, not under five price rows. */
-  .below .v2-jump{order:1;margin:0 0 30px}
-  .v2-jump a{flex:1 1 100%;min-height:62px;font-size:19px}
-}
 
 /* ── the three lifted sections ── */
 .v2-sec{background:#fff;padding:38px 18px 42px;scroll-margin-top:72px}
@@ -1354,36 +1344,6 @@ footer .ft-mail{font-size:17px !important;color:#CFE0EE !important}
    62px height on a phone, the cards keep theirs; what changes is how many of them
    are on screen at once, and how they arrive. ══════════════════════════════════ */
 
-/* ── 4 · five jump buttons instead of three ──────────────────────────────────────
-   Five stacked full-width buttons is 360px of navy directly under the price card —
-   half a phone screen of nothing but buttons, and the price card scrolled off the
-   top before she has read it. So: a two-column grid, with the first button spanning
-   both. Destinations is the one we want tapped, so it keeps the full width and the
-   eye; the other four pair off underneath it. Three rows on a phone instead of five,
-   and on a desktop the same shape (the block is 608px wide there, so the pairs sit
-   at 298px each) instead of the 2+1 wrap it used to make. */
-.v2-jump{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.v2-jump a{padding:0 10px;gap:8px}
-.v2-jump a.j-wide{grid-column:1 / -1}
-/* 🚨 .below is a flex column and .below > * carries `margin-left/right:auto` on a
-   desktop — auto margins on the cross axis beat `align-items:stretch`, so a child
-   there is sized to fit its content and then centred. The old wrapping flex row
-   happened to fit at 608px; a two-column grid fits at 354px, which left the buttons
-   looking shrunken under a 1060px price ladder. So say the width out loud: 620px,
-   the same pair-of-300px shape the block had before. */
-@media(min-width:941px){
-  .v2-jump{width:100%;max-width:620px}
-}
-/* 🚨 On a phone a paired cell is 171px wide and "Happy guests" at its unchanged 19px
-   wants 179 of them with the icon in front of it — so it wrapped to two lines and sat
-   next to a one-line neighbour looking like a mistake. The text is not negotiable and
-   neither is its size, so the decoration goes: on a phone only, the four paired
-   buttons drop their icon and "See destinations" keeps its pin. That also says which
-   one we want tapped. On a desktop a pair is 304px and every icon stays. */
-@media(max-width:940px){
-  .v2-jump a:not(.j-wide) .ic{display:none}
-}
-
 
 /* ── 7 · cards fade and rise as they come into view ──────────────────────────────
    The idea is lifted from proto/ab-8-arrivals-board.html: a card starts 12px low and
@@ -1457,15 +1417,8 @@ body{background:var(--ground)}
 
 /* the jump chips + the price list: one card */
 .below{padding:16px 16px 10px;color:var(--navy)}
-.below .v2-jump{order:1;margin:0 0 18px}
 .below .sechead{order:2;margin:0 0 4px;padding:0 4px;color:var(--accent-pressed);font-size:11.5px;letter-spacing:.12em}
 .below #ladder{order:3}
-.v2-jump{gap:8px;width:auto;max-width:none}
-.v2-jump a{min-height:52px;padding:0 10px;border-radius:14px;background:#fff;border:1.5px solid var(--line);
-  color:var(--navy);font-size:16.5px;font-weight:700}
-.v2-jump a:hover{background:var(--surface)}
-.v2-jump a.j-wide{background:var(--accent-pressed);border-color:var(--accent-pressed);color:#fff}
-.v2-jump a:not(.j-wide) .ic{display:none}
 .ladder{display:block;background:none;border-radius:0;overflow:visible}
 .ladder .li{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;
   padding:12px 4px;background:none;border-top:1px solid var(--line-soft)}
@@ -1572,13 +1525,49 @@ footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important
   footer{margin-bottom:40px}
   .trust{margin-left:-22px;margin-right:-22px}
 }
+/* DESKTOP (10 Dec 2026): every date on two rows from 941; TWO COLUMNS from 1024: kicker+h1, words, van | app.
+   Leans on the older desktop rules that put .app in column 2 and .hh-text in column 1 and give the reviews and the
+   FAQ their grid columns; the reset above stays. The title's padding and size are set in the first <style>, so the
+   phone title is right within the first 60 KB; .hh-text.hh-top there outranks the .hh-text rules here.
+   The space after the h1 <br> is load-bearing: where the break is hidden the words would run together. */
+.hh-van{display:none}
+.ladder .li{grid-template-columns:auto 1fr auto;column-gap:0}
+.ladder .vi{grid-column:1;grid-row:1/3;width:64px;height:44px;margin-right:12px;border-radius:10px;object-fit:cover;background:var(--surface)}
+.ladder .li .n,.ladder .li .s{grid-column:2}
+.ladder .li .p,.ladder .li .e{grid-column:3;padding-left:12px}
+.ladder .li .e{white-space:nowrap}
+.below .ladder-note{order:4;margin:6px 4px 0;font-size:13px;color:var(--mute)}
+@media(min-width:941px){
+  .app .days{display:grid;grid-template-columns:repeat(8,1fr);margin:0;padding:2px 0 6px;overflow:visible}
+}
+/* two columns from 1024: at 941-1023 the left column is ~325px and the h1 breaks as "Two points. One / price." */
+@media(min-width:1024px){
+  .v2nav{padding:0 max(24px,calc(50% - 550px))}
+  .wrap{max-width:1148px;padding:0 24px}
+  #s-done{max-width:520px;margin:0 auto}
+  .h2in{display:grid;grid-template-columns:minmax(0,1fr) 520px;grid-template-rows:auto 1fr;gap:0 48px;align-items:start}
+  .hh-text{grid-row:2;padding:0 0 24px}
+  .hh-text.hh-top{grid-row:1;padding:28px 0 14px}
+  .hh-text.hh-top h1{font-size:clamp(34px,3.4vw,46px)}
+  .trust{margin:18px 0 0}
+  .app{grid-row:1/3}
+  .hh-van{display:block;margin:22px 0 0}
+  .hh-van img{display:block;width:100%;height:auto;border-radius:var(--card-r)}
+  .hh-van figcaption{padding:6px 4px 0;font-size:13px;color:var(--mute)}
+  .app .sheet{left:auto;right:max(24px,calc(50% - 550px));width:520px}
+  .below,.v2-sec,.v2-sec-soft,footer{padding:28px 32px}
+  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+  .ladder .li:nth-child(-n+3){border-top:0}
+  .photo-strip{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;overflow:visible}
+  .v2-swipe{display:none}
+  .v2-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .v2-steps li,.v2-steps li:first-child{padding:56px 18px 18px;border:0;border-radius:16px;background:var(--surface)}
+  .v2-steps li::before,.v2-steps li:first-child::before{top:14px;left:18px}
+  .v4-revs{display:grid;gap:16px;margin:0;padding:0;overflow:visible}
+  .v4-faq{display:grid}
+}
 </style>
     <div class="hh-text">
-      <div class="kick">Cozumel cruise port transportation</div>
-      <!-- The space after the <br> is load-bearing: desktop hides the break (the headline
-           wraps on its own there, as in the mockup) and without it the words run together.
-           At the start of a line the browser drops it, so the phone layout is unchanged. -->
-      <h1>Two points. One price.<br> Your times.</h1>
       <p>Private ground transfer across Cozumel — the price is for the vehicle, so it
         doesn't change when the group does.</p>
       <ul class="trust" aria-label="Our promises">
@@ -1586,6 +1575,9 @@ footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important
         <li><span class="ti">✓</span>Free cancellation up to 24 hours before pickup — we refund 100% to the same card within five business days.</li>
         <li><span class="ti">★</span>4.8 out of 5 from 35 verified guest reviews.</li>
       </ul>
+      <figure class="hh-van"><img src="/.netlify/images?url=/assets/photos/van-coast.jpg&amp;fm=webp&amp;q=72&amp;w=1200" srcset="/.netlify/images?url=/assets/photos/van-coast.jpg&amp;fm=webp&amp;q=72&amp;w=640 640w, /.netlify/images?url=/assets/photos/van-coast.jpg&amp;fm=webp&amp;q=72&amp;w=1200 1200w"
+        sizes="(min-width: 1024px) 532px, 1px" width="1198" height="674" loading="lazy" decoding="async"
+        alt="A white passenger van beside the sea"><figcaption>Example vehicle</figcaption></figure>
     </div>
   </div></div>
 
@@ -1604,6 +1596,7 @@ footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important
   <div class="below">
     <div class="sechead">One price, by vehicle — same to anywhere on the island</div>
     <div class="ladder" id="ladder"></div>
+    <p class="ladder-note">Example vehicles shown.</p>
 
     <!-- ══ ADDED: the three links as big buttons.  On a phone CSS `order` lifts this
          block ABOVE the ladder, so it sits directly under the price card; on desktop
@@ -1993,8 +1986,9 @@ function showAllFaq(){
 
 /* The price ladder, built from the same VEH rows the quote in the bar and the price the
    server charges both read. It used to be typed out a second time in the markup. */
-$('ladder').innerHTML = VEH.map(v =>
-  `<div class="li"><div class="n">${v.name}</div><div class="s">${v.sub}</div>
+const VPH = ['jeep-renegade', 'private-minivan', 'large-van'];   // assets/photos/veh-*.jpg, by VEH index
+$('ladder').innerHTML = VEH.map((v, i) =>
+  `<div class="li">${VPH[i] ? `<img class="vi" src="/.netlify/images?url=/assets/photos/veh-${VPH[i]}.jpg&w=240&fm=webp&q=72" width="64" height="44" alt="" loading="lazy" decoding="async">` : ''}<div class="n">${v.name}</div><div class="s">${v.sub}</div>
    <div class="p">$${v.price.toLocaleString('en-US')}</div>
    <div class="e">$${Math.round(v.price / v.max)} each with ${v.max}</div></div>`).join('');
 
