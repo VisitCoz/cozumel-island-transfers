@@ -1556,8 +1556,6 @@ footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important
   .hh-van figcaption{padding:6px 4px 0;font-size:13px;color:var(--mute)}
   .app .sheet{left:auto;right:max(24px,calc(50% - 550px));width:520px}
   .below,.v2-sec,.v2-sec-soft,footer{padding:28px 32px}
-  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
-  .ladder .li:nth-child(-n+3){border-top:0}
   .photo-strip{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;overflow:visible}
   .v2-swipe{display:none}
   .v2-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -1565,6 +1563,19 @@ footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important
   .v2-steps li::before,.v2-steps li:first-child::before{top:14px;left:18px}
   .v4-revs{display:grid;gap:16px;margin:0;padding:0;overflow:visible}
   .v4-faq{display:grid}
+}
+/* 3-across price list from 1100 only: its columns need about 1053px of page, and a 1024 window with a classic scrollbar leaves 1007 */
+@media(min-width:1100px){
+  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+  .ladder .li:nth-child(-n+3){border-top:0}
+}
+/* under 360 (320 phones): no price thumbnails, or the prices spill past the card; a tighter title (kicker on one line,
+   22px h1) keeps the first date row on a 320x548 screen with Inter or with the phone's own font (ship wifi) */
+@media(max-width:359px){
+  .ladder .vi{display:none}
+  .hh-text.hh-top{padding:8px 16px 4px}
+  .hh-text.hh-top .kick{font-size:11px;letter-spacing:.08em}
+  .hh-text.hh-top h1{margin-top:6px;font-size:22px}
 }
 </style>
     <div class="hh-text">
