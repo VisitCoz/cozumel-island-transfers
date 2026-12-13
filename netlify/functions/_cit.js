@@ -14,9 +14,9 @@ const crypto = require('crypto');
 // Mike, 5 Dec 2026: the Jeep Renegade is US$180 and the Private minivan US$250; the other four stay.
 // Owner, 12 Dec 2026: "180 · 350 · 450 · 700". Jeep and minivan US$180, large van US$350, extra-large van
 // and mini coach US$450, bus US$700. Same six slugs and names.
+// Owner, 13 Dec 2026: up to 6 people is the Private minivan at US$230; the Jeep Renegade is no longer sold.
 const VEHICLES = [
-  { slug: 'van_1_4',   name: 'Jeep Renegade',     maxPax: 4,  usd: 180 },
-  { slug: 'van_1_6',   name: 'Private minivan',   maxPax: 6,  usd: 180 },
+  { slug: 'van_1_6',   name: 'Private minivan',   maxPax: 6,  usd: 230 },
   { slug: 'van_7_14',  name: 'Large private van', maxPax: 14, usd: 350 },
   { slug: 'van_15_18', name: 'Extra-large van',   maxPax: 18, usd: 450 },
   { slug: 'coach_20',  name: 'Mini coach',        maxPax: 20, usd: 450 },
