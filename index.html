@@ -1967,7 +1967,7 @@ const DRIVE_MIN = 20;
 const money = n => '$' + n.toLocaleString('en-US') + ' USD';
 /* The vehicle she booked (S.veh, from the Pay row: she may take a bigger one than her group
    needs); without it, the smallest that fits, as before. */
-const vehFor = p => VEH[S.veh] || VEH.find(v => p <= v.max) || VEH[VEH.length-1];
+const vehFor = p => VEH[S.veh] || S.vehOld || VEH.find(v => p <= v.max) || VEH[VEH.length-1];
 function admTotal(){ return S.adm ? DEST[S.dest].admAdult * S.pax : 0; }
 function grand(){ return (typeof S.payUsd === 'number' ? S.payUsd : vehFor(S.pax).price) + admTotal(); }   // what she paid, when we know it
 const fmtHour = h => (h%12===0?12:h%12) + ':00 ' + (h>=12?'PM':'AM');
@@ -2208,6 +2208,7 @@ function waDone(){
     // The day for the calendar file, and where we collect her (an address pickup).
     $('barDate').value = b.date || ''; S.kind = b.pickupKind || null; S.from = b.pickup || '';
     S.veh = VEH_SLUG.indexOf(b.vehicle) >= 0 ? VEH_SLUG.indexOf(b.vehicle) : null;   // the row she paid for
+    S.vehOld = S.veh === null && b.vehicleName ? {name: b.vehicleName, sub: '', price: b.total, max: b.pax} : null;   // a vehicle no longer sold (the Jeep, before 13 Dec 2026): as she booked it
     S.to = b.dropoff && b.dropoff !== NO_TO ? b.dropoff : '';
     sessionStorage.removeItem('cit_pending');
   }
