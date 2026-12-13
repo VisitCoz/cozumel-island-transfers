@@ -60,7 +60,7 @@ Prices are quoted in US dollars and charged in Mexican pesos at a fixed 19.5 MXN
 
 | Vehicle | Group size | Round-trip USD | Charged in MXN | Per person, full vehicle |
 |---------|------------|----------------|----------------|--------------------------|
-| Private minivan | up to 6 people | $230 | MX$4,485 | about $38 each with 6 |
+| Private minivan | up to 6 people | $230 | MX$4,485 | $38.33 each with 6 |
 | Large private van | up to 14 people | $350 | MX$6,825 | $25 each with 14 |
 | Extra-large van or mini coach | up to 20 people | $450 | MX$8,775 | $22.50 each with 20 |
 | Private bus | up to 40 people | $700 | MX$13,650 | $17.50 each with 40 |
