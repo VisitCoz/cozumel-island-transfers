@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Search result copy. Google truncates the description at ~155 characters, and the previous
-     one was 198 — so "one price for the whole vehicle" and "From $369", the two facts that
-     answer Viator's "from $30", were written and never displayed. Keep this under 155.
+     one was 198 — so the two facts that answer the price objection were written and
+     never displayed. Keep this under 155.
      "— not per person" is the load-bearing phrase; it is the entire answer to the price
      objection. Mike's call 2026-08-10: lead with value, knowing it costs some couples. -->
 <meta name="description" content="Round-trip from the cruise port to any beach club or ruin. One price for the entire vehicle, 1–40 passengers — not per person. From $180, booked online.">
@@ -28,10 +28,8 @@
      online. The whole-van price is the thing nobody else leads with. Keep the keyword phrase
      first and the title under 60 characters or Google truncates it. -->
 <title>Cozumel Cruise Port Transfers — One Flat Price, Whole Van</title>
-<!-- Ported from the old index.html, with four things corrected on the way over:
-     the hours said 06:00–22:00 (they are 9–5), the description and audience sold
-     airport transfers (cruise port only since 2026-07-29), and the price floor said
-     $179 when the cheapest vehicle is $250. -->
+<!-- Ported from the old index.html, corrected: hours 9–5 (it said 06:00–22:00), cruise port
+     only since 2026-07-29 (its description and audience sold airport transfers), price floor. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,7 +41,7 @@
   "url": "https://cozumelislandtransfers.com/",
   "telephone": "+529871197796",
   "email": "hello@cozumelislandtransfers.com",
-  "priceRange": "$180 - $729 USD",
+  "priceRange": "$180 - $700 USD",
   "image": "https://cozumelislandtransfers.com/assets/hero-vans.png",
   "address": {
     "@type": "PostalAddress",
@@ -99,12 +97,10 @@
   "areaServed": "Cozumel Island, Quintana Roo, Mexico",
   "audience": { "@type": "Audience", "audienceType": "Cruise passengers" },
   "offers": [
-    { "@type": "Offer", "name": "Jeep Renegade — round-trip transfer", "price": "180", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "1–4 passengers" } },
-    { "@type": "Offer", "name": "Private minivan — round-trip transfer", "price": "250", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "5–6 passengers" } },
-    { "@type": "Offer", "name": "Large private van — round-trip transfer", "price": "349", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "7–14 passengers" } },
-    { "@type": "Offer", "name": "Extra-large van — round-trip transfer", "price": "479", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "15–18 passengers" } },
-    { "@type": "Offer", "name": "Mini coach — round-trip transfer", "price": "549", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "19–20 passengers" } },
-    { "@type": "Offer", "name": "Private bus — round-trip transfer", "price": "729", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "21–40 passengers" } }
+    { "@type": "Offer", "name": "Jeep or minivan — round-trip transfer", "price": "180", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "1–6 passengers" } },
+    { "@type": "Offer", "name": "Large private van — round-trip transfer", "price": "350", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "7–14 passengers" } },
+    { "@type": "Offer", "name": "Extra-large van or mini coach — round-trip transfer", "price": "450", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "15–20 passengers" } },
+    { "@type": "Offer", "name": "Private bus — round-trip transfer", "price": "700", "priceCurrency": "USD", "eligibleQuantity": { "@type": "QuantitativeValue", "description": "21–40 passengers" } }
   ]
 }
 </script>
@@ -210,7 +206,7 @@
       "name": "Is the van easy to get in and out of?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The vans have a standard step up — most guests manage it easily, and our representative will steady an arm if you'd like. Folded walkers and collapsible wheelchairs travel with you at no charge. If anyone in your group uses a mobility scooter or needs a low step, message us before you book and we'll tell you honestly whether we can carry it."
+        "text": "The vans have a standard step up — most guests manage it easily, and our representative will steady an arm if you'd like. Folded walkers and collapsible wheelchairs travel with you at no charge. We recommend a foldable wheelchair: we can't take mobility scooters or power chairs."
       }
     },
     {
@@ -260,7 +256,7 @@ button{font-family:inherit}
 .screen.on{display:block;animation:fade .18s ease}
 @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 html{scroll-behavior:smooth}
-body{padding-top:64px}                       /* clearance for the fixed nav */
+body{padding-top:64px}   /* clearance for the fixed nav */
 #s-pay,#s-done{padding-top:8px}
 
 /* ── the nav ── */
@@ -403,9 +399,7 @@ body{padding-top:64px}                       /* clearance for the fixed nav */
 
 <!-- ══ ADDED: the nav bar (shape from proto/ab-3-glass-line.html lines 186–188) ══
      Logo left, the three section links centre, WhatsApp right.  Solid navy rather
-     than transparent-over-photo: this buyer is 60+ and contrast beats atmosphere.
-     Below 941px the three links disappear and become the big buttons under the
-     price card — no hamburger, nothing hidden. -->
+     than transparent-over-photo: this buyer is 60+ and contrast beats atmosphere. -->
 <nav class="v2nav">
   <a class="v2-brand" href="#top" aria-label="Cozumel Transfers, back to the top">
     <img src="/assets/logo/cit-logo-horizontal.svg" alt="Cozumel Transfers">
@@ -415,10 +409,10 @@ body{padding-top:64px}                       /* clearance for the fixed nav */
     <a href="#sec-guests">Happy guests</a>
     <a href="#sec-how">How it works</a>
     <!-- ══ ADDED (v4 rev 2): the two sections that came back are in the bar too. They
-         are the two a guest goes looking for by name — the reviews and the questions —
-         and the bar is where she looks. Below 941px this whole block is still hidden:
-         the phone shows the logo and WhatsApp and nothing else, and the five big
-         buttons under the price card carry the sections instead. ══ -->
+     are the two a guest goes looking for by name — the reviews and the questions —
+     and the bar is where she looks. Below 941px this whole block is still hidden:
+     the phone shows the logo and WhatsApp and nothing else, and the five big
+     buttons under the price card carry the sections instead. ══ -->
     <a href="#sec-reviews">Reviews</a>
     <a href="#sec-faq">Questions</a>
   </div>
@@ -507,11 +501,11 @@ body{padding-top:64px}                       /* clearance for the fixed nav */
 /* Guest-facing vehicle names — nobody has to learn the words "XL Van" or "Coach". */
 const VEH = [
   {max:4, name:'Jeep Renegade',      sub:'up to 4 people',  price:180},
-  {max:6, name:'Private minivan',    sub:'up to 6 people',  price:250},
-  {max:14,name:'Large private van',  sub:'up to 14 people', price:349},
-  {max:18,name:'Extra-large van',    sub:'up to 18 people', price:479},
-  {max:20,name:'Mini coach',         sub:'up to 20 people', price:549},
-  {max:40,name:'Private bus',        sub:'up to 40 people', price:729}
+  {max:6, name:'Private minivan',    sub:'up to 6 people',  price:180},
+  {max:14,name:'Large private van',  sub:'up to 14 people', price:350},
+  {max:18,name:'Extra-large van',    sub:'up to 18 people', price:450},
+  {max:20,name:'Mini coach',         sub:'up to 20 people', price:450},
+  {max:40,name:'Private bus',        sub:'up to 40 people', price:700}
 ];
 const VEH_SLUG = ['van_1_4', 'van_1_6', 'van_7_14', 'van_15_18', 'coach_20', 'bus_40'];   // _cit.js slugs, same order
 /* Every ship that has called here (scripts/build_ship_list.py); fetched only for /?ship= or the ship box. */
@@ -534,7 +528,7 @@ const mxnOf = usd => 'MX$' + Math.round(usd * FX_MXN_PER_USD).toLocaleString('en
 /* Booking for a day closes at 9 AM Cozumel the day before, in COZUMEL time, not hers (7 AM in
    California is already 9 AM here). The server enforces the same rule. */
 function minDate(){
-  const cz = new Date(Date.now() - 5*3600*1000);         // now, shifted to Cozumel
+  const cz = new Date(Date.now() - 5*3600*1000);   // now, shifted to Cozumel
   const days = cz.getUTCHours() >= 9 ? 2 : 1;
   return new Date(cz.getUTCFullYear(), cz.getUTCMonth(), cz.getUTCDate() + days);
 }
@@ -590,8 +584,8 @@ function track(step, destOverride, detail){
     ship: who.ship,
     line: who.line,
     place_text: trackPlaceText(),
-    rate: '',                 // always empty now (flat prices)
-    detail: detail || ''      // a short code on 'pay_error'
+    rate: '',   // always empty now (flat prices)
+    detail: detail || ''   // a short code on 'pay_error'
   });
   // sendBeacon survives the tab being closed mid-flight, which is when she gave up.
   try {
@@ -628,12 +622,12 @@ let placesDead = false;
 window.gm_authFailure = function(){ placesDead = true; };
 function loadPlaces(){
   if (placesPromise) return placesPromise;
-  let broke = false;                               // an error, not "no key"
+  let broke = false;   // an error, not "no key"
   placesPromise = fetch('/.netlify/functions/maps-key')
     .then(r => r.ok ? r.json() : null)
     .then(d => {
       const key = d && d.key;
-      if (!key) return null;                       // the ordinary case, for now
+      if (!key) return null;   // the ordinary case, for now
       return new Promise((res, rej) => {
         const s = document.createElement('script');
         s.async = true;
@@ -741,7 +735,7 @@ const AIR_ST = /\b(blvd\.?|boulevard|bulevar|av\.?|avenida|calle)\s+(del\s+|de\s
 const NOAIR = /\bair\s*ports?\b|\baeropuerto\b|\baeroporto\b|\bczm\b/i;
 const isAir = t => NOAIR.test(String(t).replace(AIR_ST, ''));
 const NO_TO = 'Not given yet: the guest tells us on WhatsApp';
-const A = {g:null, v:null, day:null, pier:null, n:null};  // chip, VEH index, ISO day, pier chip, exact count
+const A = {g:null, v:null, day:null, pier:null, n:null, p:0};  // chip, VEH index, ISO day, pier chip, exact count
 const DN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const hr = h => (h % 12 || 12) + ' ' + (h < 12 ? 'AM' : 'PM');
 const day0 = d => new Date(d + 'T12:00:00');
@@ -790,6 +784,7 @@ const vrow = (i, tag) => `<button class="vrow${i === A.v ? ' sel' : ''}" type="b
   + (tag ? `<i class="tag${/tight/i.test(tag) && !/comfortable/i.test(tag) ? ' tight' : ''}">${tag}</i>` : '')
   + `</span><span class="vp">$${VEH[i].price}</span></button>`;
 function paint(){
+  $('payAlt').innerHTML = ''; $('payErr').style.display = 'none';   // a new pick clears an old refusal and its offer
   [...$('sizes').children].forEach((b, i) => b.classList.toggle('sel', i === A.g));
   [...$('days').querySelectorAll('button')].forEach(b => b.classList.toggle('sel', b.dataset.d === A.day));
   const later = !!A.day && DAYS.indexOf(A.day) < 0;
@@ -913,55 +908,65 @@ function refusalOf(status, out){
     [/over 40/, 'over_40'], [/airport/i, 'airport']].find(([re]) => re.test(e));
   return k ? k[1] : 'server_' + status;
 }
+// The booking on screen; o gets its parts (S at Pay, {} to compare).
+function ride(o){
+  const to = $('dropoffIn').value.trim();
+  o.dest = placeKey(to); o.to = to; o.date = pretty(day0(A.day));
+  o.pick = $('pickIn').value; o.dur = +$('retIn').value - +$('pickIn').value;
+  o.kind = A.pier !== null ? 'pier' : 'address'; o.from = fromText(); o.veh = A.v; o.pax = A.n;
+  return {
+    pax: o.pax, vehicle: VEH_SLUG[A.v], destination: o.dest, dropoff: to || NO_TO, date: A.day, dateLabel: o.date,
+    pickupHour: Number(o.pick), durationHours: Number(o.dur), ship: $('shipIn').value.trim(),
+    pickup: o.from, pickupKind: o.kind, name: $('nameIn').value.trim(), email: $('mailIn').value.trim(), whatsapp: waE164(),
+    admissionPrepaid: false, test_switch: testSwitch()   // empty for every real guest
+  };
+}
 async function payNow(){
   const btn = $('payBtn'), v = VEH[A.v];
   track('pay_press');
   const bad = formError();
   if (bad){ payError(escHtml(bad[1]), bad[2]); $(bad[0]).focus(); return; }
   btn.disabled = true; btn.textContent = 'Opening secure payment…'; $('payErr').style.display = 'none'; $('payAlt').innerHTML = '';
-  const to = $('dropoffIn').value.trim();
-  S.dest = placeKey(to); S.to = to; S.date = pretty(day0(A.day));
-  S.pick = $('pickIn').value; S.dur = +$('retIn').value - +$('pickIn').value;
-  S.kind = A.pier !== null ? 'pier' : 'address'; S.from = fromText(); S.veh = A.v; S.pax = A.n;
-  const booking = {
-    pax: S.pax, vehicle: VEH_SLUG[A.v], destination: S.dest, dropoff: to || NO_TO, date: A.day, dateLabel: S.date,
-    pickupHour: Number(S.pick), durationHours: Number(S.dur), ship: $('shipIn').value.trim(),
-    pickup: S.from, pickupKind: S.kind, name: S.name, email: $('mailIn').value.trim(), whatsapp: waE164(),
-    admissionPrepaid: false, test_switch: testSwitch()     // empty for every real guest
-  };
+  const booking = ride(S), sent = JSON.stringify(booking), my = A.w = ++A.p;
   const pending = {...booking, destName: typeof DEST === 'object' ? DEST[S.dest].short : '', vehicleName: v.name, total: v.price,
-    ui: {g: A.g, v: A.v, pier: A.pier, from: $('fromIn').value, to: to, back: +$('retIn').value, cc: $('waCC').value, wa: $('waIn').value}};
+    ui: {g: A.g, v: A.v, pier: A.pier, from: $('fromIn').value, to: S.to, back: +$('retIn').value, cc: $('waCC').value, wa: $('waIn').value}};
   const stash = p => { try { sessionStorage.setItem('cit_pending', JSON.stringify(p)); } catch (e) {} };
   stash(pending);
+  // Only the newest press (A.w: still out), and only if what she entered is unchanged (the derived place key aside).
+  const stale = () => my !== A.p || (A.w = 0, JSON.stringify({...ride({}), destination: booking.destination}) !== sent && (route(), 1));
   try {
     const res = await fetch('/.netlify/functions/create-checkout', {
-      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(booking)
+      method: 'POST', headers: {'Content-Type':'application/json'}, body: sent
     });
     const out = await res.json();
+    if (stale()) return;
     if (out.url) {
       // 🚨 Stripe only if the server priced the row she chose: its dollars, and its pesos at FX_MXN_PER_USD.
       const c = out.charged || {};
       if (c.basis === 'test' || (c.vehicle_usd === v.price && c.total_mxn === Math.round(v.price * FX_MXN_PER_USD))) {
-        stash({...pending, payUsd: c.vehicle_usd});
-        track('pay'); location.href = out.url; return;        // off to Stripe
+        stash({...pending, payUsd: c.vehicle_usd, ref: out.ref});
+        track('pay'); location.href = out.url; return;   // off to Stripe
       }
       payError("We couldn't open the payment page. Message us and we'll sort it out." + WA_LINK, 'price_mismatch');
     } else {
       const why = refusalOf(res.status, out);
       payError(escHtml(out.error || "We couldn't open the payment page. Message us and we'll sort it out.") + (out.useWhatsApp ? WA_LINK : ''), why);
-      // The Jeep is taken that day: the minivan, one tap away, right under the sentence (3.10).
-      if (why === 'jeep_full' && A.v === 0 && GROUPS[A.g].rows.some(x => x[0] === 1)) {
-        $('payAlt').innerHTML = `<button class="abtn" type="button">Choose the ${VEH[1].name} · US$${VEH[1].price}</button>`;
+      // Jeep full that day: the minivan; minivan (5–6) full: the large van. One tap away, under the sentence (3.10).
+      const alt = why === 'jeep_full' && A.v === 0 ? 1 : why === 'minivan_full' && A.v === 1 ? 2 : 0;
+      if (alt && GROUPS[A.g].rows.some(x => x[0] === alt)) {
+        $('payAlt').innerHTML = `<button class="abtn" type="button" data-v="${alt}">Choose the ${VEH[alt].name} · US$${VEH[alt].price}</button>`;
         $('payAlt').scrollIntoView({block: 'nearest'});
       }
     }
   } catch (e) {
+    if (stale()) return;
     payError("We couldn't reach the payment system. Please try again, or message us on WhatsApp.", 'network');
   }
   btn.disabled = false; route();
 }
 $('payAlt').addEventListener('click', e => {   // head count kept; back to Pay at the new price
-  if (e.target.closest('.abtn')){ A.v = 1; $('payAlt').innerHTML = ''; $('payErr').style.display = 'none'; paint(); paintRide(); $('payBtn').scrollIntoView({block: 'center'}); }
+  const b = e.target.closest('.abtn');
+  if (b && GROUPS[A.g].rows.some(x => x[0] === +b.dataset.v)){ A.v = +b.dataset.v; $('payAlt').innerHTML = ''; $('payErr').style.display = 'none'; paint(); paintRide(); $('payBtn').scrollIntoView({block: 'center'}); }
 });
 /* ?cancelled=1 from Stripe: the trip she had, on "Your ride" (called from the Stripe handler). */
 function restoreTrip(){
@@ -975,15 +980,16 @@ function restoreTrip(){
   $('nameIn').value = b.name || ''; $('mailIn').value = b.email || ''; $('waCC').value = u.cc || '1'; $('waIn').value = u.wa || '';
   paint(); appShow('ride');
 }
-/* /?ship=<name> (ship guides): a name on the ship list fills the ship box, travels with the booking
-   and is logged. The query string is NOT cleared: trackSource() reads utm_source at every step. */
+/* /?ship=<name> (ship guides): a listed name fills the ship box (if empty, and no Pay is out),
+   travels with the booking and is logged. The query string is NOT cleared: trackSource() reads
+   utm_source at every step. */
 (function handleShipDeepLink(){
   const q = new URLSearchParams(location.search);
   if (q.get('paid') || q.get('cancelled')) return;
   const want = (q.get('ship') || '').trim().toLowerCase();
   if (want) loadShips().then(() => {
     const hit = SHIPS.find(s => s[0].toLowerCase() === want);
-    if (hit){ $('shipIn').value = hit[0]; track('ship'); }
+    if (hit && !A.w && !$('shipIn').value.trim()){ $('shipIn').value = hit[0]; track('ship'); }
   });
 })();
 </script>
@@ -1146,7 +1152,7 @@ footer p{margin:0;max-width:34em}
 .ladder .li{flex:1 1 180px;background:#0F2C44;padding:18px 20px}
 .ladder .li .n{font-size:13.5px;font-weight:700;color:#CFE4F5}
 /* 🚨 THE CAPACITY IS THE ONLY THING TELLING TWO OF THESE ROWS APART. Both minivans are
-   called "Private minivan" — one seats four at $150, one seats six at $250 — so a buyer
+   called "Private minivan" — one seated four, one seated six — so a buyer
    scanning the bold names saw the same product twice at two prices, which reads as a
    mistake rather than as two vans. The line that answers it was 12px at half opacity,
    the quietest thing on the card. Same words, same VEH.sub the quote in the bar reads:
@@ -1316,7 +1322,7 @@ figure.proof figcaption,figure.overview figcaption{font-size:13px;color:var(--mu
 /* ── the footer's contact block ── */
 footer .ft-mail{font-size:17px !important;color:#CFE0EE !important}
 
-/* ── desktop ─────────────────────────────────────────────────────────────────── */
+/* ── desktop ── */
 @media(min-width:941px){
   .v4-revs{grid-template-columns:repeat(3,1fr);gap:22px}
   /* the heading holds its own column and stays with the guest as she reads down */
@@ -1324,7 +1330,7 @@ footer .ft-mail{font-size:17px !important;color:#CFE0EE !important}
   .v4-faq > .v4-faq-head{position:sticky;top:88px}
   .v4-about p{font-size:19px}
 }
-/* ── phone ───────────────────────────────────────────────────────────────────── */
+/* ── phone ── */
 @media(max-width:940px){
   /* One review at a time, swiped — three stacked cards is three screens of scrolling
      before she reaches anything she can act on. */
@@ -1564,10 +1570,12 @@ footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important
   .v4-revs{display:grid;gap:16px;margin:0;padding:0;overflow:visible}
   .v4-faq{display:grid}
 }
-/* 3-across price list from 1100 only: its columns need about 1053px of page, and a 1024 window with a classic scrollbar leaves 1007 */
-@media(min-width:1100px){
-  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
-  .ladder .li:nth-child(-n+3){border-top:0}
+/* The four price rows two by two from 1024, as in the owner's mockup (12 Dec 2026); a 1024 window with a classic scrollbar leaves 1007 */
+@media(min-width:1024px){
+  .ladder{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+  .ladder .li:nth-child(-n+2){border-top:0}
+  .ladder .li .n{font-size:17px}
+  .ladder .li .p{font-size:22px}
 }
 /* under 360 (320 phones): no price thumbnails, or the prices spill past the card; a tighter title (kicker on one line,
    22px h1) keeps the first date row on a 320x548 screen with Inter or with the phone's own font (ship wifi) */
@@ -1603,9 +1611,10 @@ footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important
        2026-09-19. The whole job of this page is bar → price → form → Stripe, and each
        of those blocks was a scroll between the buyer and the button.
 
-       The ladder is BUILT FROM VEH at the bottom of this file, so the figures here and
-       the figure the card is charged cannot drift apart. They used to be typed out twice.
-       The five prices stay crawlable in the Offer schema in <head>, which is where Google
+       The ladder is BUILT FROM LADDER at the bottom of this file: the four guest-facing rows
+       (owner, 12 Dec 2026), each priced as the VEH row with the same max, which is what the
+       card is charged. Change a price in _cit.js, VEH, LADDER and the Offer schema together.
+       The four prices stay crawlable in the Offer schema in <head>, which is where Google
        reads them from anyway. -->
   <div class="below">
     <div class="sechead">One price, by vehicle — same to anywhere on the island</div>
@@ -1775,7 +1784,7 @@ footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important
       <details class="faq"><summary>Can I come back earlier than I booked?<span class="fa">+</span></summary><p>Yes. If your plans change, message us on WhatsApp with about 30 to 60 minutes' notice and we'll come for you sooner. One thing to know: the return trip runs once, so the whole group comes back together — we can't do one run for part of the group and a second run for the rest.</p></details>
       <details class="faq"><summary>Traveling with a large group?<span class="fa">+</span></summary><p>Up to 40 passengers in one vehicle. Larger groups — weddings, corporate, multi-family — can book multiple vehicles departing together. Message us with group size, destination and date.</p></details>
       <details class="faq"><summary>Do you provide child or car seats?<span class="fa">+</span></summary><p>No, we don't offer baby or child car seats. If you need one, please bring your own — it travels free in the vehicle.</p></details>
-      <details class="faq"><summary>Is the van easy to get in and out of?<span class="fa">+</span></summary><p>The vans have a standard step up — most guests manage it easily, and our representative will steady an arm if you'd like. Folded walkers and collapsible wheelchairs travel with you at no charge. If anyone in your group uses a mobility scooter or needs a low step, message us before you book and we'll tell you honestly whether we can carry it.</p></details>
+      <details class="faq"><summary>Is the van easy to get in and out of?<span class="fa">+</span></summary><p>The vans have a standard step up — most guests manage it easily, and our representative will steady an arm if you'd like. Folded walkers and collapsible wheelchairs travel with you at no charge. We recommend a foldable wheelchair: we can't take mobility scooters or power chairs.</p></details>
       <details class="faq"><summary>Should I tip the driver?<span class="fa">+</span></summary><p>Tipping is customary in Mexico but never required. Whatever you feel is fair — your driver appreciates it either way.</p></details>
       </div>
         <div class="v4-faq-more">
@@ -1800,6 +1809,7 @@ footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important
     </div>
 
     <div class="ft-g ft-pol">
+      <a href="/help/">Guest questions</a>
       <a href="/ships/">Ship guides</a>
       <a href="/terms.html#cancellation">Cancellation &amp; refunds</a>
       <a href="/terms.html">Terms of use</a>
@@ -1961,7 +1971,7 @@ const money = n => '$' + n.toLocaleString('en-US') + ' USD';
    needs); without it, the smallest that fits, as before. */
 const vehFor = p => VEH[S.veh] || VEH.find(v => p <= v.max) || VEH[VEH.length-1];
 function admTotal(){ return S.adm ? DEST[S.dest].admAdult * S.pax : 0; }
-function grand(){ return vehFor(S.pax).price + admTotal(); }
+function grand(){ return (typeof S.payUsd === 'number' ? S.payUsd : vehFor(S.pax).price) + admTotal(); }   // what she paid, when we know it
 const fmtHour = h => (h%12===0?12:h%12) + ':00 ' + (h>=12?'PM':'AM');
 /* minutes-since-midnight -> "2:20 PM" */
 function fmtMin(total){
@@ -1998,13 +2008,21 @@ function showAllFaq(){
   const b = $('faqMore'); if (b) b.parentNode.remove();
 }
 
-/* The price ladder, built from the same VEH rows the quote in the bar and the price the
-   server charges both read. It used to be typed out a second time in the markup. */
-const VPH = ['jeep-renegade', 'private-minivan', 'large-van'];   // assets/photos/veh-*.jpg, by VEH index
-$('ladder').innerHTML = VEH.map((v, i) =>
+/* The price ladder: the four rows a guest reads (owner, 12 Dec 2026), VEH's shape. Each price is the
+   price of the VEH row with the same max, which is what the server charges: change them together.
+   "each" = price ÷ max, cut to the cent (never rounded up), cents only when not whole: $22.50. */
+const LADDER = [
+  {max:6, name:'Jeep or minivan',         sub:'up to 6 people',  price:180},
+  {max:14,name:'Large private van',             sub:'up to 14 people', price:350},
+  {max:20,name:'Extra-large van or mini coach', sub:'up to 20 people', price:450},
+  {max:40,name:'Private bus',             sub:'up to 40 people', price:700}
+];
+const VPH = ['private-minivan', 'large-van'];   // assets/photos/veh-*.jpg, by LADDER row; rows 3–4 have none
+const eachOf = r => { const c = Math.floor(r.price * 100 / r.max); return c % 100 ? (c / 100).toFixed(2) : String(c / 100); };
+$('ladder').innerHTML = LADDER.map((v, i) =>
   `<div class="li">${VPH[i] ? `<img class="vi" src="/.netlify/images?url=/assets/photos/veh-${VPH[i]}.jpg&w=240&fm=webp&q=72" width="64" height="44" alt="" loading="lazy" decoding="async">` : ''}<div class="n">${v.name}</div><div class="s">${v.sub}</div>
    <div class="p">$${v.price.toLocaleString('en-US')}</div>
-   <div class="e">$${Math.round(v.price / v.max)} each with ${v.max}</div></div>`).join('');
+   <div class="e">$${eachOf(v)} each with ${v.max}</div></div>`).join('');
 
 /* The "ships in port today" counter went with the day screen it sat on, and with it the
    call to /.netlify/functions/ships-today. The function itself is untouched and still
@@ -2081,7 +2099,7 @@ function downloadICS(){
    carries an ordinary phone number so nothing depends on WhatsApp or roaming data. */
 function openVoucher(){
   const d = DEST[S.dest], v = vehFor(S.pax), start = +S.pick, end = start + S.dur;
-  const ref = $('doneRef').textContent;
+  const ref = $('doneRef').textContent;   // no saved trip (S.dest): no trip section, nothing invented
   const w = window.open('', '_blank');
   w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8">
   <title>${ref} — Cozumel Transfers voucher</title><style>
@@ -2116,7 +2134,7 @@ function openVoucher(){
   @media print{body{padding:0}.v{border-width:1px}}
   </style></head><body><div class="v">
   <div class="vh"><div class="b">cozumel·transfers</div><div class="r">${ref}</div></div>
-  <div class="vb">
+  <div class="vb">` + (S.dest ? `
     <h2>Your transfer</h2>
     <table>
       <tr><td>Guest</td><td class="big">${(S.name||'—').toUpperCase()}</td></tr>
@@ -2139,7 +2157,7 @@ function openVoucher(){
     <div class="sign"><div class="l">Look for this sign</div>
       <div class="n">${(S.name||'YOUR NAME').toUpperCase()}</div></div>
     ${S.kind === 'address' ? '' : `<p style="font-size:12.5px;color:#6E6E73;margin:10px 0 0">We'll message you your exact terminal
-      once the port publishes the schedule for your date.</p>`}
+      once the port publishes the schedule for your date.</p>`}` : '') + `
 
     <h2>If anything goes wrong</h2>
     <div class="call"><div class="l">Message us on WhatsApp — we answer in English</div>
@@ -2180,9 +2198,9 @@ function waDone(){
   if (q.get('cancelled')) { restoreTrip(); history.replaceState({}, '', location.pathname); return; }
   if (!q.get('paid')) return;
 
-  const saved = sessionStorage.getItem('cit_pending');
-  if (saved) {
-    const b = JSON.parse(saved);
+  // Only this checkout's own trip (same ref): an older Stripe page, or a later Pay, saves another.
+  const b = JSON.parse(sessionStorage.getItem('cit_pending') || 'null');
+  if (b && b.ref && b.ref === q.get('ref')) {
     S.dest = b.destination; S.pax = b.pax; S.name = b.name; S.adm = b.admissionPrepaid;
     S.date = b.dateLabel; S.pick = String(b.pickupHour); S.dur = b.durationHours;
     S.ship = b.ship && b.ship !== 'Not on a cruise' ? { name: b.ship } : null;
@@ -2201,20 +2219,23 @@ function waDone(){
   // rather than showing a blank screen to someone whose card has just been charged.
   if (!S.dest) {
     $('doneLine').textContent = 'Your payment went through. Your receipt is on its way by email.';
+    $('doneRef').textContent = S.ref || '';
   }
   history.replaceState({}, '', location.pathname);   // so a refresh doesn't re-fire
   go('done');
 })();
+/* Swiped back from Stripe: the page comes back as left, Pay on "Opening secure payment…". */
+addEventListener('pageshow', e => { if (e.persisted) route(); });
 
-/* Arriving from one of our own pages with /?d=<key>: that place goes into "To" (it is sent as
-   its key at Pay). The key is checked against DEST first: a query string is not to be trusted.
-   After the Stripe handler — coming back from checkout wins. */
+/* Arriving from one of our own pages with /?d=<key>: that place goes into "To" if it is still empty
+   and no Pay is out (it is sent as its key at Pay). The key is checked against DEST first: a query
+   string is not to be trusted. After the Stripe handler — coming back from checkout wins. */
 (function handleDestDeepLink(){
   const q = new URLSearchParams(location.search);
   if (q.get('paid') || q.get('cancelled')) return;
   const k = q.get('d');
   if (!k || !Object.prototype.hasOwnProperty.call(DEST, k)) return;
-  if (k !== 'somewhere-else'){ $('dropoffIn').value = DEST[k].short; track('place', k); }
+  if (k !== 'somewhere-else' && !A.w && !$('dropoffIn').value.trim()){ $('dropoffIn').value = DEST[k].short; track('place', k); route(); }
   history.replaceState({}, '', location.pathname);   // so a refresh doesn't re-open it
 })();
 

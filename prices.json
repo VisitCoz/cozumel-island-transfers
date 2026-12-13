@@ -1,0 +1,22 @@
+{
+  "brand": "Cozumel Island Transfers",
+  "updated": "2026-12-12",
+  "basis": "per vehicle, round trip, taxes included, same price anywhere on the island",
+  "currency": "USD",
+  "charged_in": "MXN",
+  "fx_mxn_per_usd": 19.5,
+  "rounding": "whole peso, half up",
+  "tiers": [
+    {"max_people": 6, "label": "Jeep or minivan", "usd": 180, "mxn": 3510},
+    {"max_people": 14, "label": "Large private van", "usd": 350, "mxn": 6825},
+    {"max_people": 20, "label": "Extra-large van or mini coach", "usd": 450, "mxn": 8775},
+    {"max_people": 40, "label": "Private bus", "usd": 700, "mxn": 13650}
+  ],
+  "over_max": "Over 40 people: message us on WhatsApp for a quote.",
+  "book_url": "https://cozumelislandtransfers.com/",
+  "help_url": "https://cozumelislandtransfers.com/help/",
+  "whatsapp": "+52 987 119 7796",
+  "hours": "9AM–5PM Cozumel time",
+  "whatsapp_line_en": "Private round trip from your cruise pier, price per vehicle, taxes included, same price anywhere on the island: up to 6 people US$180 · up to 14 US$350 · up to 20 US$450 · up to 40 US$700. Book at cozumelislandtransfers.com",
+  "whatsapp_line_es": "Viaje redondo privado desde su muelle, precio por vehículo, impuestos incluidos, mismo precio a cualquier punto de la isla: hasta 6 personas US$180 · hasta 14 US$350 · hasta 20 US$450 · hasta 40 US$700. Reserve en cozumelislandtransfers.com"
+}

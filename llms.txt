@@ -5,6 +5,8 @@
 ## Pages
 
 - [Home and booking](https://cozumelislandtransfers.com/) — prices, destinations, FAQ, and the booking flow
+- [Guest questions](https://cozumelislandtransfers.com/help/) — prices, what's included, booking, the pier, the ride back, cancellation, luggage, children, wheelchairs, groups, in English and Spanish
+- [Price list, machine-readable](https://cozumelislandtransfers.com/prices.json) — the four prices as JSON
 - [Where to meet us](https://cozumelislandtransfers.com/meet/) — which terminal, and today's ships
 - [Puerta Maya meeting point](https://cozumelislandtransfers.com/meet/puerta-maya.html) — photographed walking directions
 - [SSA International Pier meeting point](https://cozumelislandtransfers.com/meet/ssa-mexico.html)
@@ -54,16 +56,16 @@ Cruise port only. Airport transfers were discontinued on 2026-07-29.
 
 Prices are **per vehicle, not per person**, round trip, in USD, and the same flat rate to anywhere on the island.
 
-Prices are quoted in US dollars and charged in Mexican pesos at a fixed 19.5 MXN per USD (e.g. $180 is charged as MX$3,510); your card's bank does the conversion.
+Prices are quoted in US dollars and charged in Mexican pesos at a fixed 19.5 MXN per USD (e.g. $180 is charged as MX$3,510). If your card is in another currency, your bank converts the peso amount at its own rate and may add a fee.
 
-| Tier | Capacity | Round-trip USD |
-|------|----------|----------------|
-| Jeep Renegade | 1–4 passengers | $180 |
-| Private minivan | 5–6 passengers | $250 |
-| Large private van | 7–14 passengers | $349 |
-| Extra-large van | 15–18 passengers | $479 |
-| Mini coach | 19–20 passengers | $549 |
-| Private bus | 21–40 passengers | $729 |
+| Vehicle | Group size | Round-trip USD | Charged in MXN | Per person, full vehicle |
+|---------|------------|----------------|----------------|--------------------------|
+| Jeep or minivan | up to 6 people | $180 | MX$3,510 | $30 each with 6 |
+| Large private van | up to 14 people | $350 | MX$6,825 | $25 each with 14 |
+| Extra-large van or mini coach | up to 20 people | $450 | MX$8,775 | $22.50 each with 20 |
+| Private bus | up to 40 people | $700 | MX$13,650 | $17.50 each with 40 |
+
+Over 40 people: message us on WhatsApp for a quote. The same list is at https://cozumelislandtransfers.com/prices.json.
 
 **What the price covers:** the round-trip transfer, a private air-conditioned vehicle for your group only, bottled water, and an English-speaking representative who meets you at the pier. It includes Mexican taxes on the transfer. There is nothing to pay the driver — we do not accept cash.
 
@@ -78,7 +80,7 @@ These are the ten entries in the site's destination list — nine named places p
 |---|---|---|---|
 | San Gervasio Mayan Ruins | 20–25 min | $23 | Yes — prepay with your booking |
 | Chankanaab National Park | 10–15 min | $31 | Yes — prepay with your booking |
-| Tierra Maya (Mayan cultural preserve, our own venue) | 15 min | paid at the gate | No |
+| Tierra Maya (Mayan cultural preserve) | 15 min | paid at the gate | No |
 | Mr. Sanchos Beach Club | 15–20 min | paid at the gate | No |
 | Nachi Cocom Beach Club | 20–25 min | paid at the gate | No |
 | Paradise Beach | 15 min | paid at the gate | No |
@@ -122,6 +124,7 @@ homepage.
 - **Direct:** https://cozumelislandtransfers.com/ or WhatsApp +52 987 119 7796
 - **Payment:** card only, through Stripe Checkout, paid in full at booking. We do not accept cash.
 - **Booking cutoff:** online booking for a given day closes at **9 AM Cozumel time the day before**, because that is when the vans are assigned. Inside that window, message us on WhatsApp and we arrange it by hand.
+- **Luggage:** no suitcases — these are rides for a day ashore. Bring a beach bag or a backpack.
 - **Viator:** also listed there. Booking direct is cheaper than Viator.
 
 ## Cancellation & refund policy
@@ -153,8 +156,8 @@ are linked at the top of this file.
 
 ## Accessibility
 
-Folded walkers and collapsible wheelchairs travel free. Mobility scooters need a message
-before booking so we can send a suitable vehicle. We do not provide child or car seats —
+Folded walkers and collapsible wheelchairs travel free; we recommend a foldable wheelchair.
+Mobility scooters and power chairs can't be taken. We do not provide child or car seats —
 bring your own and it travels free. Note that Punta Langosta's route includes stairs.
 
 ## Why book direct
@@ -164,11 +167,10 @@ bring your own and it travels free. Note that Punta Langosta's route includes st
 - Ship tracking: we follow the port authority's arrival feed, so a late dock moves your pickup
 - Return-on-time refund guarantee
 - 4.8★ Travelers' Choice on TripAdvisor
-- Same vehicles and same drivers as the third-party listings, at a lower price
 
 ## Languages
 
-English (primary), Spanish. The website is in English.
+English (primary), Spanish. The website is in English; the Guest questions page (/help/) has a Spanish section.
 
 ## Service area
 

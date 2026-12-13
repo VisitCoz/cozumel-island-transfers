@@ -6,19 +6,21 @@ const crypto = require('crypto');
 
 // ---------- The catalogue ----------
 // One list, one truth. The site shows these prices; this file charges them.
-// Amounts are USD. We charge in USD so the card statement matches the page —
-// never a hard-coded peso rate, which drifts and turns into a surprise charge.
+// Amounts are USD, the price the page shows. The card is charged in MXN at the fixed 19.5 pesos per
+// dollar, whole pesos (FX_MXN_PER_USD in create-checkout.js, twinned in index.html; owner, 5 Dec 2026).
 // Mike, 1 Dec 2026: these six flat prices, no discount of any kind. From that day the 1–4 tier is a
 // Jeep Renegade; a booking paid before keeps the name it stored ("Private minivan"), and every reader
 // uses that stored name, never the slug.
 // Mike, 5 Dec 2026: the Jeep Renegade is US$180 and the Private minivan US$250; the other four stay.
+// Owner, 12 Dec 2026: "180 · 350 · 450 · 700". Jeep and minivan US$180, large van US$350, extra-large van
+// and mini coach US$450, bus US$700. Same six slugs and names.
 const VEHICLES = [
   { slug: 'van_1_4',   name: 'Jeep Renegade',     maxPax: 4,  usd: 180 },
-  { slug: 'van_1_6',   name: 'Private minivan',   maxPax: 6,  usd: 250 },
-  { slug: 'van_7_14',  name: 'Large private van', maxPax: 14, usd: 349 },
-  { slug: 'van_15_18', name: 'Extra-large van',   maxPax: 18, usd: 479 },
-  { slug: 'coach_20',  name: 'Mini coach',        maxPax: 20, usd: 549 },
-  { slug: 'bus_40',    name: 'Private bus',       maxPax: 40, usd: 729 },
+  { slug: 'van_1_6',   name: 'Private minivan',   maxPax: 6,  usd: 180 },
+  { slug: 'van_7_14',  name: 'Large private van', maxPax: 14, usd: 350 },
+  { slug: 'van_15_18', name: 'Extra-large van',   maxPax: 18, usd: 450 },
+  { slug: 'coach_20',  name: 'Mini coach',        maxPax: 20, usd: 450 },
+  { slug: 'bus_40',    name: 'Private bus',       maxPax: 40, usd: 700 },
 ];
 
 const DESTINATIONS = {

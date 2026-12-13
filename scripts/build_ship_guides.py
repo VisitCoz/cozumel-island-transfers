@@ -364,6 +364,7 @@ FOOT = """<footer>
     <p>Someone answers 9 AM – 5 PM, Cozumel time (UTC−5, year round).</p>
   </div>
   <div class="ft-g ft-pol">
+    <a href="/help/">Guest questions</a>
     <a href="/ships/">Ship guides</a>
     <a href="/terms.html#cancellation">Cancellation &amp; refunds</a>
     <a href="/terms.html">Terms of use</a>
@@ -456,7 +457,10 @@ def ship_page(x, ctx):
 
     rows = "".join(f'<tr><td>{E(d["short"] if d["slug"] != "somewhere-else" else "Anywhere else on the island")}<span class="ty">{E(d["type"])}</span></td>'
                    f'<td class="r num">{E(d["drive"])}</td></tr>' for d in ctx["DEST"])
-    v0 = ctx["VEH"][0]
+    # "From $X for up to N": the lowest price, and the most people that lowest price carries
+    # (12 Dec 2026: the Jeep and the minivan are both $180, so it reads "up to 6", not "up to 4").
+    lo = min(v["price"] for v in ctx["VEH"])
+    v0 = dict(price=lo, max=max(v["max"] for v in ctx["VEH"] if v["price"] == lo))
     faq = [
         (f"Where does {name} dock in Cozumel?", faq1),
         (f"How long is the walk from {the(walk_terms[0])} to the van?" if x["usualPier"] else f"How will I know which terminal {name} uses on my day?",

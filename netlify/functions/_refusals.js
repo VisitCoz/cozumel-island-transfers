@@ -32,7 +32,7 @@ const REFUSALS_TOKEN = () => process.env.REFUSALS_TOKEN;
 
 // Best-effort value of what walked away, using our own list price. For a group too big for
 // any single vehicle, assume the buses it would have taken — a 60-person group is two runs.
-const BUS_MAX = 40, BUS_USD = 729;
+const BUS_MAX = 40, BUS_USD = 700;
 function estimateUsd(pax, vehicleUsd) {
   if (vehicleUsd) return vehicleUsd;
   if (!pax || pax < 1) return null;
