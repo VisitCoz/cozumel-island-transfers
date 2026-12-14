@@ -278,18 +278,14 @@ body{padding-top:64px}   /* clearance for the fixed nav */
 .ascr.on{display:block;animation:fade .18s ease}
 .app .brand{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:16px}
 .app .brand b{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
-.app .brand span,.app .size span,.app .day small,.app .vt span,.app .note,.app .hint,.app .mx,.app .stand,
+.app .brand span,.app .day small,.app .vt span,.app .note,.app .hint,.app .mx,.app .stand,
 .app .vnote,.app .acl .c,.app .acl .none{color:var(--mute)}
 .app .brand span{font-size:13px}
 .app .a-h{margin:0 0 14px;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.025em}
 .app .a-h2{margin:24px 0 12px;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
-.app .sizes{display:flex;flex-wrap:wrap;gap:8px}
-.app .size,.app .day,.app .vrow,.app .pier{border:1.5px solid var(--line);background:#fff;color:#0B1E2E}
-.app .size{flex:1 1 21%;border-radius:16px;padding:11px 4px 9px;text-align:center}
-.app .size b{display:block;font-size:23px;line-height:1.25;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.app .size span{font-size:12.5px}
-.app .size.sel,.app .pier.sel{background:var(--navy);border-color:var(--navy);color:#fff}
-.app .size.sel span{color:#C7DAF5}
+.app .sizes .vrow:first-child{margin-top:0}
+.app .day,.app .vrow,.app .pier{border:1.5px solid var(--line);background:#fff;color:#0B1E2E}
+.app .pier.sel{background:var(--navy);border-color:var(--navy);color:#fff}
 .app .days{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
 .app .days::-webkit-scrollbar{display:none}
 .app .day{position:relative;flex:0 0 58px;border-radius:14px;padding:8px 0;text-align:center;line-height:1.3;cursor:pointer}
@@ -318,8 +314,6 @@ body{padding-top:64px}   /* clearance for the fixed nav */
 .app .vt{flex:1;min-width:0;line-height:1.3}
 .app .vt b{display:block;font-size:16px}
 .app .vt span{display:block;font-size:12.5px}
-.app .tag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700;font-style:normal;background:var(--card-green);color:var(--success-deep)}
-.app .tag.tight{background:#FDF1E1;color:#8A4B00}
 .app .vp{font-size:19px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .app .vnote{margin:10px 0 0;font-size:12.5px;text-align:center}
 .app .abtn{display:block;width:100%;margin-top:12px;padding:16px;border:0;border-radius:14px;background:var(--accent-pressed);color:#fff;font-size:17px;font-weight:700}
@@ -360,11 +354,10 @@ body{padding-top:64px}   /* clearance for the fixed nav */
 .app .gattr i{font-style:normal}
 .app .gl-b{color:#4285F4}.app .gl-r{color:#EA4335}.app .gl-y{color:#FBBC05}.app .gl-g{color:#34A853}
 @media(prefers-reduced-motion:reduce){.app .sheet,.app .sheet.up{transition:none}}
-/* short phones (375×667): a tighter sheet */
+/* short phones (375×667): a tighter sheet; any short window (a 1366×657 laptop too): tighter size rows */
 @media(max-width:940px){.app .brand b{display:none}}
+@media(max-height:700px){.app .vrow{padding:7px 12px}.app .vrow.sel{padding:6.5px 11.5px}}
 @media(max-width:940px) and (max-height:700px){
-  .app .size{padding:8px 4px 6px}
-  .app .vrow{padding:7px 12px}.app .vrow.sel{padding:6.5px 11.5px}
   .app .vnote{display:none}
   .app .abtn{padding:13px}
 }
@@ -428,7 +421,7 @@ body{padding-top:64px}   /* clearance for the fixed nav */
         <button class="back" type="button" onclick="appShow('pick')">&#8249; Back</button>
         <h2 class="a-h">Your ride</h2>
         <div class="chips" id="sum2"></div>
-        <div class="af" id="nF" hidden><label for="nIn">How many exactly?</label><select id="nIn"></select></div>
+        <div class="af" id="nF"><label for="nIn">How many exactly?</label><select id="nIn"></select></div>
         <div class="route">
           <div class="af" style="margin-top:0"><span class="dot"></span>
             <span class="flab">From</span>
@@ -472,7 +465,6 @@ body{padding-top:64px}   /* clearance for the fixed nav */
       <div class="sheet" id="sheet" aria-live="polite">
         <div class="grab"></div>
         <div class="what" id="what"></div>
-        <div id="vrows"></div>
         <p class="vnote">Whole vehicle · same price anywhere on the island</p>
         <button class="abtn" type="button" id="book" disabled>Pick a day to book</button>
       </div>
@@ -684,8 +676,6 @@ function formError(){
 
 /* ══ The app. 🚨 It prices nothing: VEH only SAYS the price; create-checkout charges the chosen
    `vehicle` from its own table, and payNow() will not open Stripe if that differs. ══ */
-const FITS = ['Comfortable for 5, 6 is tight',
-  'Comfortable up to 12, 14 is tight', 'Comfortable up to 16, 18 is tight', 'Up to 20', 'Up to 40'];
 const ICONS = [
   '<path d="M4 20V9a2 2 0 0 1 2-2h22l9 6h4a3 3 0 0 1 3 3v4z"/><path d="M7 9.5h19l5 3.5H7z"/><circle cx="12" cy="20" r="3"/><circle cx="36" cy="20" r="3"/>',
   '<path d="M3 20V6a2 2 0 0 1 2-2h29l9 7v9z"/><path d="M3 11h40M30 4v7M16 4v7"/><circle cx="11" cy="20" r="3"/><circle cx="36" cy="20" r="3"/>',
@@ -693,17 +683,13 @@ const ICONS = [
   '<path d="M3 20V5a2 2 0 0 1 2-2h37a3 3 0 0 1 3 3v14z"/><path d="M3 10h42M13 3v7M23 3v7M33 3v7M41 10v10"/><circle cx="12" cy="20" r="3"/><circle cx="35" cy="20" r="3"/>',
   '<path d="M2 20V5a2 2 0 0 1 2-2h39a3 3 0 0 1 3 3v14z"/><path d="M2 10h44M9 3v7M16 3v7M23 3v7M30 3v7M37 3v7M42 10v10"/><circle cx="10" cy="20" r="3"/><circle cx="36" cy="20" r="3"/>'
 ];
-/* One-tap sizes: rows [VEH index, comfort tag], pick = her row; lo–hi = the range her exact count
-   is picked from on Your ride (every row offered fits all of it). */
-const GROUPS = [
-  {l:'1–3',   lo:1,  hi:3,  rows:[[0,'Comfortable'],[1,'Roomy']],                   pick:0},
-  {l:'4',     lo:4,  hi:4,  rows:[[0,'Comfortable'],[1,'Roomy']],                    pick:0},
-  {l:'5–6',   lo:5,  hi:6,  rows:[[0,'Comfortable for 5, tight for 6'],[1,'Roomy']], pick:0},
-  {l:'7–14',  lo:7,  hi:14, rows:[[1,'']], pick:1},
-  {l:'15–18', lo:15, hi:18, rows:[[2,'']], pick:2},
-  {l:'19–20', lo:19, hi:20, rows:[[3,'']], pick:3},
-  {l:'21–40', lo:21, hi:40, rows:[[4,'']], pick:4}
-];
+/* The four sizes, price on the row: hi = the most people; v = the VEH rows it sells. Her exact count (1 to hi,
+   so a smaller group may take a bigger vehicle) picks the first that takes it: row 2 is the Extra-large van up
+   to 18 and the Mini coach for 19–20, one price, named for both until her count is known. */
+const GROUPS = [{hi:6, v:[0]}, {hi:14, v:[1]}, {hi:20, v:[2, 3], name:'Extra-large van or mini coach'}, {hi:40, v:[4]}];
+const upTo = g => 'Up to ' + GROUPS[g].hi + ' people';
+const vOf = (g, n) => { const v = GROUPS[g].v, i = v.find(k => !n || n <= VEH[k].max); return i === undefined ? v[v.length - 1] : i; };   // a count past the row's most keeps its biggest: the server refuses it, as before
+const vName = () => !A.n && GROUPS[A.g].name || VEH[A.v].name;
 /* From shortcuts: [label, what the booking carries] — the pier words this page has always sent
    ("International Pier" is the SSA Mexico terminal). */
 const PIER_CHIPS = [['Puerta Maya', 'Puerta Maya'], ['SSA Mexico', 'International Pier'],
@@ -722,7 +708,8 @@ const tile = d => '<small>' + DN[d.getDay()] + '</small><b>' + d.getDate() + '</
 const DAYS = Array.from({length: 14}, (_, i) => { const m = minDate(); return iso(new Date(m.getFullYear(), m.getMonth(), m.getDate() + i)); });
 const MORE = $('moreTxt').innerHTML;
 const mk = (cls, html, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; b.onclick = fn; return b; };
-GROUPS.forEach((g, i) => $('sizes').appendChild(mk('size', '<b>' + g.l + '</b><span>people</span>', () => pickGroup(i))));
+GROUPS.forEach((g, i) => $('sizes').appendChild(mk('vrow', `<svg width="48" height="26" viewBox="0 0 48 26" aria-hidden="true">${ICONS[g.v[0]]}</svg>`
+  + `<span class="vt"><b>${upTo(i)}</b><span>${g.name || VEH[g.v[0]].name}</span></span><span class="vp">$${VEH[g.v[0]].price}</span>`, () => pickGroup(i))));
 DAYS.forEach(d => { const b = mk('day', tile(day0(d)), () => pickDay(d)); b.dataset.d = d; $('days').insertBefore(b, $('moreDay')); });
 PIER_CHIPS.forEach(([l], i) => $('piers').appendChild(mk('pier', l, () => { A.pier = i; $('fromIn').value = ''; $('fromList').classList.remove('on'); route(); })));
 $('barDate').min = DAYS[0];
@@ -741,26 +728,22 @@ function fillBack(want){
 }
 function pickGroup(i){
   if (i !== A.g) setN(i, null);
-  A.g = i; A.v = GROUPS[i].pick;
+  A.g = i;
   track('pax'); paint(); track('price_seen');
   if (!A.day) setTimeout(daysInView, 340);   // once the sheet is up
 }
-/* "How many exactly?" (dispatch needs the real count): the chip's range, no default; "4" needs none. */
+/* "How many exactly?" (dispatch needs the real count): 1 to her row's most, no default; it picks her vehicle. */
 function setN(g, n){
-  const {lo, hi} = GROUPS[g];
-  A.n = lo === hi ? lo : n; S.pax = A.n || hi; $('nF').hidden = lo === hi;
+  const {hi} = GROUPS[g];
+  A.n = n; A.v = vOf(g, n); S.pax = n || hi;
   let o = '<option value="">Choose</option>';
-  for (let k = lo; k <= hi; k++) o += '<option>' + k + '</option>';
-  $('nIn').innerHTML = o; $('nIn').value = lo < hi && A.n ? A.n : '';
+  for (let k = 1; k <= hi; k++) o += '<option>' + k + '</option>';
+  $('nIn').innerHTML = o; $('nIn').value = n || '';
 }
-$('nIn').addEventListener('change', () => { A.n = +$('nIn').value || null; S.pax = A.n || GROUPS[A.g].hi; paintRide(); });
+// A count that changes her vehicle or its name (row 2) is a new pick.
+$('nIn').addEventListener('change', () => { const v = A.v, nm = vName(); A.n = +$('nIn').value || null; A.v = vOf(A.g, A.n); S.pax = A.n || GROUPS[A.g].hi; if (A.v !== v || vName() !== nm) paint(); paintRide(); });
 function pickDay(d){ A.day = d; $('barDate').value = d; paint(); }
-$('vrows').addEventListener('click', e => { const b = e.target.closest('.vrow'); if (b){ A.v = +b.dataset.v; paint(); } });
 $('book').addEventListener('click', () => { if (A.day){ track('form_open'); appShow('ride'); } });
-const vrow = (i, tag) => `<button class="vrow${i === A.v ? ' sel' : ''}" type="button" data-v="${i}">`
-  + `<svg width="48" height="26" viewBox="0 0 48 26" aria-hidden="true">${ICONS[i]}</svg><span class="vt"><b>${VEH[i].name}</b><span>${FITS[i]}</span>`
-  + (tag ? `<i class="tag${/tight/i.test(tag) && !/comfortable/i.test(tag) ? ' tight' : ''}">${tag}</i>` : '')
-  + `</span><span class="vp">$${VEH[i].price}</span></button>`;
 function paint(){
   $('payAlt').innerHTML = ''; $('payErr').style.display = 'none';   // a new pick clears an old refusal and its offer
   [...$('sizes').children].forEach((b, i) => b.classList.toggle('sel', i === A.g));
@@ -769,11 +752,10 @@ function paint(){
   $('moreDay').classList.toggle('sel', later);
   $('moreTxt').innerHTML = later ? tile(day0(A.day)) : MORE;
   if (A.g !== null){
-    const g = GROUPS[A.g], v = VEH[A.v];
-    $('what').innerHTML = g.l + ' people · ' + (A.day ? dlabel(day0(A.day)) : '<span class="pick">now pick your day</span>');
-    $('vrows').innerHTML = g.rows.map(([i, tag]) => vrow(i, tag)).join('');
+    const v = VEH[A.v];
+    $('what').innerHTML = upTo(A.g) + ' · ' + (A.day ? dlabel(day0(A.day)) : '<span class="pick">now pick your day</span>');
     $('book').disabled = !A.day;
-    $('book').textContent = (A.day ? 'Book ' : 'Pick a day · ') + v.name + ' · US$' + v.price;
+    $('book').textContent = (A.day ? 'Book ' : 'Pick a day · ') + vName() + ' · US$' + v.price;
   }
   sheet();
 }
@@ -809,7 +791,7 @@ function appReset(){
 }
 function paintRide(){
   const v = VEH[A.v];
-  $('sum2').innerHTML = [v.name, A.n ? A.n + (A.n > 1 ? ' people' : ' person') : GROUPS[A.g].l + ' people', dlabel(day0(A.day))].map(x => '<span class="chip">' + x + '</span>').join('');
+  $('sum2').innerHTML = [vName(), A.n ? A.n + (A.n > 1 ? ' people' : ' person') : upTo(A.g), dlabel(day0(A.day))].map(x => '<span class="chip">' + x + '</span>').join('');
   $('payUsd').textContent = 'US$' + v.price.toLocaleString('en-US');
   $('payMx').textContent = 'Charged in Mexican pesos at ' + FX_MXN_PER_USD + ' per dollar: ' + mxnOf(v.price);
   route();
@@ -823,7 +805,7 @@ function route(){
   if (A.v === null) return;
   // The whole trip in one line, right above Pay (cold readers).
   const fr = A.pier !== null ? PIER_CHIPS[A.pier][0] : $('fromIn').value.trim(), to = $('dropoffIn').value.trim();
-  $('trip').textContent = [VEH[A.v].name, A.n ? A.n + (A.n > 1 ? ' people' : ' person') : GROUPS[A.g].l + ' people',
+  $('trip').textContent = [vName(), A.n ? A.n + (A.n > 1 ? ' people' : ' person') : upTo(A.g),
     A.day ? dlabel(day0(A.day)) : '', 'From ' + (fr || '…') + ' → ' + (to || 'place to tell us on WhatsApp'),
     hr(+$('pickIn').value) + ' – back ' + hr(+$('retIn').value) + ', Cozumel local time'].join(' · ');
   $('payBtn').disabled = air || miss || !A.n;
@@ -907,7 +889,7 @@ async function payNow(){
   btn.disabled = true; btn.textContent = 'Opening secure payment…'; $('payErr').style.display = 'none'; $('payAlt').innerHTML = '';
   const booking = ride(S), sent = JSON.stringify(booking), my = A.w = ++A.p;
   const pending = {...booking, destName: typeof DEST === 'object' ? DEST[S.dest].short : '', vehicleName: v.name, total: v.price,
-    ui: {g: A.g, v: A.v, pier: A.pier, from: $('fromIn').value, to: S.to, back: +$('retIn').value, cc: $('waCC').value, wa: $('waIn').value}};
+    ui: {v: A.v, pier: A.pier, from: $('fromIn').value, to: S.to, back: +$('retIn').value, cc: $('waCC').value, wa: $('waIn').value}};
   const stash = p => { try { sessionStorage.setItem('cit_pending', JSON.stringify(p)); } catch (e) {} };
   stash(pending);
   // Only the newest press (A.w: still out), and only if what she entered is unchanged (the derived place key aside).
@@ -929,10 +911,9 @@ async function payNow(){
     } else {
       const why = refusalOf(res.status, out);
       payError(escHtml(out.error || "We couldn't open the payment page. Message us and we'll sort it out.") + (out.useWhatsApp ? WA_LINK : ''), why);
-      // Minivan (5–6) full that day: the large van. One tap away, under the sentence (3.10).
-      const alt = why === 'minivan_full' && A.v === 0 ? 1 : 0;
-      if (alt && GROUPS[A.g].rows.some(x => x[0] === alt)) {
-        $('payAlt').innerHTML = `<button class="abtn" type="button" data-v="${alt}">Choose the ${VEH[alt].name} · US$${VEH[alt].price}</button>`;
+      // Minivan full that day: row 1, the large van. One tap away, under the sentence (3.10).
+      if (why === 'minivan_full' && A.v === 0) {
+        $('payAlt').innerHTML = `<button class="abtn" type="button">Choose the ${VEH[1].name} · US$${VEH[1].price}</button>`;
         $('payAlt').scrollIntoView({block: 'nearest'});
       }
     }
@@ -942,17 +923,17 @@ async function payNow(){
   }
   btn.disabled = false; route();
 }
-$('payAlt').addEventListener('click', e => {   // head count kept; back to Pay at the new price
-  const b = e.target.closest('.abtn');
-  if (b && GROUPS[A.g].rows.some(x => x[0] === +b.dataset.v)){ A.v = +b.dataset.v; $('payAlt').innerHTML = ''; $('payErr').style.display = 'none'; paint(); paintRide(); $('payBtn').scrollIntoView({block: 'center'}); }
+$('payAlt').addEventListener('click', e => {   // row 1, head count kept; back to Pay at the new price
+  if (e.target.closest('.abtn')){ A.g = 1; setN(1, A.n); $('payAlt').innerHTML = ''; $('payErr').style.display = 'none'; paint(); paintRide(); $('payBtn').scrollIntoView({block: 'center'}); }
 });
 /* ?cancelled=1 from Stripe: the trip she had, on "Your ride" (called from the Stripe handler). */
 function restoreTrip(){
   let b = null;
   try { b = JSON.parse(sessionStorage.getItem('cit_pending') || 'null'); } catch (e) {}
-  const u = b && b.ui, v = b ? VEH_SLUG.indexOf(b.vehicle) : -1;   // by slug: a row number saved before 13 Dec 2026 is another row
-  if (!u || !GROUPS[u.g] || !b.date) return;
-  A.g = u.g; A.v = GROUPS[u.g].rows.some(x => x[0] === v) ? v : GROUPS[u.g].pick; A.day = b.date; A.pier = PIER_CHIPS[u.pier] ? u.pier : null; setN(u.g, b.pax);
+  // Her row from the vehicle she chose, never ui.g (the 7-size page saved an index into its 7 sizes); a vehicle no longer sold = row 0.
+  const u = b && b.ui, g = b ? GROUPS.findIndex(x => x.v.includes(Math.max(0, VEH_SLUG.indexOf(b.vehicle)))) : -1;
+  if (!u || !b.date || !(b.pax <= GROUPS[g].hi)) return;
+  A.g = g; A.day = b.date; A.pier = PIER_CHIPS[u.pier] ? u.pier : null; setN(g, b.pax);
   $('barDate').value = A.day; $('fromIn').value = u.from || ''; $('dropoffIn').value = u.to || ''; $('shipIn').value = b.ship || '';
   $('pickIn').value = b.pickupHour; fillBack(u.back);
   $('nameIn').value = b.name || ''; $('mailIn').value = b.email || ''; $('waCC').value = u.cc || '1'; $('waIn').value = u.wa || '';
@@ -2147,7 +2128,7 @@ addEventListener('pageshow', e => { if (e.persisted) route(); });
   if (!q.has('date') && !q.has('people')) return;
   if (!q.get('paid') && !q.get('cancelled') && A.g === null && !A.w){
     const ps = q.get('people') || '', n = /^\d{1,2}$/.test(ps) ? +ps : 0, d = q.get('date') || '';
-    const g = n >= 1 && n <= 40 ? GROUPS.findIndex(x => n >= x.lo && n <= x.hi) : -1;
+    const g = n >= 1 && n <= 40 ? GROUPS.findIndex(x => n <= x.hi) : -1;   // the smallest row that takes her
     const day = /^\d{4}-\d\d-\d\d$/.test(d) && iso(day0(d)) === d && d >= DAYS[0]
       && d <= new Date(Date.now() + 400 * 864e5).toISOString().slice(0, 10);
     if (day) pickDay(d);
