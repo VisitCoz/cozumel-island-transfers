@@ -39,7 +39,7 @@ const typedCruisePier = (text) => CRUISE_PIER.test(String(text || '')) && !NOT_C
 // takes ~2% converting a USD charge on payout into this MXN account.
 // Every USD figure below — the ladder, the cut, the metadata — stays in dollars. Only the
 // Stripe line amounts are multiplied, here and nowhere else. The page shows the same peso
-// figure from its own FX_MXN_PER_USD in index.html: change one, change both.
+// figure from its own FX_MXN_PER_USD in index.html: change one, change both, and fx in prices.json.
 // Mike, 5 Dec 2026: the rate is 19.5. That makes half pesos ($349 → 6,805.50), so every amount
 // is rounded to the whole peso by toMxn (halves up) and Stripe is sent that figure × 100, never
 // usd × rate × 100: the card is charged exactly the MX$ figure the page showed.

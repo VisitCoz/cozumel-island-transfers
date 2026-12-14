@@ -439,10 +439,237 @@ function confirmationEmail(m, amount, currency, email, created) {
 const confirmationSubject = (m) =>
   `You're booked · Cozumel transfer to ${m.destination_name || m.destination} · ${prettyDateFull(m.date)}`;
 
+// ---------- 5 and 6. A question from the "Ask us" form → her, and → the team ----------
+// ask.js sends the team's first and hers only once that went; _ask.js decides which she gets and what it
+// costs. If hers then fails, askFailedEmail tells the team to answer by hand.
+//
+// Plain email: no colour is set anywhere, so the text and the one link keep the mail app's own
+// colours and stay readable in dark mode. Size, weight and borders only; a border with no colour
+// takes the colour of its text.
+//
+// HER email is built from the checked date and group size and from prices.json, never from
+// anything she typed: the form cannot carry someone's words to an address of their choosing.
+// What she typed goes to the team email only, escaped.
+const ASK_HELLO = 'hello@cozumelislandtransfers.com';
+// The full escape, quotes included: these builders also write an attribute (the Book link).
+const askEsc = (s) => String(s ?? '').replace(/[&<>"']/g,
+  c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const thousands = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+// Dates written out by hand, from the ISO date read as a calendar day: no time zone can move it.
+const ASK_WORDS = {
+  en: { dn: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        dl: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        mn: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        ml: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+             'October', 'November', 'December'] },
+  es: { dn: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'],
+        dl: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
+        mn: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+        ml: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre',
+             'octubre', 'noviembre', 'diciembre'] },
+};
+function askDates(iso, lang) {
+  const [y, m, d] = String(iso).split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d)), w = ASK_WORDS[lang === 'es' ? 'es' : 'en'];
+  const wd = t.getUTCDay(), mo = t.getUTCMonth(), day = t.getUTCDate(), yr = t.getUTCFullYear();
+  return lang === 'es'
+    ? { short: `${w.dn[wd]} ${day} ${w.mn[mo]}`,                      // jue 14 ene
+        long: `${w.dl[wd]} ${day} de ${w.ml[mo]}`,                    // jueves 14 de enero
+        longY: `${w.dl[wd]} ${day} de ${w.ml[mo]} de ${yr}` }         // jueves 14 de enero de 2027
+    : { short: `${w.dn[wd]} ${day} ${w.mn[mo]}`,                      // Thu 14 Jan
+        shortY: `${w.dn[wd]} ${day} ${w.mn[mo]} ${yr}`,               // Thu 14 Jan 2027
+        long: `${w.dl[wd]}, ${w.ml[mo]} ${day}`,                      // Thursday, January 14
+        longY: `${w.dl[wd]}, ${w.ml[mo]} ${day}, ${yr}` };            // Thursday, January 14, 2027
+}
+const askPeople = (n, lang) => lang === 'es'
+  ? `${n} ${n === 1 ? 'persona' : 'personas'}`
+  : `${n} ${n === 1 ? 'person' : 'people'}`;
+
+const askP = (html, style = '') => `<p style="margin:0 0 11px${style}">${html}</p>`;
+const ASK_BIG = ';font-size:17px;font-weight:bold';
+const ASK_SMALL = ';font-size:12.5px';
+const askWrap = (inner) =>
+  `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;max-width:560px">${inner}</div>`;
+// The one link: bordered, bold, not underlined. With no href it is the same box, inert: that is the
+// copy in the team email, so nobody books by mistake from hello@.
+const askButton = (href, text) => {
+  const box = 'display:inline-block;padding:11px 16px;border:2px solid;border-radius:8px;font-weight:bold';
+  return `<p style="margin:4px 0 14px">${href
+    ? `<a href="${askEsc(href)}" style="${box};text-decoration:none">${askEsc(text)}</a>`
+    : `<span style="${box}">${askEsc(text)}</span>`}</p>`;
+};
+
+// 10.10: the help page's Spanish vehicle names, by tier size. A size not listed (only if prices.json ever
+// gained a new tier) falls back to the plain word, never a blank.
+const ASK_ES_VEHICLE = { 6: 'Minivan privada', 14: 'Van privada grande', 20: 'Van extragrande o minibús',
+  40: 'Autobús privado' };
+const ASK_COPY = {
+  en: {
+    hello: 'Hello,',
+    sign: `Cozumel Island Transfers · ${ASK_HELLO}`,
+    priceSubject: (dt, ppl) => `Your Cozumel transfer price · ${dt.short} · ${ppl}`,
+    priceIntro: (dt, ppl) => `Your price for ${ppl} on ${dt.longY}:`,
+    priceLine: (q) => `${askEsc(q.label)}, up to ${q.max} people: US$${thousands(q.usd)} in total`,
+    priceTerms: (q) => 'One price for the whole vehicle, not per person. Round trip, taxes included, same price ' +
+      `anywhere on the island. Charged in Mexican pesos: MX$${thousands(q.mxn)} (${q.fx} pesos per US dollar).`,
+    book: (dt, n) => `Book ${dt.long} for ${n}`,
+    priceHow: 'You choose your pickup time and your ride-back time when you book, and pay by card on our ' +
+      'secure card page. At the cruise pier, our English-speaking representative meets you with a sign ' +
+      'with your name. Availability is confirmed when you book.',
+    priceRules: 'Online booking for a day closes at 9 AM Cozumel time the day before. ' +
+      'Free cancellation up to 24 hours before pickup.',
+    // §12.4: right above the Book button, where a guest who already booked would press it again
+    priceAlready: 'Already booked with us? Don’t book again: reply to this email and we’ll help.',
+    pricePerson: 'A person on our team reads your question too, and replies by email ' +
+      '(9 AM–5 PM Cozumel time) if it needs more than this.',
+    priceSmall: 'This is an automatic reply built from our price list. Never send card details by email. ' +
+      'Reply to this email to reach a person.',
+    heldSubject: 'We have your question · Cozumel Island Transfers',
+    heldIntro: 'Thank you for writing to Cozumel Island Transfers. A person on our team will reply by email ' +
+      'between 9 AM and 5 PM Cozumel time (UTC−5); after 5 PM, the next morning.',
+    over40: 'For a group of more than 40 we send a quote by email. To help us quote, reply with your exact ' +
+      "number of people, where you'd like to go and the times you have in mind.",
+    cutoff: (dt) => `Online booking for ${dt.longY} has closed: we plan the day’s transfers at 9 AM Cozumel ` +
+      'time the day before. We arrange a late booking by hand when we can. We answer between 9 AM and 5 PM ' +
+      'Cozumel time, so a question sent in the evening about the next day may reach us too late.',
+    check: (dt) => `We'll check what we can offer for ${dt.longY} and reply by email.`,
+    heldCard: 'Never send card details by email: you pay only on our secure card page.',
+    heldSmall: 'This is an automatic message. Reply to this email to reach a person.',
+  },
+  es: {
+    hello: 'Hola:',
+    sign: `Cozumel Island Transfers · ${ASK_HELLO}`,
+    priceSubject: (dt, ppl) => `Precio de su traslado en Cozumel · ${dt.short} · ${ppl}`,
+    priceIntro: (dt, ppl) => `El precio para ${ppl} el ${dt.longY}:`,
+    priceLine: (q) => `${ASK_ES_VEHICLE[q.max] || 'Vehículo'} para hasta ${q.max} personas: ` +
+      `US$${thousands(q.usd)} en total`,
+    priceTerms: (q) => 'Un solo precio por todo el vehículo, no por persona. Ida y vuelta, impuestos incluidos, ' +
+      'mismo precio a cualquier lugar de la isla. ' +
+      `Se cobra en pesos mexicanos: MX$${thousands(q.mxn)} (${q.fx} pesos por dólar).`,
+    book: (dt, n) => `Reservar el ${dt.long} para ${askPeople(n, 'es')}`,
+    priceHow: 'Usted elige la hora de recogida y la hora de regreso al reservar, y paga con tarjeta en nuestra ' +
+      'página de pago segura. En el muelle de cruceros, nuestro representante estará esperando con un letrero ' +
+      'con su nombre. La disponibilidad se confirma al reservar.',
+    priceRules: 'Las reservas en línea para cada día cierran a las 9 a. m. (hora de Cozumel) del día anterior. ' +
+      'Cancelación gratuita hasta 24 horas antes de la recogida.',
+    priceAlready: '¿Ya tiene una reserva con nosotros? No reserve otra vez: responda a este correo y le ayudamos.',
+    pricePerson: 'Una persona de nuestro equipo también lee su pregunta y, si hace falta algo más, le responde ' +
+      'por correo de 9 a. m. a 5 p. m. (hora de Cozumel).',
+    priceSmall: 'Respuesta automática basada en nuestra lista de precios. Nunca envíe datos de tarjeta por ' +
+      'correo. Responda a este correo para hablar con una persona.',
+    heldSubject: 'Recibimos su pregunta · Cozumel Island Transfers',
+    heldIntro: 'Gracias por escribir a Cozumel Island Transfers. Una persona de nuestro equipo le responderá ' +
+      'por correo entre las 9 a. m. y las 5 p. m., hora de Cozumel (UTC−5); si escribe después de las 5 p. m., le ' +
+      'responderemos al día siguiente por la mañana.',
+    over40: 'Para un grupo de más de 40 personas le enviamos una cotización por correo. Para prepararle la ' +
+      'cotización, responda con el número exacto de personas, el destino y los horarios que tiene en mente.',
+    cutoff: (dt) => `La reserva en línea para el ${dt.longY} ya cerró: planeamos los traslados de cada día a las ` +
+      '9 a. m. (hora de Cozumel) del día anterior. Cuando es posible, atendemos las reservas de último momento. ' +
+      'Respondemos de 9 a. m. a 5 p. m. (hora de Cozumel), así que quizá no alcancemos a contestar a tiempo una ' +
+      'pregunta enviada por la noche sobre el día siguiente.',
+    check: (dt) => `Revisaremos qué podemos ofrecerle para el ${dt.longY} y le responderemos por correo.`,
+    heldCard: 'Nunca envíe datos de tarjeta por correo: usted paga solo en nuestra página de pago segura.',
+    heldSmall: 'Este es un mensaje automático. Responda a este correo para hablar con una persona.',
+  },
+};
+
+// Her email. reason null = the price (quote and bookUrl from _ask.js); else held for a person.
+// Returns { subject, html, copy }: copy is the same email with the link made inert, for the team.
+function askGuestEmail({ lang, reason, date, people, quote, bookUrl }) {
+  const L = lang === 'es' ? 'es' : 'en', t = ASK_COPY[L], dt = askDates(date, L);
+  const priced = !reason && quote && bookUrl;
+  const build = (href) => askWrap(priced
+    ? [askP(t.hello),
+       askP(t.priceIntro(dt, askPeople(people, L))),
+       askP(t.priceLine(quote), ASK_BIG),
+       askP(t.priceTerms(quote)),
+       askP(t.priceAlready, ';font-weight:bold'),
+       askButton(href, t.book(dt, people)),
+       askP(t.priceHow),
+       askP(t.priceRules),
+       askP(t.pricePerson),
+       askP(askEsc(t.sign)),
+       askP(t.priceSmall, ASK_SMALL)].join('\n')
+    : [askP(t.hello),
+       askP(t.heldIntro),
+       reason === 'over40' ? askP(t.over40)
+         : reason === 'cutoff' ? askP(t.cutoff(dt))
+         : reason === 'horizon' || reason === 'full' ? askP(t.check(dt)) : '',
+       askP(t.heldCard),
+       askP(askEsc(t.sign)),
+       askP(t.heldSmall, ASK_SMALL)].filter(Boolean).join('\n'));
+  return {
+    subject: priced ? t.priceSubject(dt, askPeople(people, L)) : t.heldSubject,
+    html: build(priced ? bookUrl : null),
+    copy: build(null),
+  };
+}
+
+// The team's email, to hello@ with Reply-To = her. Everything she typed is escaped here. Her address is
+// its first row, so hello@ can read and search it without pressing Reply; it is never in her own email.
+// The line under it says the words below come from a website visitor: the email itself comes from our
+// own address, so the mail app shows no outside-sender warning.
+const ASK_REASON = { over40: 'over 40', cutoff: 'past the cutoff', horizon: 'too far ahead', words: 'hold word',
+  full: 'minivans full', off: 'auto-replies off', pricefile: 'price file check' };
+function askStamp(ms) {                       // Cozumel time, UTC-5 all year
+  const d = new Date(ms - 5 * 3600 * 1000), h = d.getUTCHours(), w = ASK_WORDS.en;
+  return `${w.dn[d.getUTCDay()]} ${d.getUTCDate()} ${w.mn[d.getUTCMonth()]} ${d.getUTCFullYear()}, ` +
+    `${(h % 12) || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+}
+function askTeamEmail({ reason, date, people, email, question, ship, context, quote, guest, site, test, nowMs, header }) {
+  const dt = askDates(date, 'en');
+  // 10.2: this email goes before hers, so it says what was decided ("auto price"), not that it went.
+  const held = reason ? `held: ${ASK_REASON[reason] || reason}` : null;
+  const subject = `Ask us · ${dt.shortY} · ${people === 41 ? 'more than 40 people' : askPeople(people, 'en')}` +
+    ` · ${held || 'auto price'}${test ? ' · TEST .org' : ''}`;
+  const row = (k, v) => `<tr><td style="padding:3px 16px 3px 0;vertical-align:top">${k}</td>` +
+    `<td style="padding:3px 0;vertical-align:top">${v}</td></tr>`;
+  const priced = !reason && quote
+    ? ` (${askEsc(quote.label)}, US$${thousands(quote.usd)} / MX$${thousands(quote.mxn)})` : '';
+  const html = askWrap([
+    `<table style="border-collapse:collapse;margin:0 0 14px">${row('Email', email ? askEsc(email) : '—')}` +
+      '<tr><td colspan="2" style="padding:3px 0;vertical-align:top">Typed by a website visitor. Links in it are ' +
+      'not checked: don’t open them.</td></tr></table>',
+    askP('<b>Question</b>'),
+    `<div style="border-left:3px solid;padding:2px 0 2px 12px;margin:0 0 14px;overflow-wrap:anywhere">` +
+      `${question ? askEsc(question).replace(/\n/g, '<br>') : '(empty)'}</div>`,
+    `<table style="border-collapse:collapse;margin:0 0 14px">` +
+      row('Ship', ship ? askEsc(ship) : '—') +
+      row('Date', dt.shortY) +
+      row('People', people === 41 ? 'More than 40' : String(people)) +
+      row('Outcome', (held || 'automatic price') + priced) +
+      row('Came from', context ? `refusal: ${askEsc(context)}` : 'the form (no refusal)') +
+    `</table>`,
+    askP('<b>What the automatic reply says</b>'),
+    askP('If it fails to go out, you get a second email: “automatic reply failed”. If that cannot go out ' +
+      'either, the guest is told on screen to write to hello@.', ASK_SMALL),
+    guest
+      ? `<div style="border:1px solid;border-radius:8px;padding:12px 14px;margin:0 0 14px">` +
+        `${askP(askEsc(guest.subject), ';font-weight:bold')}${guest.copy}</div>`
+      : askP('Nothing.'),
+    askP(`Site: ${askEsc(site)} · Cozumel time: ${askStamp(nowMs)}`, ASK_SMALL),
+    `<div style="font-family:monospace;font-size:12px">${askEsc(`X-CIT-Ask: ${header}`)}</div>`,
+  ].join('\n'));
+  return { subject, html };
+}
+
+// The short second email to hello@, sent only when the team email went and hers then failed: she has no
+// reply, so a person answers by hand. The date written as in the team email's subject (10.8); no typed text
+// but her address, escaped.
+function askFailedEmail({ date, people, email }) {
+  return {
+    subject: `Ask us · automatic reply failed · ${askDates(date, 'en').shortY} · ` +
+      `${people === 41 ? 'more than 40 people' : askPeople(people, 'en')}`,
+    html: askWrap(askP(`The automatic reply to this guest did not go out. Answer by hand: ${askEsc(email)}.`)),
+  };
+}
+
 module.exports = {
   WHATSAPP, esc, prettyDate, prettyDateFull, preheader,
   bookingEmail, bookingSubject,
   manifestEmail, manifestSubject,
   guestEmail, guestSubject,
   confirmationEmail, confirmationSubject,
+  askGuestEmail, askTeamEmail, askFailedEmail,
 };

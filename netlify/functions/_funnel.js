@@ -52,7 +52,9 @@ const LEGACY_STEPS = ['hub', 'dest', 'day', 'who', 'checkout_open'];
 // Added 2026-11-12: what happens between pressing Pay and Stripe's page. They are not
 // funnel stages — 'pay_error' is a subset of 'pay_press' — so they sit after everything
 // else, in Code.gs too, where appending them moves no existing step number.
-const EXTRA_STEPS = ['pay_press', 'pay_error'];
+// Added 13 Dec 2026, last for the same reason: 'form_sent', a question sent from the Ask us form. ask.js
+// logs it with the outcome as its detail (priced, held_…, capped); never the question, ship, email or IP.
+const EXTRA_STEPS = ['pay_press', 'pay_error', 'form_sent'];
 
 // What Code.gs accepts, in its order. Keep the two in step.
 const ALL_STEPS = STEPS.concat(LEGACY_STEPS, EXTRA_STEPS);
@@ -74,6 +76,7 @@ const STEP_LABEL = {
   checkout_open: 'Opened Stripe checkout (old wizard)',
   pay_press:     'Pressed Pay on the page',
   pay_error:     'Pay press did not reach Stripe',
+  form_sent:     'Sent an Ask us question',
 };
 
 /* Cozumel is UTC-5 year round. Bucket by LOCAL month so "August" means what Mike means. */

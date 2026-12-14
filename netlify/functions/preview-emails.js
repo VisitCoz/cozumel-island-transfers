@@ -14,8 +14,10 @@ const {
   manifestEmail, manifestSubject,
   guestEmail, guestSubject,
   confirmationEmail, confirmationSubject,
+  askGuestEmail, askTeamEmail, askFailedEmail,
 } = require('./_emails');
 const { icsAttachment } = require('./_ics');
+const ask = require('./_ask');
 
 // A believable booking. Not a real guest.
 const DATE = '2026-11-14';
@@ -93,6 +95,67 @@ const EMAILS = [
     subject: guestSubject(RUNS[0]),
     html: guestEmail(RUNS[0]) },
 ];
+
+// ---- The "Ask us" form (ask.js): her automatic email, and the team's copy ----
+// The same builders and the same price lookup as a real question. Invented questions.
+const ASK_DATE = '2027-01-14';
+const ASK_NOW = Date.UTC(2026, 11, 13, 14, 41);          // Sun 13 Dec 2026, 9:41 AM in Cozumel
+const ASK_HOST = /cozumeltransfers\.org/.test(process.env.SITE_URL || '') ? 'cozumeltransfers.org' : 'cozumelislandtransfers.com';
+const ASK_ORIGIN = ask.siteOrigin(process.env.SITE_URL, ASK_HOST);  // the Book link of the site showing this page
+const ASK_Q4 = ask.quote(4);                              // null only if prices.json and _cit.js disagree
+const askGuest = (lang, reason, people) => askGuestEmail({
+  lang, reason, date: ASK_DATE, people,
+  quote: reason ? null : ask.quote(people),
+  bookUrl: reason ? null : ask.bookUrl(ASK_ORIGIN, ASK_DATE, people),
+});
+const ASK_4 = ASK_Q4 ? null : 'pricefile';                // what a real question for 4 would get
+const ASK_PRICE = askGuest('en', ASK_4, 4);
+const ASK_PRICE_ES = askGuest('es', ASK_4, 4);
+const ASK_OVER40 = askGuest('en', 'over40', 41);
+const ASK_CUTOFF_ES = askGuest('es', 'cutoff', 4);
+const askTeam = (reason, people, question, context, guest, site, email) => askTeamEmail({
+  reason, date: ASK_DATE, people, email, question, ship: 'Carnival Breeze', context,
+  quote: reason ? null : ask.quote(people), guest, site, test: site === 'cozumeltransfers.org', nowMs: ASK_NOW,
+  header: ask.askHeader({ reason, date: ASK_DATE, people }),
+});
+const ASK_TEAM = askTeam(ASK_4, 4,
+  'Hello, we are 4 adults.\nCan you pick us up at the pier at 10 and bring us back by 4?',
+  '', ASK_PRICE, 'cozumelislandtransfers.com', 'linda.harper@example.com');
+const ASK_TEAM_HELD = askTeam('over40', 41,
+  'We are a family reunion of about 55 people. What would it cost to go to the beach for the day?',
+  'over_40', ASK_OVER40, 'cozumeltransfers.org', 'r.kingsley@example.com');
+const ASK_FAILED = askFailedEmail({ date: ASK_DATE, people: 4, email: 'linda.harper@example.com' });   // 10.9
+
+EMAILS.push(
+  { key: 'ask-price',
+    goesTo: 'The guest, the moment she sends an Ask us question (price sent)',
+    when: 'Sent by ask.js when the fixed rules allow a price: a bookable date, 1 to 40 people, no word that needs a person. Built from prices.json only — nothing she typed is in it.',
+    subject: ASK_PRICE.subject, html: ASK_PRICE.html },
+  { key: 'ask-price-es',
+    goesTo: 'The same, when her browser is in Spanish',
+    when: 'Same rules, same prices. The form itself stays in English.',
+    subject: ASK_PRICE_ES.subject, html: ASK_PRICE_ES.html },
+  { key: 'ask-held',
+    goesTo: 'The guest, when a person has to answer (here: more than 40 people)',
+    when: 'Also sent past the online cutoff, too far ahead, minivans full, or a word such as tour, airport or refund in the question or the Ship box. No price, no link.',
+    subject: ASK_OVER40.subject, html: ASK_OVER40.html },
+  { key: 'ask-held-cutoff-es',
+    goesTo: 'The guest, in Spanish, past the online cutoff',
+    when: 'Online booking for a day closes at 9 AM Cozumel time the day before; a person answers instead.',
+    subject: ASK_CUTOFF_ES.subject, html: ASK_CUTOFF_ES.html },
+  { key: 'ask-team',
+    goesTo: 'hello@, for every Ask us question (here: auto price)',
+    when: 'Sent by ask.js first; her email goes only once this one has. Reply-To is the guest, so Reply in Gmail reaches her; her address is also the first row, to read and search. Her words are shown here and nowhere else.',
+    subject: ASK_TEAM.subject, html: ASK_TEAM.html },
+  { key: 'ask-team-held',
+    goesTo: 'hello@, for a question sent on cozumeltransfers.org after a refusal (held)',
+    when: 'The .org site adds TEST to the subject. "Came from" names the refusal she saw before she asked.',
+    subject: ASK_TEAM_HELD.subject, html: ASK_TEAM_HELD.html },
+  { key: 'ask-failed',
+    goesTo: 'hello@, only when her automatic reply did not go out',
+    when: 'Sent by ask.js right after her email failed, so a person answers her by hand; Reply-To is the guest. If this email cannot go out either, she gets her counts back and the form shows her the hello@ address instead of "Sent".',
+    subject: ASK_FAILED.subject, html: ASK_FAILED.html },
+);
 
 const page = (notice) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">

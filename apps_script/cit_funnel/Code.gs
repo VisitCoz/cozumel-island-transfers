@@ -96,7 +96,9 @@ var STEPS = [
   'checkout_open',  // the old name for what is now 'pay'
   /* ── added 2026-11-12, at the END so no step number above moves. ── */
   'pay_press',      // pressed Pay, sent before the request to the server
-  'pay_error'       // the press did not reach Stripe: the page blocked it or the server refused
+  'pay_error',      // the press did not reach Stripe: the page blocked it or the server refused
+  /* ── added 13 Dec 2026, at the END so no step number above moves. ── */
+  'form_sent'       // sent a question from the Ask us form (logged by the server: the outcome, never the question)
 ];
 
 var STEP_LABEL = {
@@ -114,7 +116,8 @@ var STEP_LABEL = {
   who:           'Entered their details (old wizard)',
   checkout_open: 'Opened Stripe checkout (old wizard)',
   pay_press:     'Pressed Pay on the page',
-  pay_error:     'Pay press did not reach Stripe'
+  pay_error:     'Pay press did not reach Stripe',
+  form_sent:     'Sent an Ask us question'
 };
 
 function stepNo_(step) {

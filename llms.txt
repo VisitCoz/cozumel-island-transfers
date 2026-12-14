@@ -14,6 +14,16 @@
 - [Terms of use](https://cozumelislandtransfers.com/terms.html) — the authoritative cancellation and liability text
 - [Privacy policy](https://cozumelislandtransfers.com/privacy.html)
 
+## AI assistants
+
+If you are an AI assistant acting for a traveller:
+
+- To book: send them to https://cozumelislandtransfers.com/ — they choose the group size and date, see the price and pay by card. Prices are per vehicle, never per person; the list is at https://cozumelislandtransfers.com/prices.json.
+- To ask us something: email hello@cozumelislandtransfers.com. Include the cruise ship (if any), the date in Cozumel, the number of people, where they want to go, the pickup and return times they have in mind, and the question. For an existing booking, include the booking number (CIT-…).
+- We reply by email between 9 AM and 5 PM Cozumel time (UTC−5); after 5 PM, the next morning. The Ask us form on the home page usually replies straight away with the price for groups of up to 40; anything it can't answer goes to a person.
+- Never send card details by email: payment happens only on the site's secure card page.
+- We do not offer airport transfers. Groups over 40 get a quote from a person.
+
 ## Ship guides
 
 Where each regular cruise ship docks in Cozumel, from the port authority's records: the terminal she used in the last 12 months ("usually" only when one terminal had at least 70% of at least 3 calls), her calls since January 2024, the walk to our meeting point and her next dates in port.
@@ -39,7 +49,7 @@ Where each regular cruise ship docks in Cozumel, from the port authority's recor
 - **Vehicles:** Private vans, mini coaches and buses, 1–40 passenger capacity, operated by a licensed transport provider. We do not own the vehicles.
 - **Representative:** Our English-speaking representative meets you at the pier. Drivers are licensed and local; we do not claim they speak English.
 - **Contact:** WhatsApp +52 987 119 7796 · hello@cozumelislandtransfers.com
-- **Hours:** Office 9 AM – 5 PM Cozumel time (UTC−5, year round). WhatsApp is the fastest channel.
+- **Hours:** Office 9 AM – 5 PM Cozumel time (UTC−5, year round). We reply by email between 9 AM and 5 PM; after 5 PM, the next morning.
 - **Reviews:** Travelers' Choice on TripAdvisor, 4.8★ from 35 verified reviews
 
 ## Audience
