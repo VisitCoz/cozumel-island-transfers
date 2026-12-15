@@ -410,7 +410,7 @@ body{padding-top:64px}   /* clearance for the fixed nav */
         <div class="days" id="days">
           <label class="day" id="moreDay"><span id="moreTxt"><small>More</small><b>📅</b><small>dates</small></span><input type="date" id="barDate" aria-label="More dates"></label>
         </div>
-        <p class="note">All times are <b>Cozumel local time</b>. Online booking closes at <b>9 AM the day before</b>. Sooner than that? Message us on WhatsApp <a href="#" onclick="return wa()"><b>+52 987 119 7796</b></a>, <span style="white-space:nowrap">9AM–5PM</span>.</p>
+        <p class="note">All times are <b>Cozumel local time</b>. Online booking closes at <b>9 AM the day before</b>. Sooner than that? Email <a href="mailto:hello@cozumelislandtransfers.com" style="overflow-wrap:anywhere"><b>hello@cozumelislandtransfers.com</b></a>.</p>
         <div class="anywhere">
           <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#E8F0FB"/><path d="M14 6.5c-3 0-5.3 2.3-5.3 5.2 0 3.9 5.3 9.8 5.3 9.8s5.3-5.9 5.3-9.8c0-2.9-2.3-5.2-5.3-5.2z" fill="none" stroke="#0F62D6" stroke-width="1.8"/><circle cx="14" cy="11.7" r="1.9" fill="#0F62D6"/></svg>
           <span><b>Anywhere to anywhere on the island, same price.</b><br>Your ship, your hotel, a home. You tell us where after you see the price.</span>
@@ -1511,6 +1511,7 @@ footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:under
   .ladder .li .n{font-size:17px}
   .ladder .li .p{font-size:22px}
 }
+@media(max-width:399px){.ladder .vi{width:50px;height:38px;margin-right:8px}}
 /* under 360 (320 phones): no price thumbnails, or the prices spill past the card; a tighter title (kicker on one line,
    22px h1) keeps the first date row on a 320x548 screen with Inter or with the phone's own font (ship wifi) */
 @media(max-width:359px){
@@ -1556,11 +1557,14 @@ footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:under
   <!-- ══ Happy guests — the photographs in assets/photos/. ══ -->
   <section class="v2-sec v2-sec-soft" id="sec-guests">
     <h2 class="v2-h2">Happy guests</h2>
-    <p class="v2-lede">Families we drove this season, on the island.</p>
+    <p class="v2-lede">Families and friends we have driven on the island.</p>
     <div class="photo-strip">
+      <figure><img src="/.netlify/images?url=/assets/photos/guests-group-cheers.jpg&amp;fm=webp&amp;q=72&amp;w=800" width="1280" height="960" loading="eager" decoding="async" alt="A group of friends in matching shirts, one raising a drink, in their van"></figure>
+      <figure><img src="/.netlify/images?url=/assets/photos/guests-family-van.jpg&amp;fm=webp&amp;q=72&amp;w=800" width="1280" height="960" loading="lazy" decoding="async" alt="Eight guests smiling and waving from their seats in the van"></figure>
+      <figure><img src="/.netlify/images?url=/assets/photos/guests-three-friends.jpg&amp;fm=webp&amp;q=72&amp;w=800" width="1280" height="960" loading="lazy" decoding="async" alt="Three guests in the open door of a white van, one giving a thumbs up"></figure>
       <figure><img src="/.netlify/images?url=/assets/photos/guests-boarding-van.jpg&amp;fm=webp&amp;q=72&amp;w=640" srcset="/.netlify/images?url=/assets/photos/guests-boarding-van.jpg&amp;fm=webp&amp;q=72&amp;w=400 400w, /.netlify/images?url=/assets/photos/guests-boarding-van.jpg&amp;fm=webp&amp;q=72&amp;w=640 640w, /.netlify/images?url=/assets/photos/guests-boarding-van.jpg&amp;fm=webp&amp;q=72&amp;w=900 900w, /.netlify/images?url=/assets/photos/guests-boarding-van.jpg&amp;fm=webp&amp;q=72&amp;w=1280 1280w"
         sizes="(max-width: 940px) 86vw, 320px"
-        width="1600" height="1200" loading="eager" decoding="async"
+        width="1600" height="1200" loading="lazy" decoding="async"
         alt="Guests climbing into a Cozumel Island Transfers van on the street"></figure>
       <figure><img src="/.netlify/images?url=/assets/photos/van-interior-full.jpg&amp;fm=webp&amp;q=72&amp;w=640" srcset="/.netlify/images?url=/assets/photos/van-interior-full.jpg&amp;fm=webp&amp;q=72&amp;w=400 400w, /.netlify/images?url=/assets/photos/van-interior-full.jpg&amp;fm=webp&amp;q=72&amp;w=640 640w, /.netlify/images?url=/assets/photos/van-interior-full.jpg&amp;fm=webp&amp;q=72&amp;w=900 900w, /.netlify/images?url=/assets/photos/van-interior-full.jpg&amp;fm=webp&amp;q=72&amp;w=1280 1280w"
         sizes="(max-width: 940px) 86vw, 320px"
@@ -1908,7 +1912,7 @@ const LADDER = [
   {max:20,name:'Extra-large van or mini coach', sub:'up to 20 people', price:450},
   {max:40,name:'Private bus',             sub:'up to 40 people', price:700}
 ];
-const VPH = ['private-minivan', 'large-van'];   // assets/photos/veh-*.jpg, by LADDER row; rows 3–4 have none
+const VPH = ['private-minivan', 'large-van', 'mini-coach'];   // assets/photos/veh-*.jpg, by LADDER row; row 4 has none
 const eachOf = r => { const c = Math.floor(r.price * 100 / r.max); return c % 100 ? (c / 100).toFixed(2) : String(c / 100); };
 $('ladder').innerHTML = LADDER.map((v, i) =>
   `<div class="li">${VPH[i] ? `<img class="vi" src="/.netlify/images?url=/assets/photos/veh-${VPH[i]}.jpg&w=240&fm=webp&q=72" width="64" height="44" alt="" loading="lazy" decoding="async">` : ''}<div class="n">${v.name}</div><div class="s">${v.sub}</div>
