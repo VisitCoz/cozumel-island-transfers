@@ -217,16 +217,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FFFFFF; --ink:#0E0E10; --navy:#0F2C44; --mute:#6E6E73; --mute-2:#8C9AAB;
-  --line:#E5E5E7; --line-soft:#F1F1F4; --surface:#F4F8FA;
-  --accent:#1D7AFC; --accent-pressed:#0F62D6;
+  --bg:#FFFFFF; --ink:#0E0E10; --navy:#102E53; --mute:#4A5A6B; --mute-2:#8C9AAB;
+  --line:#E5E5E7; --line-soft:#F1F1F4; --surface:#F0F5FB; --edge:#C5D0DE;
+  --band:#12305A; --gold:#F7C04A;
+  --accent:#1756AC; --accent-pressed:#1756AC;
   --success:#34C759; --success-deep:#1F7A3F; --warn:#FF9F0A; --danger:#FF453A;
-  --card-blue:#E8F0FB; --card-green:#E6F4EA;
+  --card-blue:#F0F5FB; --card-green:#E6F4EA;
   --shadow:0 1px 2px rgba(14,14,16,.04), 0 8px 24px rgba(14,14,16,.06);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:hidden}
-body{margin:0;background:#0B1E2E;color:var(--ink);
+body{margin:0;background:#F3F6FA;color:var(--ink);
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -246,21 +247,21 @@ button{font-family:inherit}
 @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 html{scroll-behavior:smooth}
 body{padding-top:64px}   /* clearance for the fixed nav */
+#top{position:absolute;top:0}
 #s-pay,#s-done{padding-top:8px}
 
 /* ── the nav ── */
 .v2nav{position:fixed;top:0;left:0;right:0;z-index:950;height:64px;
-  background:#0B1E2E;border-bottom:1px solid rgba(255,255,255,.14);
+  background:#fff;border-bottom:1px solid var(--line);
   display:flex;align-items:center;gap:16px;padding:0 18px}
 .v2nav .v2-brand{display:flex;align-items:center;min-height:48px;text-decoration:none}
 .v2nav .v2-brand img{height:26px;width:auto;display:block}
 .v2nav .v2-links{display:flex;gap:6px;margin-left:auto;margin-right:auto}
 .v2nav .v2-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;
-  border-radius:10px;color:#DCE6EF;text-decoration:none;font-size:16px;font-weight:600;
+  border-radius:10px;color:#4A5866;text-decoration:none;font-size:16px;font-weight:600;
   letter-spacing:-.01em}
-.v2nav .v2-links a:hover{background:rgba(255,255,255,.10);color:#fff}
 .v2nav .v2-wa{margin-left:auto;display:inline-flex;align-items:center;min-height:48px;
-  padding:0 20px;border-radius:999px;background:#25D366;color:#fff;text-decoration:none;
+  padding:0 20px;border-radius:999px;background:#DBF8E7;color:#105B3F;text-decoration:none;
   font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 /* Phone: logo + WhatsApp only. */
 @media(max-width:940px){
@@ -271,78 +272,80 @@ body{padding-top:64px}   /* clearance for the fixed nav */
   body{padding-top:60px}
 }
 /* ══ THE RIDE APP: phone first; a phone-width card on a desktop. ══ */
-.hero2{background:#0B1E2E}
-.app{position:relative;background:#fff;color:#0B1E2E;scroll-margin-top:64px}
+.hero2{background:none}
+.app{position:relative;background:#fff;color:var(--navy);scroll-margin-top:64px}
 .app button{font-family:inherit;cursor:pointer}
 .ascr{display:none;padding:18px 18px 28px}
 .ascr.on{display:block;animation:fade .18s ease}
-.app .brand{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:16px}
+.app .brand{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
 .app .brand b{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
-.app .brand span,.app .day small,.app .vt span,.app .note,.app .hint,.app .mx,.app .stand,
+.app .brand span,.app .vt span,.app .note,.app .hint,.app .mx,.app .stand,
 .app .vnote,.app .acl .c,.app .acl .none{color:var(--mute)}
-.app .brand span{font-size:13px}
+.app .brand span{font-size:15px}
 .app .a-h{margin:0 0 14px;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.025em}
-.app .a-h2{margin:24px 0 12px;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.app .a-h2{margin:20px 0 11px;line-height:1.1;font-weight:800}
+#a-pick .a-h,.app .a-h2{font-size:21px;letter-spacing:-.03em}
+#a-pick .a-h{margin-bottom:11px}
 .app .sizes .vrow:first-child{margin-top:0}
-.app .day,.app .vrow,.app .pier{border:1.5px solid var(--line);background:#fff;color:#0B1E2E}
-.app .pier.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.app .day,.app .vrow,.app .pier{border:1.5px solid var(--edge);background:#fff;color:var(--navy)}
+.app .vrow:active,.app .day:active,.app .pier:active,.app .abtn:active{filter:brightness(.95)}
+.app .pier.sel,.app .day.sel{background:var(--band);border-color:var(--band);color:#fff}
 .app .days{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
 .app .days::-webkit-scrollbar{display:none}
 .app .day{position:relative;flex:0 0 58px;border-radius:14px;padding:8px 0;text-align:center;line-height:1.3;cursor:pointer}
-.app .day small{display:block;font-size:11.5px}
+.app .day small{display:block;font-size:13px}
 .app .day b{display:flex;align-items:center;justify-content:center;height:28px;font-size:21px}
-.app .day.sel{background:var(--accent-pressed);border-color:var(--accent-pressed);color:#fff}
-.app .day.sel small{color:#DCE8FB}
 .app .day input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:16px}
-.app .note{margin:12px 0 0;font-size:13.5px;line-height:1.5}
-.app .note b{color:#0B1E2E;font-weight:600}
-.app .note a{color:var(--accent-pressed);text-decoration:none}
-.app .anywhere{display:flex;gap:10px;align-items:center;margin-top:22px;padding:14px;border-radius:14px;background:var(--surface);font-size:14px;line-height:1.4}
+.app .note{margin:12px 0 0;font-size:15px;line-height:1.47}
+.app .note b{color:var(--navy);font-weight:700}
+.app .note a,.app .note a b{color:var(--accent-pressed);text-underline-offset:3px;text-decoration-thickness:1px}
+.app .anywhere{display:flex;gap:14px;align-items:center;margin-top:22px;padding:15px 16px;border-radius:14px;background:var(--surface);font-size:15px;line-height:1.36}
+.app .anywhere b{font-size:16.5px;letter-spacing:-.01em}
 .app .anywhere svg{flex:0 0 auto}
 .app .sheet{position:fixed;z-index:900;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:#fff;
   border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(11,30,46,.18);padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 16px);
   transform:translateY(110%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
 .app .sheet.up{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .app .grab{width:38px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
-.app .what{font-size:15px;font-weight:600;margin:0 0 2px}
+.app .what{font-size:16px;font-weight:600;margin:0 0 2px}
 .app .what .pick{color:var(--accent-pressed)}
 .app .vrow{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:10px 12px;border-radius:14px;text-align:left}
-.app .vrow.sel{border:2px solid var(--navy);background:var(--card-blue);padding:9.5px 11.5px}
-.app .vrow svg{flex:0 0 48px;fill:none;stroke:var(--navy);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.app .vrow.sel{border:2px solid var(--accent-pressed);background:var(--card-blue);padding:9.5px 11.5px}
+.app .vrow svg{flex:0 0 48px;fill:none;stroke:var(--band);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .app .vrow svg circle{fill:#fff}
 .app .vrow.sel svg circle{fill:var(--card-blue)}
 .app .vt{flex:1;min-width:0;line-height:1.3}
-.app .vt b{display:block;font-size:16px}
-.app .vt span{display:block;font-size:12.5px}
-.app .vp{font-size:19px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.app .vnote{margin:10px 0 0;font-size:12.5px;text-align:center}
-.app .abtn{display:block;width:100%;margin-top:12px;padding:16px;border:0;border-radius:14px;background:var(--accent-pressed);color:#fff;font-size:17px;font-weight:700}
-.app .abtn[disabled]{background:#C9D3DD;cursor:default}
+.app .vt b{display:block;font-size:17px;letter-spacing:-.01em}
+.app .vt span{display:block;font-size:14px}
+.app .vp{font-size:21px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.app .vnote{margin:10px 0 0;font-size:13px;text-align:center}
+.app .abtn{display:block;width:100%;margin-top:12px;padding:16px;border:0;border-radius:14px;background:var(--gold);color:var(--navy);font-size:17px;font-weight:700}
+.app .abtn[disabled]{background:#DCE4ED;color:#52637A;cursor:default}
 .app .back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:4px;padding:0;border:0;background:none;font-size:16px;color:var(--accent-pressed)}
 .app .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .app .chip{padding:5px 11px;border-radius:99px;background:var(--card-blue);color:var(--navy);font-size:13px;font-weight:600}
 .app .route{position:relative;margin-top:14px;padding-left:22px}
-.app .route:before{content:"";position:absolute;left:6px;top:30px;bottom:30px;width:2px;background:var(--line)}
+.app .route:before{content:"";position:absolute;left:6px;top:30px;bottom:30px;width:2px;background:var(--edge)}
 .app .dot{position:absolute;top:2px;left:-22px;width:14px;height:14px;border-radius:50%;border:3px solid var(--navy);background:#fff}
 .app .dot.sq{border-radius:3px}
 .app .af{position:relative;margin-top:16px}
-.app .af label,.app .flab{display:block;margin-bottom:6px;font-size:13.5px;font-weight:600}
+.app .af label,.app .flab{display:block;margin-bottom:6px;font-size:14.5px;font-weight:600}
 .app .af label i{font-style:normal;font-weight:400;color:var(--mute)}
-.app .af input,.app .af select{width:100%;min-height:50px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;
-  background:#fff;font-family:inherit;font-size:17px;color:#0B1E2E;-webkit-appearance:none;appearance:none}
+.app .af input,.app .af select{width:100%;min-height:50px;padding:13px 14px;border:1.5px solid var(--edge);border-radius:12px;
+  background:#fff;font-family:inherit;font-size:17px;color:var(--navy);-webkit-appearance:none;appearance:none}
 .app .af select{padding-right:36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F2C44' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/14px}
-.app .af input:focus,.app .af select:focus{outline:none;border-color:var(--accent-pressed)}
+.app .af input:focus,.app .af select:focus{outline:none;border-color:var(--accent-pressed);box-shadow:0 0 0 3px rgba(23,86,172,.16)}
 .app .piers{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .app .pier{min-height:42px;padding:8px 12px;border-radius:99px;font-size:14px;font-weight:600}
 .app .air,.app .err{display:none;margin:10px 0 0;font-size:14px;font-weight:600;line-height:1.45;color:#C4281C}
 .app .air.on{display:block}
 .app .err a{color:var(--accent-pressed)}
-.app .hint{margin:6px 0 0;font-size:12.5px;line-height:1.45}
+.app .hint{margin:6px 0 0;font-size:13.5px;line-height:1.45}
 .app .apay{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
 .app .big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .app .mx{margin-top:4px;font-size:13.5px;line-height:1.45}
 .app .trip{margin:12px 0 0;font-size:14px;font-weight:600;line-height:1.4}
-.app .stand{margin:12px 0 0;font-size:12.5px;text-align:center}
+.app .stand{margin:12px 0 0;font-size:13px;text-align:center}
 .app .acl{display:none;position:absolute;z-index:30;left:0;right:0;top:100%;margin-top:6px;overflow:hidden;background:#fff;
   border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 44px -20px rgba(0,0,0,.45)}
 .app .acl.on{display:block}
@@ -362,17 +365,39 @@ body{padding-top:64px}   /* clearance for the fixed nav */
   .app .abtn{padding:13px}
 }
 @media(min-width:941px){
-  .hero2{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:36px clamp(16px,4vw,48px) 44px}
-  .h2in{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:56px;align-items:center}
-  .app{grid-column:2;grid-row:1;height:min(760px,calc(100vh - 120px));min-height:600px;border-radius:40px;overflow:hidden;
-    box-shadow:0 0 0 10px #173D5C,0 40px 80px -24px rgba(0,0,0,.7)}
-  .ascr{position:absolute;inset:0;overflow-y:auto;padding:26px 22px 30px}
-  .app.sheetup #a-pick{padding-bottom:330px}
-  .app .days{margin:0 -22px;padding:2px 22px 6px}
-  .app .sheet{position:absolute;max-width:none;padding:10px 22px 20px}
+  .h2in{margin:0 auto}
+  .app{grid-column:2}
 }
-.hh-text.hh-top{padding:18px 22px 12px}
-.hh-text.hh-top h1{margin-bottom:0;font-size:26px}
+/* the title band: the shadow carries the colour to both edges and adds no width to the page */
+.hh-text.hh-top{padding:16px 19px 18px;background:var(--band);box-shadow:0 0 0 100vmax var(--band);-webkit-clip-path:inset(0 -100vmax);clip-path:inset(0 -100vmax)}
+@media print{.hh-text.hh-top{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.hh-text.hh-top .kick{color:#C9D8EC;letter-spacing:.115em}
+.hh-text.hh-top h1{margin:7px 0 0;color:#fff;font-size:28px;line-height:1.1;letter-spacing:-.038em}
+.hh-top h1 span{color:#FFD27A}
+/* phones: five days and "More dates", all in sight (paintMore counts the same five) */
+@media(max-width:520px){
+  .app .days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:0;padding:0;overflow:visible}
+  .app .days button:nth-of-type(n+6){display:none}
+}
+@media(max-width:389px){
+  .app .vt span{font-size:13px;letter-spacing:-.012em}
+  .app .vrow{gap:8px}
+}
+@media(max-width:359px){
+  .ascr{padding-top:14px}
+  .app .brand{margin-bottom:8px}
+  .app .vt b{font-size:16px}
+  .app .vt span{font-size:12px}
+  .app .vp{font-size:19px}
+  .app .vrow{gap:9px;margin-top:7px;padding-left:9px;padding-right:10px}
+  .app .vrow.sel{padding-left:8.5px;padding-right:9.5px}
+  .app .vrow svg{flex-basis:42px;width:42px}
+  .app .a-h2{margin:14px 0 9px}
+  .app .days{gap:4px}
+  .app .day{padding:6px 0}
+  .app .day small{font-size:12px}
+  .app .day b{font-size:19px}
+}
 </style>
 </head>
 <body>
@@ -400,7 +425,7 @@ body{padding-top:64px}   /* clearance for the fixed nav */
   <!-- ══ THE RIDE APP; old #sec-destinations links land here. ══ -->
   <div class="hero2"><div class="h2in">
     <div class="hh-text hh-top"><div class="kick">Cozumel cruise port transportation</div>
-      <h1>Two points. One price.<br> Your times.</h1></div>
+      <h1>Two points. One price.<br> <span>Your times.</span></h1></div>
     <div class="app" id="sec-destinations">
       <div class="ascr on" id="a-pick">
         <div class="brand"><b>Cozumel Transfers</b><span>Whole vehicle · any address</span></div>
@@ -408,11 +433,11 @@ body{padding-top:64px}   /* clearance for the fixed nav */
         <div class="sizes" id="sizes"></div>
         <h2 class="a-h2">Which day?</h2>
         <div class="days" id="days">
-          <label class="day" id="moreDay"><span id="moreTxt"><small>More</small><b>📅</b><small>dates</small></span><input type="date" id="barDate" aria-label="More dates"></label>
+          <label class="day" id="moreDay"><span id="moreTxt"><small>More</small><b><svg width="18" height="4" aria-hidden="true"><path d="M2 2h0M9 2h0M16 2h0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></b><small>dates</small></span><input type="date" id="barDate" aria-label="More dates"></label>
         </div>
         <p class="note">All times are <b>Cozumel local time</b>. Online booking closes at <b>9 AM the day before</b>. Sooner than that? Email <!--email_off--><a href="mailto:hello@cozumelislandtransfers.com" style="overflow-wrap:anywhere"><b>hello@cozumelislandtransfers.com</b></a><!--/email_off-->.</p>
         <div class="anywhere">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#E8F0FB"/><path d="M14 6.5c-3 0-5.3 2.3-5.3 5.2 0 3.9 5.3 9.8 5.3 9.8s5.3-5.9 5.3-9.8c0-2.9-2.3-5.2-5.3-5.2z" fill="none" stroke="#0F62D6" stroke-width="1.8"/><circle cx="14" cy="11.7" r="1.9" fill="#0F62D6"/></svg>
+          <svg width="26" height="34" viewBox="3.3 0 21.4 28" aria-hidden="true"><path d="M14 6.5c-3 0-5.3 2.3-5.3 5.2 0 3.9 5.3 9.8 5.3 9.8s5.3-5.9 5.3-9.8c0-2.9-2.3-5.2-5.3-5.2z" fill="none" stroke="#1756AC" stroke-width="1.8"/><circle cx="14" cy="11.7" r="1.9" fill="none" stroke="#1756AC" stroke-width="1.6"/></svg>
           <span><b>Anywhere to anywhere on the island, same price.</b><br>Your ship, your hotel, a home. You tell us where after you see the price.</span>
         </div>
       </div>
@@ -744,13 +769,19 @@ function setN(g, n){
 $('nIn').addEventListener('change', () => { const v = A.v, nm = vName(); A.n = +$('nIn').value || null; A.v = vOf(A.g, A.n); S.pax = A.n || GROUPS[A.g].hi; if (A.v !== v || vName() !== nm) paint(); paintRide(); });
 function pickDay(d){ A.day = d; $('barDate').value = d; paint(); }
 $('book').addEventListener('click', () => { if (A.day){ track('form_open'); appShow('ride'); } });
+/* A day with no tile of its own in sight (past the 14, or past the 5 a phone shows) goes on "More dates". */
+const few = matchMedia('(max-width:520px)');
+function paintMore(){
+  const i = DAYS.indexOf(A.day), later = !!A.day && (i < 0 || (i > 4 && few.matches));
+  $('moreDay').classList.toggle('sel', later);
+  $('moreTxt').innerHTML = later ? tile(day0(A.day)) : MORE;
+}
+few.onchange = () => { paintMore(); const b = $('days').querySelector('.sel'); if (b) $('days').scrollLeft = b.offsetLeft - 99; };
 function paint(){
   $('payAlt').innerHTML = ''; $('payErr').style.display = 'none';   // a new pick clears an old refusal and its offer
   [...$('sizes').children].forEach((b, i) => b.classList.toggle('sel', i === A.g));
   [...$('days').querySelectorAll('button')].forEach(b => b.classList.toggle('sel', b.dataset.d === A.day));
-  const later = !!A.day && DAYS.indexOf(A.day) < 0;
-  $('moreDay').classList.toggle('sel', later);
-  $('moreTxt').innerHTML = later ? tile(day0(A.day)) : MORE;
+  paintMore();
   if (A.g !== null){
     const v = VEH[A.v];
     $('what').innerHTML = upTo(A.g) + ' · ' + (A.day ? dlabel(day0(A.day)) : '<span class="pick">now pick your day</span>');
@@ -1017,7 +1048,7 @@ function restoreTrip(){
 .cta-wrap{padding:18px 18px 26px}
 .btn{display:block;width:100%;border:none;border-radius:13px;padding:17px 18px;font-size:16px;font-weight:800;
   cursor:pointer;min-height:56px;text-align:center;text-decoration:none;letter-spacing:-.01em}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px -8px rgba(29,122,252,.7)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px -8px rgba(23,86,172,.6)}
 .btn-primary:active{background:var(--accent-pressed)}
 .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none;margin-top:10px}
 .btn-wa{background:var(--success-deep);color:#fff;margin-top:10px}
@@ -1299,17 +1330,14 @@ footer .ft-mail{font-size:17px !important;color:#CFE0EE !important}
    400ms per card, 60ms apart, and the stagger is capped at six so nothing waits
    longer than 300ms to start. Cards are released as they arrive and never observed
    again, so nothing fades back out on the way up. */
-html.v4-motion #sec-destinations .poster,
 html.v4-motion .v4-rev,
 html.v4-motion .v4-faq .faq{opacity:0;transform:translateY(12px)}
-html.v4-motion #sec-destinations .poster.arrived,
 html.v4-motion .v4-rev.arrived,
 html.v4-motion .v4-faq .faq.arrived{
   animation:v4arrive .4s cubic-bezier(.22,.61,.36,1) both;
   animation-delay:calc(var(--i,0) * 60ms)}
 @keyframes v4arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
-  html.v4-motion #sec-destinations .poster,
   html.v4-motion .v4-rev,
   html.v4-motion .v4-faq .faq{opacity:1;transform:none;animation:none}
 }
@@ -1319,16 +1347,14 @@ html.v4-motion .v4-faq .faq.arrived{
    20px radius, the app's navy and blue, its chip and row shapes. One centred column on
    every screen. Nothing here touches a word, a price, a link or an id. This block sits
    after the booking app's script, so the app's bytes do not move. ══ */
-:root{--ground:#EEF2F6;--card-r:20px}
+:root{--ground:#F3F6FA;--card-r:20px}
 body{background:var(--ground)}
 .wrap{max-width:520px}
 .app .sheet{max-width:520px}
 
 /* the app bar: light, logo + WhatsApp pill; the menu links sit quietly in it on a desktop */
-.v2nav{background:#fff;border-bottom:1px solid var(--line)}
 .v2nav .v2-links a{color:#4A5866;font-size:15px;font-weight:600;padding:0 12px;white-space:nowrap}
 .v2nav .v2-links a:hover{background:var(--surface);color:var(--navy)}
-.v2nav .v2-wa{box-shadow:0 6px 16px -8px rgba(37,211,102,.8)}
 
 /* the booking app: the top sheet of the app (rounded foot), not a phone beside a hero */
 .hero2{background:transparent}
@@ -1364,7 +1390,7 @@ body{background:var(--ground)}
 .ladder .li .n{grid-column:1;grid-row:1;font-size:16px;font-weight:700;color:var(--navy)}
 .ladder .li .s{grid-column:1;grid-row:2;justify-self:start;margin-top:4px;padding:2px 9px;
   background:var(--card-blue);color:var(--navy);font-size:12px;font-weight:700}
-.ladder .li .p{grid-column:2;grid-row:1;margin:0;text-align:right;font-size:20px;color:var(--navy);
+.ladder .li .p{grid-column:2;grid-row:1;margin:0;text-align:right;font-size:20px;font-weight:800;color:var(--navy);
   font-variant-numeric:tabular-nums}
 .ladder .li .e{grid-column:2;grid-row:2;margin-top:4px;text-align:right;font-size:12px;color:var(--success-deep)}
 
@@ -1394,7 +1420,7 @@ body{background:var(--ground)}
   font-size:15px;line-height:1.55;color:#33404F}
 .v2-back{margin-top:16px}
 .v2-back a{display:flex;justify-content:center;width:100%;min-height:52px;padding:0 18px;border-radius:14px;
-  background:var(--accent-pressed);font-size:16.5px;font-weight:700}
+  background:var(--gold);color:var(--navy);font-size:16.5px;font-weight:700}
 
 /* What guests say: score strip, then review cards that swipe */
 .v4-rate{flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 10px;padding:14px 16px;
@@ -1439,9 +1465,9 @@ footer,footer *{color:#5C6B7A;font-size:14.5px;line-height:22px}
 .ft-g{margin-bottom:14px}
 .ft-tel{color:var(--navy) !important;font-size:18px !important;font-weight:700 !important}
 .ft-wa{color:var(--success-deep) !important;font-size:11px !important}
-footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important;text-decoration-color:rgba(15,98,214,.3)}
+footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important;text-decoration-color:rgba(23,86,172,.3)}
 footer .ft-q{margin-top:10px;color:var(--navy);font-size:16px;font-weight:700}
-footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:underline;text-decoration-color:rgba(15,98,214,.3);text-underline-offset:4px}
+footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:underline;text-decoration-color:rgba(23,86,172,.3);text-underline-offset:4px}
 .ft-pol{padding-top:6px;border-top:1px solid var(--line-soft);column-gap:20px}
 .ft-pol a{color:var(--navy);text-decoration-color:rgba(15,44,68,.25)}
 .ft-legal{margin-top:8px;padding-top:14px;border-top:1px solid var(--line-soft)}
@@ -1450,13 +1476,8 @@ footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:under
 /* Desktop: the same app, one centred column; no phone frame, no hero beside it. */
 @media(min-width:941px){
   .v2nav{padding:0 max(18px, calc(50% - 440px))}
-  .hero2{margin:0;padding:16px 0 0}
-  .h2in{display:block;max-width:none}
-  .app{height:auto;min-height:0;overflow:visible;border-radius:24px;box-shadow:var(--shadow)}
-  .ascr{position:static;overflow:visible;padding:18px 18px 28px}
-  .app.sheetup #a-pick{padding-bottom:28px}
-  .app .days{margin:0 -18px;padding:2px 18px 6px}
-  .app .sheet{position:fixed;max-width:520px;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 16px)}
+  .hero2{margin:0;padding:0}
+  .app{height:auto;min-height:0;margin-top:20px;overflow:visible;border-radius:24px;box-shadow:var(--shadow)}
   .hh-text{padding:30px 22px 4px}
   .hh-text h1{font-size:32px}
   .hh-text h1 br{display:revert}
@@ -1486,9 +1507,10 @@ footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:under
   .wrap{max-width:1148px;padding:0 24px}
   #s-done{max-width:520px;margin:0 auto}
   .h2in{display:grid;grid-template-columns:minmax(0,1fr) 520px;grid-template-rows:auto 1fr;gap:0 48px;align-items:start}
-  .hh-text{grid-row:2;padding:0 0 24px}
-  .hh-text.hh-top{grid-row:1;padding:28px 0 14px}
-  .hh-text.hh-top h1{font-size:clamp(34px,3.4vw,46px)}
+  .hh-text{grid-row:2;padding:22px 0 24px}
+  .hh-text.hh-top{grid-row:1;padding:40px 0 34px}
+  .hh-text.hh-top .kick{font-size:13px}
+  .hh-text.hh-top h1{margin-top:10px;font-size:clamp(34px,3.5vw,48px)}
   .trust{margin:18px 0 0}
   .app{grid-row:1/3}
   .hh-van{display:block;margin:22px 0 0}
@@ -1518,9 +1540,9 @@ footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:under
 @media(max-width:359px){
   .ladder .vi{display:none}
   .below .ladder-note{display:none}
-  .hh-text.hh-top{padding:8px 16px 4px}
-  .hh-text.hh-top .kick{font-size:11px;letter-spacing:.08em}
-  .hh-text.hh-top h1{margin-top:6px;font-size:22px}
+  .hh-text.hh-top{padding:12px 16px 14px}
+  .hh-text.hh-top .kick{font-size:10.5px;letter-spacing:.07em}
+  .hh-text.hh-top h1{margin-top:5px;font-size:23px}
 }
 /* Your ride, side by side from 431: the country select keeps its own width, so the WhatsApp number box gets the rest */
 @media(min-width:431px){.app .phone-row select{width:auto}}
