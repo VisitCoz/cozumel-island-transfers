@@ -94,7 +94,7 @@ exports.handler = async (event) => {
   if (!pax || pax < 1)  return json(400, { error: 'Tell us how many people are travelling.' });
   if (!fits) {
     await refusal('over_40');
-    return json(400, { error: 'Groups over 40 are arranged by hand.', useWhatsApp: true });
+    return json(400, { error: 'Groups over 40 are arranged by hand. Email us for a quote.', useWhatsApp: true });
   }
   // A slug we do not sell, or one too small for her party: a stale or hand-made request, not lost demand.
   if (!vehicle) return json(400, { error: 'Pick a vehicle that fits your group.' });
@@ -155,7 +155,7 @@ exports.handler = async (event) => {
   // ---- the cutoff: 9 AM Cozumel the day before ----
   // Not a rolling 24 hours. The day gets planned when the manifest goes out at
   // 9 AM, so a booking that arrives after that is a van nobody has allocated.
-  // Those guests are worth more on WhatsApp than in the database.
+  // Those guests are worth more by email than in the database.
   const cutoff = new Date(`${b.date}T${pad(BOOKING_CUTOFF_HOUR)}:00:00${COZUMEL_UTC_OFFSET}`);
   if (isNaN(cutoff)) return json(400, { error: 'That date did not read correctly.' });
   cutoff.setUTCDate(cutoff.getUTCDate() - 1);
@@ -164,7 +164,7 @@ exports.handler = async (event) => {
     // real destination, and the clock is the only thing that stopped her.
     await refusal('past_cutoff');
     return json(409, {
-      error: "Online booking for that day has closed — we plan the vans the morning before. Message us and we'll arrange it for you directly.",
+      error: "Online booking for that day has closed — we plan the vans the morning before. Email us and we'll tell you whether we can still arrange it; we reply 9 AM–5 PM Cozumel time.",
       useWhatsApp: true,
     });
   }
@@ -185,7 +185,7 @@ exports.handler = async (event) => {
       if ((found.data || []).length >= fleetCap) {
         await refusal('fleet_full');
         return json(409, {
-          error: 'We are fully booked that day. Message us — we sometimes free a vehicle up.',
+          error: 'We are fully booked that day. Email us — we sometimes free a vehicle up.',
           useWhatsApp: true,
         });
       }
@@ -194,14 +194,14 @@ exports.handler = async (event) => {
       console.error('allotment check failed', err);
       await refusal('availability_unknown');
       return json(503, {
-        error: "We couldn't confirm availability just now. Message us and we'll book you by hand.",
+        error: "We couldn't confirm availability just now. Try again in a minute, or email us and we'll book you by hand.",
         useWhatsApp: true,
       });
     }
   }
 
   // ---- the shared minivans and Jeeps (see fleetFree in _cit.js) ----
-  // Full → the minivan goes to WhatsApp; the larger vans stay on sale. Fail closed, like the allotment.
+  // Full → the minivan goes to email; the larger vans stay on sale. Fail closed, like the allotment.
   // The Jeep Renegade (1–4, from 1 Dec 2026) asks the engine about a Jeep instead. A full day says so
   // in its own sentence and is logged jeep_full; past the horizon or with no clear answer it is told what
   // a minivan guest is told.
@@ -210,7 +210,7 @@ exports.handler = async (event) => {
     if (pastFleetHorizon(b.date)) {
       await refusal('too_far_ahead');
       return json(409, {
-        error: "We take minivan bookings online up to a year ahead. Message us and we'll book you by hand.",
+        error: "We take minivan bookings online up to a year ahead. Email us and we'll book you by hand.",
         useWhatsApp: true,
       });
     }
@@ -219,15 +219,15 @@ exports.handler = async (event) => {
       await refusal(jeep ? 'jeep_full' : 'minivan_full');
       return json(409, {
         error: jeep
-          ? 'The Jeep Renegade is booked that day. Pick the Private minivan, or message us on WhatsApp.'
-          : "The minivans are booked that day. Message us — we can still put you in a larger van.",
+          ? 'The Jeep Renegade is booked that day. Pick the Private minivan, or email us.'
+          : "The minivans are booked that day. Email us — we can still put you in a larger van.",
         useWhatsApp: true,
       });
     }
     if (free !== true) {
       await refusal('availability_unknown');
       return json(503, {
-        error: "We couldn't confirm availability just now. Message us and we'll book you by hand.",
+        error: "We couldn't confirm availability just now. Try again in a minute, or email us and we'll book you by hand.",
         useWhatsApp: true,
       });
     }
@@ -381,11 +381,11 @@ exports.handler = async (event) => {
 
   // The item name Stripe shows on the pay page and the receipt (plain text there: nothing to escape). A
   // "somewhere else" trip names the place she typed, cut to 60 characters (whole characters, so an emoji is
-  // never split into "�"); when "To" was left for WhatsApp (the page's placeholder) it says the ride goes
+  // never split into "�"); when "To" was left for later (the page's placeholder, now or before 16 Dec 2026) it says the ride goes
   // anywhere on the island. A named place reads as it always has.
   const typedTo = String(b.dropoff || '').trim();
   const lineName = b.destination !== 'somewhere-else' ? `${vehicle.name} to ${destName}`
-    : (!typedTo || typedTo === 'Not given yet: the guest tells us on WhatsApp')
+    : (!typedTo || /^Not given yet: the guest tells us (by email|on WhatsApp)$/.test(typedTo))
       ? `${vehicle.name}, round trip anywhere on the island`
       : `${vehicle.name} to ${Array.from(typedTo).slice(0, 60).join('').trim()}`;
 
@@ -474,6 +474,6 @@ exports.handler = async (event) => {
     // She got all the way to the price screen and Stripe would not open. Worth knowing how
     // often, because unlike the other four this one is not a rule we chose.
     await refusal('payment_open_failed');
-    return json(502, { error: "We couldn't open the payment page. Message us and we'll sort it out.", useWhatsApp: true });
+    return json(502, { error: "We couldn't open the payment page. Email us and we'll sort it out.", useWhatsApp: true });
   }
 };

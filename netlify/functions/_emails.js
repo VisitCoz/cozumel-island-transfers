@@ -376,7 +376,7 @@ function confirmationEmail(m, amount, currency, email, created) {
           ? `<tr style="border-top:1px solid #E5E5E7"><td style="padding:8px 0;color:#6E6E73">Your ship</td>
              <td style="padding:8px 0;text-align:right">${esc(m.ship)}</td></tr>` : ''}
         ${m.dropoff ? `<tr style="border-top:1px solid #E5E5E7"><td style="padding:8px 0;color:#6E6E73">Going to</td>
-             <td style="padding:8px 0;text-align:right">${esc(m.dropoff)}</td></tr>` : ''}
+             <td style="padding:8px 0;text-align:right">${esc(/^Not given yet/.test(m.dropoff) ? 'Reply to this email with the place' : m.dropoff)}</td></tr>` : ''}
         ${m.pickup_addr ? `<tr style="border-top:1px solid #E5E5E7"><td style="padding:8px 0;color:#6E6E73">Collecting you from</td>
              <td style="padding:8px 0;text-align:right">${esc(m.pickup_addr)}</td></tr>` : ''}
         <tr style="border-top:1px solid #E5E5E7"><td style="padding:8px 0;color:#6E6E73">Paid</td>
@@ -424,7 +424,7 @@ function confirmationEmail(m, amount, currency, email, created) {
       </div>
 
       <div style="margin-top:18px;padding-top:16px;border-top:1px solid #E5E5E7">
-        <p style="margin:0 0 4px">Any question at all, message us on WhatsApp — we answer in English.</p>
+        <p style="margin:0 0 4px">Questions before your transfer day? Reply to this email. On the day, message us on WhatsApp — we answer in English.</p>
         <div style="font-size:19px;font-weight:800;color:#0F2C44">${WHATSAPP}</div>
         <p style="font-size:12.5px;color:#6E6E73;margin:4px 0 0">
           From the US or Canada, dial <b>011 52 987 119 7796</b>. Our office is open

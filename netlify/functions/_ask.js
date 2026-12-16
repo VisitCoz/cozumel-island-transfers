@@ -245,7 +245,7 @@ function validate(b) {
   const ship = cleanText(b.ship, MAX_SHIP, true);
   if (ship === null) return bad('ship');
   const context = b.context === undefined || b.context === null ? '' : b.context;
-  if (typeof context !== 'string' || !/^[a-z_]{0,30}$/.test(context)) return bad('context');
+  if (typeof context !== 'string' || !/^[a-z0-9_]{0,30}$/.test(context)) return bad('context');
   return {
     ok: true,
     value: {

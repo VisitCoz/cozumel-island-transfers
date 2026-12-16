@@ -27,7 +27,6 @@
   "legalName": "Cozumel Island Transfers, S. de R.L. de C.V.",
   "description": "Licensed private ground-transfer operator serving the Cozumel cruise port — Puerta Maya, the SSA International Pier and Punta Langosta. Family-run since 2015.",
   "url": "https://cozumelislandtransfers.com/",
-  "telephone": "+529871197796",
   "email": "hello@cozumelislandtransfers.com",
   "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "email": "hello@cozumelislandtransfers.com", "availableLanguage": ["English", "Spanish"] },
   "priceRange": "$230 - $700 USD",
@@ -155,7 +154,7 @@
       "name": "Where can you take me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Anywhere on the island: beach clubs, Mayan ruins, the marina, downtown San Miguel, the Playa del Carmen ferry terminal, or any address you have. If you don't see your destination listed, just message us on WhatsApp."
+        "text": "Anywhere on the island: beach clubs, Mayan ruins, the marina, downtown San Miguel, the Playa del Carmen ferry terminal, or any address you have. If you don't see your destination listed, type the address when you book, or ask us by email."
       }
     },
     {
@@ -171,7 +170,7 @@
       "name": "Can I come back earlier than I booked?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. If your plans change, message us on WhatsApp with about 30 to 60 minutes' notice and we'll come for you sooner. One thing to know: the return trip runs once, so the whole group comes back together — we can't do one run for part of the group and a second run for the rest."
+        "text": "Yes. On the day, message us at the number in your confirmation email, about 30 to 60 minutes ahead, and we'll come for you sooner. One thing to know: the return trip runs once, so the whole group comes back together — we can't do one run for part of the group and a second run for the rest."
       }
     },
     {
@@ -179,7 +178,7 @@
       "name": "Traveling with a large group?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Up to 40 passengers in one vehicle. Larger groups — weddings, corporate, multi-family — can book multiple vehicles departing together. Message us with group size, destination and date."
+        "text": "Up to 40 passengers in one vehicle. Larger groups — weddings, corporate, multi-family — can book multiple vehicles departing together. Email us with group size, destination and date."
       }
     },
     {
@@ -260,10 +259,11 @@ body{padding-top:64px}   /* clearance for the fixed nav */
 .v2nav .v2-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;
   border-radius:10px;color:#4A5866;text-decoration:none;font-size:16px;font-weight:600;
   letter-spacing:-.01em}
+#ask{scroll-margin-top:76px}
 .v2nav .v2-wa{margin-left:auto;display:inline-flex;align-items:center;min-height:48px;
-  padding:0 20px;border-radius:999px;background:#DBF8E7;color:#105B3F;text-decoration:none;
+  padding:0 20px;border-radius:999px;background:#E3ECF7;color:var(--navy);text-decoration:none;
   font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-/* Phone: logo + WhatsApp only. */
+/* Phone: logo + Email us only. */
 @media(max-width:940px){
   .v2nav{height:60px;padding:0 14px}
   .v2nav .v2-links{display:none}
@@ -403,7 +403,7 @@ body{padding-top:64px}   /* clearance for the fixed nav */
 <body>
 <a id="top"></a>
 
-<!-- ══ the nav bar ══ Logo left, the section links centre, WhatsApp right. -->
+<!-- ══ the nav bar ══ Logo left, the section links centre, Email us right. -->
 <nav class="v2nav">
   <a class="v2-brand" href="#top" aria-label="Cozumel Transfers, back to the top">
     <img src="/assets/logo/cit-logo-horizontal.svg" alt="Cozumel Transfers">
@@ -415,7 +415,7 @@ body{padding-top:64px}   /* clearance for the fixed nav */
     <a href="#sec-reviews">Reviews</a>
     <a href="#sec-faq">Questions</a>
   </div>
-  <a class="v2-wa" href="#" onclick="return wa()">WhatsApp us</a>
+  <a class="v2-wa" href="#ask" onclick="if(window.askPrefill)askPrefill()">Email us</a>
 </nav>
 
 <main class="wrap">
@@ -467,13 +467,13 @@ body{padding-top:64px}   /* clearance for the fixed nav */
         <div class="af"><label for="retIn">Ride back pickup time <i>(Cozumel local time)</i></label><select id="retIn"></select><p class="hint">Your ride back is included.</p></div>
         <div class="af"><label for="nameIn">Name on the sign</label><input id="nameIn" autocomplete="name"></div>
         <!-- Consent at the point of collection (carrier opt-in rules). -->
-        <div class="af"><label for="waIn">WhatsApp number</label>
+        <div class="af"><label for="waIn">Mobile number</label>
           <div class="phone-row">
             <select id="waCC" aria-label="Country code"></select>
             <input type="tel" id="waIn" inputmode="tel" autocomplete="tel-national" placeholder="407 555 0142">
           </div>
-          <p class="hint">By giving us your number you agree we may message you about this booking, on WhatsApp or
-            by text. Messages about your transfer only — never marketing, and we do not share it.</p></div>
+          <p class="hint">By giving us your number you agree we may text or message you about this booking.
+            Messages about your transfer only — never marketing, and we do not share it.</p></div>
         <div class="af"><label for="mailIn">Email address</label><input id="mailIn" type="email" inputmode="email" autocomplete="email" placeholder="For your receipt and booking details"></div>
         <div class="apay">
           <div class="big" id="payUsd"></div>
@@ -597,20 +597,6 @@ function track(step, destOverride, detail){
 }
 track('land');
 
-/* ── WhatsApp ── Every link pre-fills a message naming this site. */
-const WA_NUMBER = '5219871197796';
-function waHref(context){
-  const msg = 'Hi, I have a question from Cozumel Transfers.'
-            + (context ? ' ' + context : '');
-  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-}
-function wa(context){ window.open(waHref(context), '_blank', 'noopener'); return false; }
-/* The destination the guest is looking at, when there is one. */
-function waHere(extra){
-  const d = S && S.dest ? DEST[S.dest].short : null;
-  return wa([d ? `I'm looking at ${d}.` : '', extra || ''].filter(Boolean).join(' '));
-}
-
 /* ── Google Places, on demand, never required: ONCE to the library or null (no key, refused, old
    browser) = plain typing. The key comes from the maps-key function, never from this page. */
 let placesPromise = null;
@@ -723,7 +709,7 @@ const PIER_CHIPS = [['Puerta Maya', 'Puerta Maya'], ['SSA Mexico', 'Internationa
 const AIR_ST = /\b(blvd\.?|boulevard|bulevar|av\.?|avenida|calle)\s+(del\s+|de\s+)?aeropuerto\b/gi;
 const NOAIR = /\bair\s*ports?\b|\baeropuerto\b|\baeroporto\b|\bczm\b/i;
 const isAir = t => NOAIR.test(String(t).replace(AIR_ST, ''));
-const NO_TO = 'Not given yet: the guest tells us on WhatsApp';
+const NO_TO = 'Not given yet: the guest tells us by email';
 const A = {g:null, v:null, day:null, pier:null, n:null, p:0};  // chip, VEH index, ISO day, pier chip, exact count
 const DN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const hr = h => (h % 12 || 12) + ' ' + (h < 12 ? 'AM' : 'PM');
@@ -837,7 +823,7 @@ function route(){
   // The whole trip in one line, right above Pay (cold readers).
   const fr = A.pier !== null ? PIER_CHIPS[A.pier][0] : $('fromIn').value.trim(), to = $('dropoffIn').value.trim();
   $('trip').textContent = [vName(), A.n ? A.n + (A.n > 1 ? ' people' : ' person') : upTo(A.g),
-    A.day ? dlabel(day0(A.day)) : '', 'From ' + (fr || '…') + ' → ' + (to || 'place to tell us on WhatsApp'),
+    A.day ? dlabel(day0(A.day)) : '', 'From ' + (fr || '…') + ' → ' + (to || 'place to tell us by email'),
     hr(+$('pickIn').value) + ' – back ' + hr(+$('retIn').value) + ', Cozumel local time'].join(' · ');
   $('payBtn').disabled = air || miss || !A.n;
   $('payBtn').textContent = air ? 'Change the place to continue' : !A.n ? 'Choose how many of you' : miss ? 'Add where we pick you up'
@@ -863,7 +849,7 @@ function drawPlaces(){
       list.innerHTML = (hits.length ? hits.map(p => {
           const full = (p.text && p.text.text) || '', main = (p.mainText && p.mainText.text) || full;
           return `<button type="button" data-place="${escHtml(full)}"><span class="n">${escHtml(main)}</span><span class="c">${escHtml((p.secondaryText && p.secondaryText.text) || '')}</span></button>`;
-        }).join('') : '<div class="none">No match yet — keep typing, or send it to us on WhatsApp.</div>') + GATTR;
+        }).join('') : '<div class="none">No match yet — keep typing, or send it to us by email.</div>') + GATTR;
       list.classList.add('on');
     });
   }).catch(() => {});
@@ -888,8 +874,10 @@ function placeKey(to){
 }
 
 /* ── paying ── ONE request to create-checkout, stashed first (Stripe returns only ?paid= or ?cancelled=). */
-const WA_LINK = ' <a href="#" onclick="return wa()">Message us on WhatsApp →</a>';
-function payError(html, detail){ $('payErr').innerHTML = html; $('payErr').style.display = 'block'; track('pay_error', null, detail); }
+const ASK_LINK = ' <a href="#ask" onclick="askUs()">Ask us by email →</a>';
+/* The Ask us form, with the day and head count she had and the refusal she came from. */
+function askUs(){ if (window.askPrefill) askPrefill({date: A.day, people: A.n, context: A.why}); }
+function payError(html, detail){ A.why = detail; $('payErr').innerHTML = html; $('payErr').style.display = 'block'; track('pay_error', null, detail); }
 /* Refusals carry a sentence, not a code: name the usual ones as the refusal log does, else the status. */
 function refusalOf(status, out){
   if (out && out.reason) return out.reason;
@@ -938,10 +926,10 @@ async function payNow(){
         stash({...pending, payUsd: c.vehicle_usd, ref: out.ref});
         track('pay'); location.href = out.url; return;   // off to Stripe
       }
-      payError("We couldn't open the payment page. Message us and we'll sort it out." + WA_LINK, 'price_mismatch');
+      payError("We couldn't open the payment page. Email us and we'll sort it out." + ASK_LINK, 'price_mismatch');
     } else {
       const why = refusalOf(res.status, out);
-      payError(escHtml(out.error || "We couldn't open the payment page. Message us and we'll sort it out.") + (out.useWhatsApp ? WA_LINK : ''), why);
+      payError(escHtml(out.error || "We couldn't open the payment page. Email us and we'll sort it out.") + (out.useWhatsApp ? ASK_LINK : ''), why);
       // Minivan full that day: row 1, the large van. One tap away, under the sentence (3.10).
       if (why === 'minivan_full' && A.v === 0) {
         $('payAlt').innerHTML = `<button class="abtn" type="button">Choose the ${VEH[1].name} · US$${VEH[1].price}</button>`;
@@ -950,7 +938,7 @@ async function payNow(){
     }
   } catch (e) {
     if (stale()) return;
-    payError("We couldn't reach the payment system. Please try again, or message us on WhatsApp.", 'network');
+    payError("We couldn't reach the payment system. Please try again." + ASK_LINK, 'network');
   }
   btn.disabled = false; route();
 }
@@ -1005,7 +993,7 @@ function restoreTrip(){
   display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;margin-top:1px}
 /* The white column now belongs to the two screens that still live in it. The homepage is
    a full-bleed hero over a navy band, and painting the column white behind it left a 74px
-   white tail under the footer — the clearance the floating WhatsApp button needs, which
+   white tail under the footer — the clearance the floating button needs, which
    only the scrolling screens actually need. */
 #s-pay,#s-done{background:var(--bg);min-height:100vh;padding-bottom:74px;
   box-shadow:0 0 60px -20px rgba(0,0,0,.35)}
@@ -1109,11 +1097,6 @@ footer p{margin:0;max-width:34em}
 
 .ft-g{margin-bottom:28px}
 .ft-g > a{display:flex;align-items:center;min-height:38px;text-decoration:none;margin-bottom:2px}
-.ft-tel{color:#fff !important;font-size:19px !important;letter-spacing:-.2px !important;
-  font-variant-numeric:tabular-nums;white-space:nowrap}
-.ft-wa{display:inline-block;font-size:11px !important;font-weight:700 !important;
-  letter-spacing:.1em !important;text-transform:uppercase;color:#7FD4A0 !important;
-  vertical-align:middle;margin-left:8px}
 .ft-mail{color:#A4AFB8;overflow-wrap:anywhere;
   text-decoration:underline;text-decoration-color:rgba(164,175,184,.4);text-underline-offset:4px}
 
@@ -1352,7 +1335,7 @@ body{background:var(--ground)}
 .wrap{max-width:520px}
 .app .sheet{max-width:520px}
 
-/* the app bar: light, logo + WhatsApp pill; the menu links sit quietly in it on a desktop */
+/* the app bar: light, logo + Email us pill; the menu links sit quietly in it on a desktop */
 .v2nav .v2-links a{color:#4A5866;font-size:15px;font-weight:600;padding:0 12px;white-space:nowrap}
 .v2nav .v2-links a:hover{background:var(--surface);color:var(--navy)}
 
@@ -1463,10 +1446,8 @@ body{background:var(--ground)}
 footer{margin-bottom:28px;padding:20px 18px 18px;text-align:left}
 footer,footer *{color:#5C6B7A;font-size:14.5px;line-height:22px}
 .ft-g{margin-bottom:14px}
-.ft-tel{color:var(--navy) !important;font-size:18px !important;font-weight:700 !important}
-.ft-wa{color:var(--success-deep) !important;font-size:11px !important}
 footer .ft-mail{color:var(--accent-pressed) !important;font-size:15px !important;text-decoration-color:rgba(23,86,172,.3)}
-footer .ft-q{margin-top:10px;color:var(--navy);font-size:16px;font-weight:700}
+footer .ft-q{color:var(--navy);font-size:16px;font-weight:700}
 footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:underline;text-decoration-color:rgba(23,86,172,.3);text-underline-offset:4px}
 .ft-pol{padding-top:6px;border-top:1px solid var(--line-soft);column-gap:20px}
 .ft-pol a{color:var(--navy);text-decoration-color:rgba(15,44,68,.25)}
@@ -1544,7 +1525,7 @@ footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:under
   .hh-text.hh-top .kick{font-size:10.5px;letter-spacing:.07em}
   .hh-text.hh-top h1{margin-top:5px;font-size:23px}
 }
-/* Your ride, side by side from 431: the country select keeps its own width, so the WhatsApp number box gets the rest */
+/* Your ride, side by side from 431: the country select keeps its own width, so the mobile number box gets the rest */
 @media(min-width:431px){.app .phone-row select{width:auto}}
 </style>
     <div class="hh-text">
@@ -1567,8 +1548,8 @@ footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:under
        Offer schema together. The four prices stay crawlable in the Offer schema in <head>. -->
   <div class="below">
     <section id="ask">
-      <p><b>Have a question?</b> Write to <a href="mailto:hello@cozumelislandtransfers.com">hello@cozumelislandtransfers.com</a> with your ship, date and number of people. We reply by email between 9 AM and 5 PM Cozumel time; after 5 PM, the next morning.</p>
-      <script src="/assets/ask.js?v=1" defer></script>
+      <p><b>Have a question?</b> Write to <!--email_off--><a href="mailto:hello@cozumelislandtransfers.com">hello@cozumelislandtransfers.com</a><!--/email_off--> with your ship, date and number of people. We reply by email between 9 AM and 5 PM Cozumel time; after 5 PM, the next morning.</p>
+      <script src="/assets/ask.js?v=9e4f4e9b" defer></script>
     </section>
     <div class="sechead">One price, by vehicle — same to anywhere on the island</div>
     <div class="ladder" id="ladder"></div>
@@ -1690,7 +1671,7 @@ footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:under
     <h2 class="v2-h2">Who we are</h2>
     <div class="v4-about">
       <p>Cozumel Island Transfers is a licensed private ground-transfer operator based in San Miguel de Cozumel, Quintana Roo. We've been picking up cruise and hotel guests on this island <b>since 2015</b>.</p>
-      <p>Every vehicle is private — never shared. A/C, bottled water, daily inspection. We pick up at all three cruise terminals: Puerta Maya, the International Pier and Punta Langosta. <b>You're not texting a call centre. You're texting Emma, in Cozumel — the same person who'll answer on the day of your trip.</b></p>
+      <p>Every vehicle is private — never shared. A/C, bottled water, daily inspection. We pick up at all three cruise terminals: Puerta Maya, the International Pier and Punta Langosta. <b>You're not writing to a call centre. You're writing to Emma, in Cozumel — the same person who'll answer on the day of your trip.</b></p>
     </div>
   </section>
 
@@ -1709,10 +1690,10 @@ footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:under
       <details class="faq"><summary>What happens on the day?<span class="fa">+</span></summary><p>The day before, we email you your terminal, your meeting point and your times. When you disembark, look for our English-speaking representative holding a sign with your name — we are waiting for you outside — about a 10 minute walk from the ship, and you can see the walk from each pier on this site before you sail. Your driver takes you to your destination and comes back at the time you chose.</p></details>
       <div id="faqRest" hidden>
       <details class="faq"><summary>What's included in my transfer?<span class="fa">+</span></summary><p>Round-trip private transfer in an air-conditioned private vehicle, and bottled water. Our English-speaking representative waits at our meeting point with your name on a sign and gets you settled; your driver takes you there and comes back at the time you chose. Your pickup and return times are confirmed in writing before you ride, so nothing important depends on a conversation in the van.</p></details>
-      <details class="faq"><summary>Where can you take me?<span class="fa">+</span></summary><p>Anywhere on the island: beach clubs, Mayan ruins, the marina, downtown San Miguel, the Playa del Carmen ferry terminal, or any address you have. If you don't see your destination listed, just message us on WhatsApp.</p></details>
+      <details class="faq"><summary>Where can you take me?<span class="fa">+</span></summary><p>Anywhere on the island: beach clubs, Mayan ruins, the marina, downtown San Miguel, the Playa del Carmen ferry terminal, or any address you have. If you don't see your destination listed, type the address when you book, or ask us by email.</p></details>
       <details class="faq"><summary>What if my ship is delayed?<span class="fa">+</span></summary><p>No problem. We pull every Cozumel arrival from the port authority's feed, and one of our team checks yours again before your pickup — so we adjust instead of losing you. No rescheduling fees, no missed-pickup penalties. Same for early arrivals.</p></details>
-      <details class="faq"><summary>Can I come back earlier than I booked?<span class="fa">+</span></summary><p>Yes. If your plans change, message us on WhatsApp with about 30 to 60 minutes' notice and we'll come for you sooner. One thing to know: the return trip runs once, so the whole group comes back together — we can't do one run for part of the group and a second run for the rest.</p></details>
-      <details class="faq"><summary>Traveling with a large group?<span class="fa">+</span></summary><p>Up to 40 passengers in one vehicle. Larger groups — weddings, corporate, multi-family — can book multiple vehicles departing together. Message us with group size, destination and date.</p></details>
+      <details class="faq"><summary>Can I come back earlier than I booked?<span class="fa">+</span></summary><p>Yes. On the day, message us at the number in your confirmation email, about 30 to 60 minutes ahead, and we'll come for you sooner. One thing to know: the return trip runs once, so the whole group comes back together — we can't do one run for part of the group and a second run for the rest.</p></details>
+      <details class="faq"><summary>Traveling with a large group?<span class="fa">+</span></summary><p>Up to 40 passengers in one vehicle. Larger groups — weddings, corporate, multi-family — can book multiple vehicles departing together. Email us with group size, destination and date.</p></details>
       <details class="faq"><summary>Do you provide child or car seats?<span class="fa">+</span></summary><p>No, we don't offer baby or child car seats. If you need one, please bring your own — it travels free in the vehicle.</p></details>
       <details class="faq"><summary>Is the van easy to get in and out of?<span class="fa">+</span></summary><p>The vans have a standard step up — most guests manage it easily, and our representative will steady an arm if you'd like. Folded walkers and collapsible wheelchairs travel with you at no charge. We recommend a foldable wheelchair: we can't take mobility scooters or power chairs.</p></details>
       <details class="faq"><summary>Should I tip the driver?<span class="fa">+</span></summary><p>Tipping is customary in Mexico but never required. Whatever you feel is fair — your driver appreciates it either way.</p></details>
@@ -1726,14 +1707,10 @@ footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:under
 
   <footer>
     <div class="ft-g">
-      <a class="ft-tel" href="#" onclick="return wa()">+52 987 119 7796
-        <span class="ft-wa">on WhatsApp</span></a>
-      <p>Message us on WhatsApp — it's the fastest way to reach us, and it's how we answer you
-        in English.</p>
       <p class="ft-q">Questions? We answer by email.</p>
-      <a class="ft-mail" href="mailto:hello@cozumelislandtransfers.com">hello@cozumelislandtransfers.com</a>
+      <!--email_off--><a class="ft-mail" href="mailto:hello@cozumelislandtransfers.com">hello@cozumelislandtransfers.com</a><!--/email_off-->
       <p>Between 9 AM and 5 PM, Cozumel time (UTC−5); after 5 PM, the next morning.</p>
-      <a class="ft-ask" href="#ask">Ask us a question</a>
+      <a class="ft-ask" href="#ask" onclick="if(window.askPrefill)askPrefill()">Ask us a question</a>
     </div>
 
     <div class="ft-g ft-pol">
@@ -1792,11 +1769,12 @@ footer .ft-ask{color:var(--accent-pressed);font-weight:600;text-decoration:under
   <div class="cta-wrap">
     <button class="btn btn-primary" style="margin-top:0" onclick="openVoucher()">🖨 Print your voucher</button>
     <button class="btn btn-ghost" onclick="downloadICS()">📅 Add to calendar</button>
-    <button class="btn btn-wa" onclick="return waDone()">Message us on WhatsApp</button>
+    <button class="btn btn-wa" id="waBtn" onclick="return waDone()"></button>
+    <p style="text-align:center;font-size:13.5px;margin:10px 0 0">Or write to <a href="mailto:hello@cozumelislandtransfers.com" style="color:var(--accent-pressed);font-weight:600">hello@cozumelislandtransfers.com</a></p>
   </div>
   <div class="tznote" style="margin-bottom:0">
     <b>Print it or screenshot it before you sail.</b> Everything you need is on one page — your times,
-    your meeting point, your driver, and a phone number that works without WhatsApp or data.
+    your meeting point, your driver, and a phone number that works without data.
   </div>
   <div class="cta-wrap" style="padding-top:0"><button class="btn btn-ghost" onclick="restart()">Book another transfer</button></div>
 </section>
@@ -1869,13 +1847,13 @@ const DEST = {
   // other destinations still carry them and the row shape is the point of this table.
   'marina':{name:'Marina Cozumel ASIPONA',short:'Marina Cozumel',type:'Marina',drive:'15 min',
     img:IMG('dest-marina-hero.jpg'),
-    blurb:'Cozumel’s marina — where the private boat charters and the fishing trips go out from. We drop you right at the dock and come back at the time you choose; tell us your boat or slip name on WhatsApp and we’ll get you to the right one.',
+    blurb:'Cozumel’s marina — where the private boat charters and the fishing trips go out from. We drop you right at the dock and come back at the time you choose; tell us your boat or slip name by email and we’ll get you to the right one.',
     maps:'https://maps.app.goo.gl/JBxtQ5yyseyANtk7A',
     admName:'',admAdult:0,admVerified:true},
   'somewhere-else':{name:'Somewhere else on the island',short:'Somewhere else',
     type:'Tell us where',drive:'Varies',dist:'Anywhere on Cozumel',
     img:IMG('dest-paradise-beach-hero.jpg'),
-    blurb:'Downtown, the ferry, a restaurant, a hotel — anywhere on the island. Same flat price as anywhere else; we confirm the exact address with you on WhatsApp.',
+    blurb:'Downtown, the ferry, a restaurant, a hotel — anywhere on the island. Same flat price as anywhere else; we confirm the exact address with you by email.',
     inline:'the address you give us',
     admName:'',admAdult:0,admVerified:true}
 };
@@ -1904,6 +1882,7 @@ const SCREEN_STEP = { done: 'done' };
 function go(id){
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
   $('s-'+id).classList.add('on');
+  document.querySelector('.v2-wa').href = id === 'done' ? 'mailto:hello@cozumelislandtransfers.com' : '#ask';   // the Ask us form is on the home screen
   window.scrollTo(0,0);
   track(SCREEN_STEP[id]);
   if (id==='done') paintDone();
@@ -1915,6 +1894,7 @@ function restart(){
        pick:'', dur:null, name:'', ref:null, pier:null, kind:null, from:'', veh:null};
   ['nameIn','mailIn','waIn','shipIn','dropoffIn','fromIn'].forEach(id => $(id).value = '');
   appReset();
+  history.replaceState({}, '', location.pathname);
   go('hub');
 }
 
@@ -2104,6 +2084,13 @@ function openVoucher(){
   w.document.close();
 }
 
+/* ── WhatsApp ── Paid bookings only: this button, the voucher and the calendar file. */
+const WA_NUMBER = '5219871197796';
+function wa(context){
+  const msg = 'Hi, I have a question from Cozumel Transfers.' + (context ? ' ' + context : '');
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  return false;
+}
 /* After booking, the reference is the most useful thing we can hand the person answering. */
 function waDone(){
   return wa(`My booking reference is ${$('doneRef').textContent}.`);
@@ -2117,8 +2104,10 @@ function waDone(){
   if (!q.get('paid')) return;
 
   // Only this checkout's own trip (same ref): an older Stripe page, or a later Pay, saves another.
-  const b = JSON.parse(sessionStorage.getItem('cit_pending') || 'null');
-  if (b && b.ref && b.ref === q.get('ref')) {
+  // Once paid it is kept under its own key, so a reload still shows her booking. Storage blocked or damaged: no trip, never an error.
+  const saved = k => { try { const x = JSON.parse(sessionStorage.getItem(k) || 'null'); return x && x.ref && x.ref === q.get('ref') ? x : null; } catch (e) { return null; } };
+  const b = saved('cit_pending') || saved('cit_paid');
+  if (b) {
     S.dest = b.destination; S.pax = b.pax; S.name = b.name; S.adm = b.admissionPrepaid;
     S.date = b.dateLabel; S.pick = String(b.pickupHour); S.dur = b.durationHours;
     S.ship = b.ship && b.ship !== 'Not on a cruise' ? { name: b.ship } : null;
@@ -2129,8 +2118,8 @@ function waDone(){
     $('barDate').value = b.date || ''; S.kind = b.pickupKind || null; S.from = b.pickup || '';
     S.veh = VEH_SLUG.indexOf(b.vehicle) >= 0 ? VEH_SLUG.indexOf(b.vehicle) : null;   // the row she paid for
     S.vehOld = S.veh === null && b.vehicleName ? {name: b.vehicleName, sub: '', price: b.total, max: b.pax} : null;   // a vehicle no longer sold: as she booked it
-    S.to = b.dropoff && b.dropoff !== NO_TO ? b.dropoff : '';
-    sessionStorage.removeItem('cit_pending');
+    S.to = b.dropoff && !b.dropoff.startsWith('Not given yet') ? b.dropoff : '';
+    try { sessionStorage.setItem('cit_paid', JSON.stringify(b)); sessionStorage.removeItem('cit_pending'); } catch (e) {}
   }
   S.ref = q.get('ref') || null;
   paintDone();
@@ -2140,7 +2129,7 @@ function waDone(){
     $('doneLine').textContent = 'Your payment went through. Your receipt is on its way by email.';
     $('doneRef').textContent = S.ref || '';
   }
-  history.replaceState({}, '', location.pathname);   // so a refresh doesn't re-fire
+  history.replaceState({}, '', '?paid=1&ref=' + encodeURIComponent(S.ref || ''));   // a reload shows the same booking
   go('done');
 })();
 /* Swiped back from Stripe: the page comes back as left, Pay on "Opening secure payment…". */
@@ -2182,6 +2171,7 @@ addEventListener('pageshow', e => { if (e.persisted) route(); });
 
 /* ── confirmed ── */
 function paintDone(){
+  $('waBtn').textContent = 'WhatsApp +52 987 119 7796';
   if (!S.dest) return;
   // The amount comes from what create-checkout priced (saved before the Stripe redirect).
   // Without it, no number at all — grand() is the list price, before any discount, in dollars.

@@ -3,7 +3,7 @@
 const box=document.getElementById('ask');
 if(!box)return;
 const $=id=>document.getElementById(id),css=document.createElement('style');
-css.textContent=`#ask{scroll-margin-top:76px;margin:4px 0 22px;padding:18px 16px 16px;border-radius:18px;background:var(--surface)}
+css.textContent=`#ask{margin:4px 0 22px;padding:18px 16px 16px;border-radius:18px;background:var(--surface)}
 #ask h2{margin:0 0 3px;font-size:21px;font-weight:800}#ask .s{margin:0 0 6px;font-size:14px;font-weight:400;color:var(--mute)}
 #ask .f{margin-top:11px}#ask label{display:block;margin-bottom:5px;font-size:14px;font-weight:600}
 #ask input,#ask select,#ask textarea{width:100%;min-height:48px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;-webkit-appearance:none}
@@ -29,7 +29,7 @@ box.innerHTML='<form id="askForm" novalidate><h2>Have a question? Ask us.</h2><p
 +fld('askQ','Your question','<textarea id="askQ" maxlength="1500"></textarea>')
 +'<div class="t" aria-hidden="true"><label>Leave this box empty <input id="askWeb" name="hp_extra" tabindex="-1" autocomplete="off"></label></div>'
 +'<button class="go" id="askSend">Send</button><p class="e" id="askFail" role="alert" hidden></p>'
-+'<p class="n">Card details never by email: you pay on our secure card page.</p></form><div id="askDone" tabindex="-1" hidden></div>';
++'<p class="n">Card details never by email: you pay on our secure card page.</p></form><div id="askDone" tabindex="-1" hidden></div><p class="n">Or email hello@cozumelislandtransfers.com';
 const form=$('askForm'),done=$('askDone'),send=$('askSend'),fail=$('askFail'),
 M=$('askMail'),S=$('askShip'),D=$('askDate'),P=$('askPax'),F={email:M,date:D,people:P},
 min=D.min=new Date(Date.now()-5*36e5).toISOString().slice(0,10),
@@ -85,7 +85,7 @@ o=o||{};
 const c=String(o.context||'');
 if(/^\d{4}-\d\d-\d\d$/.test(o.date)&&o.date>=min)D.value=o.date;
 if(/^\d\d?$/.test(o.people)&&o.people>0&&o.people<42)P.value=+o.people;
-ctx=/^[a-z_]{0,30}$/.test(c)?c:'';
+ctx=/^[a-z0-9_]{0,30}$/.test(c)?c:'';
 done.hidden=true;form.hidden=false;
 };
 })();
