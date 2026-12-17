@@ -90,9 +90,6 @@
 <body>
 <div class="wrap">
 
-  <!-- The photograph is the page. The hero falls back to flat navy until
-       Angel's shot lands, with the type in exactly the same place — so this
-       reads as finished now and becomes the real thing on file drop. -->
   <div class="hero no-photo t-amber">
     <a class="back" href="./">&larr; All terminals</a>
     <div class="over">
@@ -188,7 +185,7 @@
 
   <section>
     <h2>Can't find us?</h2>
-    <p>Use the phone number in your confirmation email, on your voucher or in your calendar invite: it is there for your transfer day. You can also write to <!--email_off--><a href="mailto:hello@cozumelislandtransfers.com">hello@cozumelislandtransfers.com</a><!--/email_off-->. We answer in English.</p>
+    <p id="reach">Use the phone number in your confirmation email, on your voucher or in your calendar invite: it is there for your transfer day. You can also write to <!--email_off--><a href="mailto:hello@cozumelislandtransfers.com">hello@cozumelislandtransfers.com</a><!--/email_off-->. We answer in English.</p>
   </section>
 
   <footer>
@@ -199,6 +196,12 @@
 
 </div>
 
+<script>/* The links in the booking emails end in #booked: those guests see the phone number here. */
+(function(){var b=location.hash==='#booked',k='cit_booked';
+  try{if(b)sessionStorage.setItem(k,'1');else b=sessionStorage.getItem(k)==='1'}catch(e){}
+  if(!b)return;
+  document.getElementById('reach').innerHTML='Message us on WhatsApp and tell us where you\'re standing: <a href="https://wa.me/5219871197796?text='+
+    encodeURIComponent("Hi, I have a booking with Cozumel Transfers. I'm at Punta Langosta.").replace(/'/g,'%27')+'">+52 987 119 7796</a>. The same number takes a <a href="tel:+529871197796">normal phone call</a>. We answer in English.'})();</script>
 <!-- Cloudflare Web Analytics. Cookieless and edge-side, so it needs no consent banner —
      see the funnel-beacon note in the page script for why that matters more here than the
      data GA would have added. It reports visits, countries, referrers and web vitals. It

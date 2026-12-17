@@ -1,6 +1,6 @@
 # Cozumel Transfers
 
-> **Cozumel Transfers** is the brand; the operating company is **Cozumel Island Transfers, S. de R.L. de C.V.** Licensed private ground-transfer operator in Cozumel, Mexico. Family-run since 2015. Serves all three Cozumel cruise piers (Puerta Maya, SSA International Pier, Punta Langosta). **Cruise port only** — airport transfers were discontinued 2026-07-29. Flat per-vehicle prices in USD, booked and paid online by card. Free cancellation up to 24h before pickup.
+> **Cozumel Transfers** is the brand; the operating company is **Cozumel Island Transfers, S. de R.L. de C.V.** Licensed private ground-transfer operator in Cozumel, Mexico. Family-run since 2015. Serves all three Cozumel cruise piers (Puerta Maya, SSA International Pier, Punta Langosta). **Cozumel island only**, from a cruise pier, a hotel or an address — no airport transfers. Flat per-vehicle prices in USD, booked and paid online by card. Free cancellation up to 24h before pickup.
 
 ## Pages
 
@@ -58,9 +58,9 @@ Cruise passengers disembarking at Cozumel's three cruise piers. We serve guests 
 
 ## Services
 
-**Cruise port transfers, round trip.** From your cruise pier to the destination you choose and back at the time you choose. We follow the port authority's arrival feed and check it again before every pickup, so a late dock moves your pickup instead of costing you the transfer. Return-on-time guarantee — we refund the transfer if we make you late.
+**Private transfers in Cozumel, round trip.** From your cruise pier, or a hotel or address on the island, to the destination you choose and back at the time you choose. We follow the port authority's arrival feed and check it again before every pickup, so a late dock moves your pickup instead of costing you the transfer. Return-on-time guarantee — we refund the transfer if we make you late.
 
-Cruise port only. Airport transfers were discontinued on 2026-07-29.
+Cozumel island only. We do not offer airport transfers.
 
 ## Vehicles & pricing
 
@@ -81,15 +81,15 @@ Over 40 people: email hello@cozumelislandtransfers.com for a quote. The same lis
 
 **What it does not cover: the venue's own admission.** Beach clubs, parks and archaeological sites charge their own entry, paid by you. Transport points such as the marina do not. See the table below.
 
-## The ten destinations on the site, and their admission
+## Nine well-known destinations, and their admission
 
-These are the ten entries in the site's destination list — nine named places plus the
-"somewhere else" option. Admission below is paid to the venue, not to us.
+We drive to any address on the island at the same flat price. Nine places are listed here
+with the drive time and what they charge. Admission is paid to the venue, not to us.
 
 | Destination | Drive from the pier | Adult admission | Can be prepaid with your booking? |
 |---|---|---|---|
-| San Gervasio Mayan Ruins | 20–25 min | $23 | Yes — prepay with your booking |
-| Chankanaab National Park | 10–15 min | $31 | Yes — prepay with your booking |
+| San Gervasio Mayan Ruins | 20–25 min | $23 | No |
+| Chankanaab National Park | 10–15 min | $31 | No |
 | Tierra Maya (Mayan cultural preserve) | 15 min | paid at the gate | No |
 | Mr. Sanchos Beach Club | 15–20 min | paid at the gate | No |
 | Nachi Cocom Beach Club | 20–25 min | paid at the gate | No |
@@ -99,7 +99,7 @@ These are the ten entries in the site's destination list — nine named places p
 | Marina Cozumel ASIPONA | 15 min | none — it is a transport point | n/a |
 | Somewhere else on the island | varies | none | n/a |
 
-We publish an admission price, and take money for it, only where the rate is confirmed with the venue in writing — currently San Gervasio and Chankanaab. Everywhere else the venue charges its own entry, paid at the gate on the day, and we do not quote a figure we cannot stand behind. Ask the venue, or ask us by email and we will find out. Custom destinations — a hotel, an Airbnb, the Playa del Carmen ferry, any address on the island — cost the same flat vehicle price; we confirm the exact address with you by email.
+The venue charges its own entry, paid there on the day. It is never part of the transfer price and cannot be paid on our website. Ask the venue for today's price. Custom destinations — a hotel, an Airbnb, the Playa del Carmen ferry, any address on the island — cost the same flat vehicle price; we confirm the exact address with you by email.
 
 ## How the website books a transfer
 
@@ -107,25 +107,17 @@ The whole site is one page, https://cozumelislandtransfers.com/. There is no mul
 and no separate booking page — if you are telling someone where to go, send them to the
 homepage.
 
-1. **The booking bar, at the top of the page.** Four things: your ship, where you are
-   going, the date, and how many passengers. You type the **name of your ship**, not a
-   terminal — the field suggests ships as you type. **You are never asked which pier you
-   arrive at.** We work that out from the port authority's own published berth schedule
-   for your date. If the port has published your day and your ship is on it, the page
-   names your terminal on the spot; if your date is past the end of what the port has
-   published, it says which terminal that ship usually uses and promises the real answer
-   by email the day before. A swap arrow (⇄) reverses the direction for a guest heading
-   back to the pier. There is an escape row for "I'm not on a cruise".
-2. **Where you are going.** The default is a free-text box — **type a hotel, villa,
-   restaurant or address and Google's own address suggestions appear** as you type. A
-   link in the label opens the list of ten destinations instead. If what you type is one
-   of the ten (however you spell it, and whatever wording Google hands back), it is
-   recognised and booked as that destination at its known price and drop-off.
-3. **See prices.** The price card shows the vehicle you need for your party size and the
-   flat round-trip price, plus the pier line and a map of the drive.
-4. **One screen to finish.** Pickup time, return time, your name, email, mobile
-   number (with a country-code picker), and your ship if you are on one — that is the
-   whole form, on a single screen. Then one button to Stripe.
+1. **Group size and day.** At the top of the page: pick up to 6, up to 14, up to 20 or up to
+   40 people. Each size shows its vehicle and its flat round-trip price. Then pick the day;
+   "More dates" opens days after the first two weeks.
+2. **Your ride.** One screen: how many people exactly, where we pick you up (a cruise pier,
+   "My ship, pier not known yet", or a hotel or address you type), where you are going
+   (optional), your ship (optional), pickup time, ride back, the name for the sign, mobile
+   number and email.
+3. **You do not need to know your pier.** Choose "My ship, pier not known yet" and we email
+   you your terminal and meeting point the day before.
+4. **Check the line above the button.** It repeats the vehicle, people, day, places and times,
+   with the price in US dollars and the amount charged in Mexican pesos.
 5. **Stripe Checkout** takes the card on Stripe's own page. Card details never touch this
    website. You come straight back afterwards.
 
@@ -148,10 +140,8 @@ homepage.
 
 Berth assignment changes daily and is set by the port, not by us, so there is no fixed
 cruise-line-to-pier mapping to publish. **You do not need to know your pier to book** —
-name your ship and your date in the booking bar and the site looks the berth up in the
-port authority's published schedule and tells you. Where that schedule does not yet reach
-your date, we confirm your terminal by email the day before; your cruise line's app or
-daily programme names it too.
+choose "My ship, pier not known yet" and we confirm your terminal by email the day before;
+your cruise line's app or daily programme names it too.
 
 | Pier | Walk to our meeting point | Terrain |
 |---|---|---|

@@ -271,7 +271,7 @@ function guestEmail(r) {
   // and the "Where" paragraph with the three terminals become the booking email's own sentence. Every
   // other run gets this email exactly as before.
   const address = r.pickupKind === 'address';
-  const meets = `Your driver meets you at ${r.pickupAddr} at ${r.pickup}, Cozumel local time. The day before, we confirm on WhatsApp.`;
+  const meets = `Your driver meets you at ${r.pickupAddr} at ${r.pickup}, Cozumel local time.`;
   return `
   ${preheader(address ? meets : `Look for our representative just outside the terminal at ${r.pickup}, holding a sign with your name.`)}
   <div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:520px;
@@ -292,7 +292,7 @@ function guestEmail(r) {
           docks at — each has photos and a landmark you can find without a phone signal.</p>
         ${MEETING_POINTS.map(t => `
         <div style="border-top:1px solid #E5E5E7;padding:9px 0 0;margin-top:9px">
-          <a href="${SITE}/meet/${t.slug}.html"
+          <a href="${SITE}/meet/${t.slug}.html#booked"
              style="color:#0F62D6;font-weight:700;text-decoration:none;font-size:16px">${t.name} &rarr;</a>
           <div style="font-size:13.5px;color:#6E6E73;margin-top:1px">${t.hint}</div>
         </div>`).join('')}`}
@@ -388,13 +388,13 @@ function confirmationEmail(m, amount, currency, email, created) {
 
       <div style="background:#F4F8FA;border:1px solid #E5E5E7;border-radius:10px;padding:14px 16px;margin-top:18px">
         <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8C9AAB">What happens next</div>${address ? `
-        <p style="margin:7px 0 0">Your driver meets you at ${esc(m.pickup_addr)} at ${esc(m.pickup)}, Cozumel local time. The day before, we confirm on WhatsApp.</p>` : `
+        <p style="margin:7px 0 0">Your driver meets you at ${esc(m.pickup_addr)} at ${esc(m.pickup)}, Cozumel local time. The day before, we confirm by email.</p>` : `
         <p style="margin:7px 0 0">The day before you travel we'll email you your meeting point with
           photographs, so you can find us without a phone signal. Cozumel has three cruise
           terminals — you can look at all three now:</p>
         ${MEETING_POINTS.map(t => `
         <div style="border-top:1px solid #E5E5E7;padding:9px 0 0;margin-top:9px">
-          <a href="${SITE}/meet/${t.slug}.html"
+          <a href="${SITE}/meet/${t.slug}.html#booked"
              style="color:#0F62D6;font-weight:700;text-decoration:none;font-size:15px">${t.name} &rarr;</a>
           <div style="font-size:13px;color:#6E6E73;margin-top:1px">${t.hint}</div>
         </div>`).join('')}`}

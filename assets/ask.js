@@ -3,20 +3,19 @@
 const box=document.getElementById('ask');
 if(!box)return;
 const $=id=>document.getElementById(id),css=document.createElement('style');
-css.textContent=`#ask{margin:4px 0 22px;padding:18px 16px 16px;border-radius:18px;background:var(--surface)}
-#ask h2{margin:0 0 3px;font-size:21px;font-weight:800}#ask .s{margin:0 0 6px;font-size:14px;font-weight:400;color:var(--mute)}
-#ask .f{margin-top:11px}#ask label{display:block;margin-bottom:5px;font-size:14px;font-weight:600}
-#ask input,#ask select,#ask textarea{width:100%;min-height:48px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;-webkit-appearance:none}
-#ask select{padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230F2C44' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/12px}
-#ask textarea{min-height:84px;resize:vertical}
-#ask :is(input,select,textarea):focus{outline:0;border-color:var(--accent)}#ask .bad{border-color:#C4281C}
-#ask .two{display:flex;gap:8px}#ask .two>div{flex:1;min-width:0}@media(max-width:429.98px){#ask .two{display:block}}#ask .e{margin:6px 0 0;font-size:13.5px;font-weight:600;color:#C4281C}
-#ask .go{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:var(--accent-pressed);color:#fff;font-size:17px;font-weight:700;cursor:pointer}#ask .go:disabled{opacity:.7}
-#ask .n{margin:9px 0 0;font-size:12.5px;color:var(--mute)}#ask .t{position:absolute;left:-9999px}
-#askDone{text-align:center;padding:10px 4px 4px}#askDone p{margin:8px 0 0;font-size:15px}
-#ask .ck{width:64px;height:64px;margin:4px auto 12px;border-radius:50%;background:var(--card-green);color:#1F7A3F;font:700 30px/64px sans-serif}
-#ask .l{padding:0;border:0;background:none;font-weight:600;color:var(--accent-pressed);text-decoration:underline}
-@media(min-width:1024px){#ask>*{max-width:600px;margin:auto}}`;
+css.textContent=`#ask{padding:20px;border-radius:14px;background:var(--sand)}
+#ask h2{margin:0 0 4px;font-size:22px;line-height:1.25}#ask .s{margin:0 0 6px;font-size:14px;font-weight:400;color:var(--soft)}
+#ask .f{margin-top:12px}#ask label{display:block;margin-bottom:4px;font-size:14px;font-weight:600}
+#ask input,#ask select,#ask textarea{display:block;width:100%;min-height:48px;padding:11px 12px;border:1.5px solid var(--field);border-radius:10px;background:#fff;font-size:16px;font-weight:500;-webkit-appearance:none;appearance:none}
+#ask select{padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23102E53' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center/12px}
+#ask textarea{min-height:96px;resize:vertical}
+#ask :is(input,select,textarea):focus{outline:2px solid var(--blue);outline-offset:0}#ask .bad,#ask .bad:focus{border-color:var(--bad);outline-color:var(--bad)}
+#ask .two{display:flex;gap:8px}#ask .two>div{flex:1;min-width:0}@media(max-width:429.98px){#ask .two{display:block}}#ask .e{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--bad)}
+#ask .go{width:100%;min-height:54px;margin-top:16px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:17px;font-weight:700}#ask .go:hover{background:var(--blue-d)}#ask .go:disabled{opacity:.7}
+#ask .n{margin:10px 0 0;font-size:14px;color:var(--soft)}#ask .t{position:absolute;left:-9999px}
+#askDone{padding:8px 0;text-align:center}#askDone p{margin:8px 0 0}
+#ask .ck{width:60px;margin:0 auto 14px;border-radius:50%;background:var(--turq);color:#fff;font:700 28px/60px sans-serif}
+#ask .l{min-height:44px;padding:0;border:0;background:none;font-weight:600;color:var(--blue);text-decoration:underline}`;
 document.head.appendChild(css);
 const fld=(id,label,el,e)=>`<div class="f"><label for="${id}">${label}</label>${el}${e?`<p class="e" id="${id}Err" role="alert" hidden></p>`:''}</div>`;
 let opts='<option value="">Choose';

@@ -169,6 +169,15 @@ exports.handler = async (event) => {
     });
   }
 
+  // ---- 13 months ahead at most, every vehicle (Mike, 17 Dec 2026; before, only the minivans) ----
+  if (pastFleetHorizon(b.date)) {
+    await refusal('too_far_ahead');
+    return json(409, {
+      error: "We take bookings online up to 13 months ahead. Check the year, or email us and we'll book you by hand.",
+      useWhatsApp: true,
+    });
+  }
+
   // ---- the fleet allotment ----
   // OFF by default. Set FLEET_RUNS_PER_DAY in Netlify to switch it on — at launch
   // volume the guard is theatre, and every extra moving part is a thing that can
@@ -203,17 +212,9 @@ exports.handler = async (event) => {
   // ---- the shared minivans and Jeeps (see fleetFree in _cit.js) ----
   // Full → the minivan goes to email; the larger vans stay on sale. Fail closed, like the allotment.
   // The Jeep Renegade (1–4, from 1 Dec 2026) asks the engine about a Jeep instead. A full day says so
-  // in its own sentence and is logged jeep_full; past the horizon or with no clear answer it is told what
-  // a minivan guest is told.
+  // in its own sentence and is logged jeep_full; with no clear answer it is told what a minivan guest is told.
   const jeep = SHARED_JEEPS.includes(vehicle.slug);
   if (jeep || SHARED_MINIVANS.includes(vehicle.slug)) {
-    if (pastFleetHorizon(b.date)) {
-      await refusal('too_far_ahead');
-      return json(409, {
-        error: "We take minivan bookings online up to a year ahead. Email us and we'll book you by hand.",
-        useWhatsApp: true,
-      });
-    }
     const free = await (jeep ? jeepFree : minivanFree)(b.date);
     if (free === false) {
       await refusal(jeep ? 'jeep_full' : 'minivan_full');
