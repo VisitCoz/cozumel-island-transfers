@@ -92,6 +92,9 @@ const vehicleFor = (pax) => VEHICLES.find(v => pax <= v.maxPax) || null;
 const SHARED_MINIVANS = ['van_1_6'];
 const SHARED_JEEPS = ['van_1_4'];
 const SHARED_FLEET_URL = 'https://www.visitcozumel.com.mx/.netlify/functions/availability?date=';
+// Days that take no new bookings, any vehicle. Twin: CLOSED_DAYS in index.html.
+const CLOSED_DAYS = ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'];
+const closedDay = (dateIso) => CLOSED_DAYS.includes(String(dateIso));   // String: validDate reads it the same way, so a list holding the date is caught too
 // Past 400 days the engine answers nothing (its own cut-off), so the checkout sends those to WhatsApp.
 const pastFleetHorizon = (dateIso) => dateIso > new Date(Date.now() + 400 * 864e5).toISOString().slice(0, 10);
 // One engine call. `product` is the engine's own code for the vehicle: 'vc_minivan' or 'vc_jeep'.
@@ -449,7 +452,7 @@ const minutesOf = (t) => {
 
 module.exports = {
   VEHICLES, DESTINATIONS, ADMISSION, CURRENCY, BOOKING_CUTOFF_HOUR, FLEET_RUNS_PER_DAY,
-  COZUMEL_UTC_OFFSET, vehicleFor, SHARED_MINIVANS, minivanFree, SHARED_JEEPS, jeepFree, pastFleetHorizon, json, stripe, verifyStripeSignature, bookings,
+  COZUMEL_UTC_OFFSET, vehicleFor, SHARED_MINIVANS, minivanFree, SHARED_JEEPS, jeepFree, pastFleetHorizon, closedDay, json, stripe, verifyStripeSignature, bookings,
   calendar, calendarConfigured,
   sendEmail, teamEmails, bookingsOn, tomorrowInCozumel, minutesOf,
   contactFrom, SHIP_NOT_GIVEN, STRICT_PHONE,

@@ -19,7 +19,7 @@
 const crypto = require('crypto');
 const net = require('net');
 const {
-  vehicleFor, SHARED_MINIVANS, BOOKING_CUTOFF_HOUR, COZUMEL_UTC_OFFSET, pastFleetHorizon,
+  vehicleFor, SHARED_MINIVANS, BOOKING_CUTOFF_HOUR, COZUMEL_UTC_OFFSET, pastFleetHorizon, closedDay,
 } = require('./_cit');
 const { validDate } = require('./port-rate');
 
@@ -268,6 +268,7 @@ const fillTime = (ms) => (ms < MIN_FILL_MS ? 'fast' : null);
 function preScreen(v, nowMs = Date.now()) {
   if (v.people === OVER_40) return 'over40';
   if (pastCutoff(v.date, nowMs)) return 'cutoff';
+  if (closedDay(v.date)) return 'closed';   // no price and no booking link for a day we don't sell
   if (pastFleetHorizon(v.date)) return 'horizon';
   if (HOLD_WORDS.test(v.question.replace(/\s+/g, ' ')) || HOLD_WORDS.test(v.ship)) return 'words';
   return null;

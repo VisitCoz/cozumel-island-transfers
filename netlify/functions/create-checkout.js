@@ -7,7 +7,7 @@
 
 const {
   VEHICLES, DESTINATIONS, ADMISSION, BOOKING_CUTOFF_HOUR,
-  COZUMEL_UTC_OFFSET, vehicleFor, SHARED_MINIVANS, minivanFree, SHARED_JEEPS, jeepFree, pastFleetHorizon, json, stripe,
+  COZUMEL_UTC_OFFSET, vehicleFor, SHARED_MINIVANS, minivanFree, SHARED_JEEPS, jeepFree, pastFleetHorizon, closedDay, json, stripe,
 } = require('./_cit');
 const { logRefusal } = require('./_refusals');
 const { validDate } = require('./port-rate');
@@ -151,6 +151,11 @@ exports.handler = async (event) => {
   if (!(Number.isInteger(durationHours) && durationHours >= 1 && durationHours <= 12)) return json(400, { error: 'Pick how long you want to stay.' });
   // The page's last return is 10 PM (index.html: Math.min(22, start + 12)); later wraps to a daytime hour.
   if (pickupHour + durationHours > 22) return json(400, { error: 'Pick a return time by 10:00 PM.' });
+
+  // ---- days that take no new bookings ----
+  if (closedDay(b.date)) {
+    return json(409, { error: "We're not taking more bookings for that day. Pick another day.", reason: 'closed_day' });
+  }
 
   // ---- the cutoff: 9 AM Cozumel the day before ----
   // Not a rolling 24 hours. The day gets planned when the manifest goes out at

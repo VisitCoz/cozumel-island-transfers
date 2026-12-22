@@ -595,7 +595,7 @@ function askGuestEmail({ lang, reason, date, people, quote, bookUrl }) {
        askP(t.heldIntro),
        reason === 'over40' ? askP(t.over40)
          : reason === 'cutoff' ? askP(t.cutoff(dt))
-         : reason === 'horizon' || reason === 'full' ? askP(t.check(dt)) : '',
+         : reason === 'horizon' || reason === 'full' || reason === 'closed' ? askP(t.check(dt)) : '',
        askP(t.heldCard),
        askP(askEsc(t.sign)),
        askP(t.heldSmall, ASK_SMALL)].filter(Boolean).join('\n'));
@@ -611,7 +611,7 @@ function askGuestEmail({ lang, reason, date, people, quote, bookUrl }) {
 // The line under it says the words below come from a website visitor: the email itself comes from our
 // own address, so the mail app shows no outside-sender warning.
 const ASK_REASON = { over40: 'over 40', cutoff: 'past the cutoff', horizon: 'too far ahead', words: 'hold word',
-  full: 'minivans full', off: 'auto-replies off', pricefile: 'price file check' };
+  full: 'minivans full', closed: 'closed day', off: 'auto-replies off', pricefile: 'price file check' };
 function askStamp(ms) {                       // Cozumel time, UTC-5 all year
   const d = new Date(ms - 5 * 3600 * 1000), h = d.getUTCHours(), w = ASK_WORDS.en;
   return `${w.dn[d.getUTCDay()]} ${d.getUTCDate()} ${w.mn[d.getUTCMonth()]} ${d.getUTCFullYear()}, ` +

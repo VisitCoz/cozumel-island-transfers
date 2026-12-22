@@ -136,7 +136,10 @@ const PRICES = require('../../../prices.json');
 // ---------- helpers ----------
 const addr = (local, domain = 'example.com') => `${local}@${domain}`;
 const czToday = () => new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
-const plus = (n) => new Date(Date.parse(`${czToday()}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+const plus = (n) => {   // a day that takes no new bookings moves on to the next one that does
+  const d = new Date(Date.parse(`${czToday()}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+  return require('../_cit.js').closedDay(d) ? plus(n + 1) : d;
+};
 const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const out = (res) => JSON.parse(res.body);
 const team = () => W.emails.filter(e => e.kind === 'team').at(-1);     // the latest of each

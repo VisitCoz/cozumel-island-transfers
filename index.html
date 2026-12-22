@@ -163,6 +163,7 @@ h1 span{display:block}
 .vrow.sel{background:var(--blue);color:#fff}
 .vrow.sel .vt span{color:#fff}
 .vrow.sel i{display:grid}
+.day:disabled{background:none;box-shadow:none;color:var(--soft);font-weight:500;text-decoration:line-through;cursor:not-allowed}
 .day.sel{background-color:var(--blue);color:#fff;font-weight:800;font-size:19px}
 .vrow:focus-visible,.day:focus-visible{outline-color:var(--navy);outline-offset:1px;border-radius:12px;z-index:1}
 .under{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:16px;margin-top:4px;font-size:14px;line-height:1.35;color:var(--soft);text-wrap:balance}
@@ -636,6 +637,8 @@ const DN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN = ['Jan','Feb','Mar',
 const hr = h => (h % 12 || 12) + ' ' + (h < 12 ? 'AM' : 'PM');
 const day0 = d => new Date(d + 'T12:00:00');
 const dlabel = d => DN[d.getDay()] + ' ' + d.getDate() + ' ' + MN[d.getMonth()];
+/* Days that take no new bookings. Twin: CLOSED_DAYS in _cit.js, which refuses them at Pay. */
+const CLOSED_DAYS = ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'], NO_DAY = "We're not taking more bookings for that day. Pick another day.";
 const DAYS = Array.from({length: 14}, (_, i) => { const m = minDate(); return iso(new Date(m.getFullYear(), m.getMonth(), m.getDate() + i)); });
 const mk = (cls, html, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; b.onclick = fn; return b; };
 GROUPS.forEach((g, i) => { const [f, alt, at] = PHOTOS[i], src = '/assets/b/' + f;
@@ -643,7 +646,7 @@ GROUPS.forEach((g, i) => { const [f, alt, at] = PHOTOS[i], src = '/assets/b/' + 
   + `<span class="vt"><b>${upTo(i)}</b><span>${g.name || VEH[g.v[0]].name}</span></span><span class="vp">$${VEH[g.v[0]].price}</span>`, () => pickGroup(i))); });
 $('dow').innerHTML = DAYS.slice(0, 7).map(d => '<i>' + DN[day0(d).getDay()] + '</i>').join('');
 DAYS.forEach((d, i) => { const t = day0(d), b = mk('day', (i && t.getDate() === 1 ? '<small>' + MN[t.getMonth()] + '</small>' : '') + t.getDate(), () => pickDay(d));
-  b.dataset.d = d; b.setAttribute('aria-label', pretty(t)); $('days').appendChild(b); });
+  b.dataset.d = d; b.disabled = CLOSED_DAYS.includes(d); b.setAttribute('aria-label', pretty(t) + (b.disabled ? ', closed' : '')); $('days').appendChild(b); });
 PIER_CHIPS.forEach(([l], i) => $('piers').appendChild(mk('pier', l, () => { A.pier = i; $('fromIn').value = ''; $('fromList').classList.remove('on'); route(); })));
 $('barDate').min = DAYS[0];
 $('barDate').max = new Date(Date.now() + 400 * 864e5).toISOString().slice(0, 10);
@@ -652,7 +655,7 @@ let typing = 0;
 const keepDay = () => { const d = A.day || ''; if (!typing && $('barDate').value !== d) $('barDate').value = d; };
 $('barDate').addEventListener('keydown', () => { typing = 1; });
 $('barDate').addEventListener('blur', () => { typing = 0; keepDay(); });
-$('barDate').addEventListener('change', () => { const d = $('barDate').value; if (d.length === 10 && d >= DAYS[0] && d < '21') pickDay(d); else keepDay(); });   // typed, a year can be 5202 or 52026
+$('barDate').addEventListener('change', () => { const d = $('barDate').value; if (d.length === 10 && d >= DAYS[0] && d < '21') CLOSED_DAYS.includes(d) ? noDay() : pickDay(d); else keepDay(); });   // typed, a year can be 5202 or 52026
 $('barDate').addEventListener('click', () => { if (matchMedia('(pointer:fine)').matches) try { $('barDate').showPicker(); } catch (e) {} });
 for (let h = 9; h <= 20; h++) $('pickIn').add(new Option(hr(h), h));
 $('pickIn').value = 9; fillBack(15);
@@ -680,6 +683,9 @@ function setN(g, n){
 }
 // A count that changes her vehicle or its name (row 2) is a new pick.
 $('nIn').addEventListener('change', () => { const v = A.v, nm = vName(); A.n = +$('nIn').value || null; A.v = vOf(A.g, A.n); S.pax = A.n || GROUPS[A.g].hi; if (A.v !== v || vName() !== nm) paint(); paintRide(); });
+/* A closed day from the date box: no day is chosen, and the line beside "Which day?" says why. Half typed
+   (the 1 of 15 January), the box is left alone. */
+function noDay(){ A.day = null; if (!typing) $('barDate').value = ''; paint(); $('picked').textContent = $('live').textContent = NO_DAY; $('picked').classList.add('on'); }
 function pickDay(d){ A.day = d; $('barDate').value = d; paint(); }
 /* Never a dead button: with a part missing it takes her there. */
 $('book').addEventListener('click', () => {
@@ -689,7 +695,7 @@ $('book').addEventListener('click', () => {
 function toMissing(id){
   const part = $(id).parentNode;
   part.classList.add('need'); part.scrollIntoView({block: 'nearest'});
-  $(id).firstElementChild.focus({preventScroll: true});
+  $(id).querySelector('button:not(:disabled)').focus({preventScroll: true});
 }
 /* 'trip' tells the drawing script at the end of the page. */
 const tell = () => dispatchEvent(new Event('trip'));
@@ -1762,8 +1768,10 @@ const typedCruisePier = (text) => CRUISE_PIER.test(String(text || '')) && !NOT_C
     const g = n >= 1 && n <= 40 ? GROUPS.findIndex(x => n <= x.hi) : -1;   // the smallest row that takes her
     const day = /^\d{4}-\d\d-\d\d$/.test(d) && iso(day0(d)) === d && d >= DAYS[0]
       && d <= new Date(Date.now() + 400 * 864e5).toISOString().slice(0, 10);
-    if (day && !A.day && !typing) pickDay(d);
+    const shut = CLOSED_DAYS.includes(d);
+    if (day && !shut && !A.day && !typing) pickDay(d);
     if (g >= 0 && A.g === null){ pickGroup(g); setN(g, n); paint(); }
+    if (day && shut && !A.day && !typing) noDay();   // last, so the line saying why stays
     if (day || g >= 0) A.ask.unshift({date: A.day, people: A.n});   // first in line: what she asks for herself comes after
   }
   used(q, 'date', 'people');
