@@ -24,7 +24,7 @@
 
 'use strict';
 const A = require('./_ask');
-const { json, sendEmail, minivanFree } = require('./_cit');
+const { json, sendEmail, guestCopy, minivanFree } = require('./_cit');
 const { logStep } = require('./_funnel');
 const { askGuestEmail, askTeamEmail, askFailedEmail } = require('./_emails');
 
@@ -233,7 +233,7 @@ function makeHandler(deps = {}) {
     let guestMail = false;
     if (guest) {
       const sentGuest = await email({
-        to: v.email, subject: guest.subject, html: guest.html, replyTo: A.HELLO,
+        to: v.email, bcc: guestCopy(v.email), subject: guest.subject, html: guest.html, replyTo: A.HELLO,
         idempotencyKey: A.guestKey(env.ASK_SALT, v, guest),
         headers: { 'Auto-Submitted': 'auto-replied' },
       }, left() - NOTE_MIN_MS - A.UNDO_MS);

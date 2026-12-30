@@ -10,7 +10,7 @@
 // but it means the same event can arrive twice. Everything here must therefore
 // be safe to run more than once.
 
-const { json, verifyStripeSignature, sendEmail, teamEmails, bookings,
+const { json, verifyStripeSignature, sendEmail, guestCopy, teamEmails, bookings,
         calendar, calendarConfigured, contactFrom, SHIP_NOT_GIVEN, STRICT_PHONE } = require('./_cit');
 const { bookingEmail, bookingSubject, confirmationEmail, confirmationSubject } = require('./_emails');
 const { icsAttachment } = require('./_ics');
@@ -239,6 +239,7 @@ exports.handler = async (event) => {
     try {
       await sendEmail({
         to: email,
+        bcc: guestCopy(email),
         subject: confirmationSubject(mc),
         html: confirmationEmail(mc, amount, currency, email, s.created),
         attachments: fallbackIcs,

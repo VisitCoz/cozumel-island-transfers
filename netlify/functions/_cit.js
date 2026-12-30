@@ -276,6 +276,15 @@ async function sendEmail({ to, subject, html, replyTo, idempotencyKey, attachmen
   return out;
 }
 
+// Every email these functions send to a guest goes to hello@ too, as a hidden copy (Bcc) of the very same
+// email, so the team sees exactly what she received. Bcc: she never sees it. Every send to a guest passes
+// `bcc: guestCopy(<her address>)`; a new guest email must do the same. Nothing to add when the guest's
+// address is hello@ itself (our own test bookings). Not covered, because Resend does not send them: the
+// Google Calendar invitation (apps_script/cit_calendar) and Stripe's own receipt.
+const GUEST_COPY_TO = 'hello@cozumelislandtransfers.com';
+const guestCopy = (to) =>
+  (String(to || '').trim().toLowerCase() === GUEST_COPY_TO ? undefined : GUEST_COPY_TO);
+
 const teamEmails = () =>
   (process.env.TEAM_EMAILS || '').split(',').map(e => e.trim()).filter(Boolean);
 
@@ -454,6 +463,6 @@ module.exports = {
   VEHICLES, DESTINATIONS, ADMISSION, CURRENCY, BOOKING_CUTOFF_HOUR, FLEET_RUNS_PER_DAY,
   COZUMEL_UTC_OFFSET, vehicleFor, SHARED_MINIVANS, minivanFree, SHARED_JEEPS, jeepFree, pastFleetHorizon, closedDay, json, stripe, verifyStripeSignature, bookings,
   calendar, calendarConfigured,
-  sendEmail, teamEmails, bookingsOn, tomorrowInCozumel, minutesOf,
+  sendEmail, guestCopy, teamEmails, bookingsOn, tomorrowInCozumel, minutesOf,
   contactFrom, SHIP_NOT_GIVEN, STRICT_PHONE,
 };

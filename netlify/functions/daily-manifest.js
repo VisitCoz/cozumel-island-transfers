@@ -11,7 +11,7 @@
 // duplicate reminder — annoying, not damaging. That is the right failure to
 // choose over a job that silently skips a day.
 
-const { json, bookingsOn, tomorrowInCozumel, minutesOf, sendEmail, teamEmails } = require('./_cit');
+const { json, bookingsOn, tomorrowInCozumel, minutesOf, sendEmail, guestCopy, teamEmails } = require('./_cit');
 const { manifestEmail, manifestSubject, guestEmail, guestSubject } = require('./_emails');
 
 exports.handler = async () => {
@@ -60,6 +60,7 @@ exports.handler = async () => {
     try {
       await sendEmail({
         to: r.email,
+        bcc: guestCopy(r.email),
         subject: guestSubject(r),
         html: guestEmail(r),
       });

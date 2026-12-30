@@ -257,6 +257,8 @@ test('E4 priced: two emails, the right price and Book link, Reply-To = the guest
   assert.ok(tm.body.html.includes('Can you take us to the beach and back?'));
 
   assert.deepEqual(g.body.to, [addr('guest')]);
+  assert.deepEqual(g.body.bcc, [HELLO], 'the hidden copy of her email');
+  assert.equal(tm.body.bcc, undefined);
   assert.equal(g.body.reply_to, HELLO);
   assert.equal(g.body.headers['Auto-Submitted'], 'auto-replied');
   assert.equal(g.body.headers['X-CIT-Ask'], undefined);
