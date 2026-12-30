@@ -26,7 +26,7 @@ Object.assign(process.env, {
   RESEND_API_KEY: 'test-not-a-key', ASK_URL: COUNTER_URL, ASK_TOKEN: 'test-token', ASK_SALT: 'test-salt',
   FUNNEL_URL, FUNNEL_TOKEN: 'test-funnel-token',
 });
-for (const k of ['ASK_TO', 'ASK_FORM', 'ASK_AUTO_REPLY', 'ASK_DAILY_MAX', 'SITE_URL', 'MAIL_FROM']) delete process.env[k];
+for (const k of ['ASK_TO', 'ASK_FORM', 'ASK_AUTO_REPLY', 'ASK_DAILY_MAX', 'SITE_URL', 'MAIL_FROM', 'TEAM_EMAILS']) delete process.env[k];
 
 // ---------- the fake world ----------
 const W = {};

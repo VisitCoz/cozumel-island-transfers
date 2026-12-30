@@ -276,14 +276,22 @@ async function sendEmail({ to, subject, html, replyTo, idempotencyKey, attachmen
   return out;
 }
 
-// Every email these functions send to a guest goes to hello@ too, as a hidden copy (Bcc) of the very same
-// email, so the team sees exactly what she received. Bcc: she never sees it. Every send to a guest passes
-// `bcc: guestCopy(<her address>)`; a new guest email must do the same. Nothing to add when the guest's
-// address is hello@ itself (our own test bookings). Not covered, because Resend does not send them: the
-// Google Calendar invitation (apps_script/cit_calendar) and Stripe's own receipt.
+// Every email these functions send to a guest goes to the office too, as a hidden copy (Bcc) of the very same
+// email, so the team sees exactly what she received: to hello@, and to the office's admin@ mailbox when
+// TEAM_EMAILS lists it (this repo is public, so that address is read from there and never written here).
+// Bcc: she never sees it. Every send to a guest passes `bcc: guestCopy(<her address>)`; a new guest email
+// must do the same. A copy is never added for the address the email already goes to (our own test bookings).
+// Not covered, because Resend does not send them: the Google Calendar invitation (apps_script/cit_calendar)
+// and Stripe's own receipt.
 const GUEST_COPY_TO = 'hello@cozumelislandtransfers.com';
-const guestCopy = (to) =>
-  (String(to || '').trim().toLowerCase() === GUEST_COPY_TO ? undefined : GUEST_COPY_TO);
+const guestCopy = (to) => {
+  const guest = String(to || '').trim().toLowerCase();
+  // A whole, clean address or nothing: Resend refuses an email with one bad recipient, and a mistyped entry
+  // in TEAM_EMAILS must never cost the guest her own email.
+  const office = teamEmails().find(a => /^admin@(?:[a-z0-9-]+\.)+[a-z]{2,}$/i.test(a));
+  const copies = [GUEST_COPY_TO, office].filter(a => a && a.toLowerCase() !== guest);
+  return copies.length ? copies : undefined;
+};
 
 const teamEmails = () =>
   (process.env.TEAM_EMAILS || '').split(',').map(e => e.trim()).filter(Boolean);
